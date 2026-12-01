@@ -16,7 +16,10 @@
     "test:client": "node --test tests/api-client.test.mjs",
     "test:accounts": "playwright test --config playwright.accounts.config.ts",
     "test:setup": "playwright test --config playwright.setup.config.ts --project=chromium-tablet && playwright test --config playwright.setup.config.ts --project=webkit-tablet",
-    "test:local-signup": "playwright test --config playwright.local-signup.config.ts"
+    "test:local-signup": "playwright test --config playwright.local-signup.config.ts",
+    "demo:record": "rm -rf .local/demo-results && playwright test --config playwright.demo.config.ts && .venv/bin/python scripts/finish_demo_video.py",
+    "demo:present": "DEMO_PRESENT=1 playwright test --config playwright.demo.config.ts --headed",
+    "demo:present:step": "DEMO_PRESENT=1 DEMO_STEP=1 playwright test --config playwright.demo.config.ts --headed"
   },
   "devDependencies": {
     "@playwright/test": "1.58.2",

@@ -1,0 +1,91 @@
+1
+00:00:03,224 --> 00:00:19,977
+Welcome to Curious Relay: a private family app for reading, soccer practice, routines, journaling and parent planning. Parents review everything first, and children get a calm, focused space of their own. Everything you'll see uses a fictional family and synthetic data.
+
+2
+00:00:21,546 --> 00:00:30,423
+A parent signs in. Sessions are HTTP-only cookies with CSRF and exact-origin checks; there are no default passwords.
+
+3
+00:00:34,783 --> 00:00:41,430
+Adding a fictional child, Maya, plus a social story and a building project the parent has already approved.
+
+4
+00:00:42,852 --> 00:00:51,353
+Overview is the parent's home: each child's space, and a review inbox for practice confirmations, rewards and content waiting for approval.
+
+5
+00:00:52,936 --> 00:01:00,947
+Starter manifests hold 85 original resources across Pre-K to grade 12. Nothing reaches a child until a parent reviews it.
+
+6
+00:01:03,402 --> 00:01:09,833
+The parent sees the real passage, its questions and answers, the grade range and its source before choosing it.
+
+7
+00:01:12,237 --> 00:01:19,697
+Apply stays disabled until each resource and its dependencies are acknowledged. The preview is bound to exact content hashes.
+
+8
+00:01:22,932 --> 00:01:29,661
+Applied in one transaction with a household lock and a request receipt, so a retry can never add things twice.
+
+9
+00:01:31,509 --> 00:01:38,939
+Family plan → Caregiver workflows. A bounded LangGraph flow drafts today's plan from approved activities only.
+
+10
+00:01:42,710 --> 00:01:50,594
+authorize → collect approved sources → compose → validate → interrupt. The graph pauses here for the parent.
+
+11
+00:01:52,329 --> 00:01:58,360
+Reloading keeps the review: state lives in a PostgreSQL checkpoint that stores only IDs and hashes.
+
+12
+00:02:03,264 --> 00:02:09,273
+Approving resumes the graph. It re-checks permission and that every source is unchanged before saving the plan.
+
+13
+00:02:10,249 --> 00:02:15,860
+Opening Maya's space swaps the parent session for a child-scoped one with no parent privileges.
+
+14
+00:02:18,112 --> 00:02:24,705
+Today shows one clear next step, taken from the plan the parent just approved, with up to two alternatives.
+
+15
+00:02:26,396 --> 00:02:33,512
+The reading coach opens the exact approved version. Answer keys, rubrics and hidden hints never reach the child's browser.
+
+16
+00:02:37,577 --> 00:02:43,624
+Participation and accuracy are tracked separately. Opening an activity never earns points on its own.
+
+17
+00:02:46,179 --> 00:02:52,559
+A private guided journal. Typing, recording, skipping and saving are separate, deliberate actions.
+
+18
+00:02:57,847 --> 00:03:05,895
+My Week counts days in the family's timezone. Journals never go to an AI service or search index; optional speech runs locally.
+
+19
+00:03:10,643 --> 00:03:17,262
+Social stories the parent approved. No scores, no right answer, and pause or skip carry no penalty.
+
+20
+00:03:27,649 --> 00:03:33,217
+Illustrated building projects with materials and steps. Nothing is fetched from outside the app.
+
+21
+00:03:34,914 --> 00:03:42,472
+Wishes connect to rewards a parent approves. Points come from an append-only ledger, and requests reserve points exactly once.
+
+22
+00:03:49,135 --> 00:03:55,108
+Returning to the parent view requires the parent's own credentials — a child can't simply switch back.
+
+23
+00:03:59,905 --> 00:04:23,100
+To recap. Parents review starter content bound to exact versions. A Lang Graph plan pauses for parent approval and survives reloads. The child gets one clear next step, plus reading, journaling, social practice and goals. Postgres is the single source of truth, private child data never leaves the installation, and it all runs locally without a cloud model key. Thanks for watching.
