@@ -22,14 +22,34 @@ from curious_relay.models import application, identity  # noqa: F401
 from curious_relay.models.application import Lesson, Media
 from curious_relay.models.base import Base
 from curious_relay.models.identity import Caregiver, ChildProfile, Household
+from curious_relay.onboarding import FamilyInput, atomic_identity, provision_family
 from curious_relay.seed import seed_household
 from curious_relay.storage import LocalMediaStore
 from embedded_postgres import PostgresServer
 from sqlalchemy import create_engine
 from sqlalchemy.engine import make_url
+from sqlalchemy.ext.asyncio import create_async_engine
 from sqlalchemy.orm import Session
 
 from services.api.main import create_app
+
+
+async def planning_family(settings, email, password):
+    engine = create_async_engine(settings.database_url)
+    try:
+        async with atomic_identity(engine) as session:
+            _, household = await provision_family(
+                session,
+                settings,
+                FamilyInput(
+                    email="supervisor-" + email,
+                    password=password,
+                    household_name="Relay planning fixtures",
+                ),
+            )
+            return household.id
+    finally:
+        await engine.dispose()
 
 
 def main():
@@ -60,7 +80,11 @@ def main():
             owner = asyncio.run(
                 bootstrap_caregiver(settings, email=email, password=password, household_name="Curious Relay")
             )
+            # Supervisor tests publish original sources. Keep their family separate
+            # so those sources cannot change the existing coach journeys' choices.
+            supervisor_household = asyncio.run(planning_family(settings, email, password))
             with Session(engine) as session:
+                seed_household(session, session.get(Household, supervisor_household))
                 session.get(Caregiver, owner["caregiver_id"]).is_superuser = True
                 household = session.get(Household, owner["household_id"])
                 seed_household(session, household)
