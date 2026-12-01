@@ -5,7 +5,7 @@ async function family(page: Page) {
   await page.goto("/");
   await page
     .getByLabel("Email address", { exact: true })
-    .fill(process.env.RELAY_BROWSER_EMAIL!);
+    .fill(`supervisor-${process.env.RELAY_BROWSER_EMAIL!}`);
   await page
     .getByLabel("Password", { exact: true })
     .fill(process.env.RELAY_BROWSER_PASSWORD!);
@@ -66,6 +66,17 @@ test("Relay retains a request, clarifies, resumes after reload, and applies an e
   await page.reload();
   await expect(run.getByText("Awaiting review", { exact: true })).toBeVisible();
   await expect(run.getByText(/Duration unknown/).first()).toBeVisible();
+  const parentUrl = page.url();
+  await run
+    .getByText("View source: Prepare the art notebook", { exact: true })
+    .click();
+  await expect(
+    run.getByText(
+      "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday",
+      { exact: true },
+    ),
+  ).toBeVisible();
+  await expect(page).toHaveURL(parentUrl);
   await run
     .getByLabel("Your estimated minutes for Prepare the art notebook")
     .fill("5");
@@ -82,8 +93,16 @@ test("Relay retains a request, clarifies, resumes after reload, and applies an e
   await expect(
     run.getByText(/5 minutes including any parent estimates/),
   ).toBeVisible();
+  await expect(
+    run.getByRole("checkbox", { name: /Add a routine.*Relay notebook rhythm/ }),
+  ).toHaveAccessibleName(
+    /Relay notebook rhythm.*Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.*0 points/,
+  );
   await run.getByRole("button", { name: "Approve these changes" }).click();
   await expect(run.getByText("Applied", { exact: true })).toBeVisible();
+  await expect(
+    run.getByText("Parent estimate: 5 minutes", { exact: true }),
+  ).toBeVisible();
   const routines = await (
     await page.request.get("/api/caregiver/items?kind=routine")
   ).json();
@@ -333,8 +352,20 @@ test("Relay creates a private story draft that requires a separate publication r
   await expect(
     run.getByText(/Drafts stay private in the library/),
   ).toBeVisible();
+  await expect(run.getByLabel(/Your estimated minutes for/)).toHaveCount(0);
+  const parentUrl = page.url();
+  await run.getByText(`View source: ${sourceTitle}`, { exact: true }).click();
+  await expect(
+    run.getByText("You missed a paper-folding instruction.", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    run.getByText("You can ask to see the fold again.", { exact: true }),
+  ).toBeVisible();
+  await expect(page).toHaveURL(parentUrl);
   await run.getByRole("button", { name: "Approve these changes" }).click();
   await expect(run.getByText("Applied", { exact: true })).toBeVisible();
+  await expect(run.getByText(/Private story draft created/)).toBeVisible();
+  await expect(run.getByText(/Today is ready/)).toHaveCount(0);
   const runs = await (
     await page.request.get(`/api/agents/supervisor/runs?child_id=${id}`)
   ).json();
@@ -355,4 +386,172 @@ test("Relay creates a private story draft that requires a separate publication r
     await page.request.get("/api/social/stories")
   ).json();
   expect(JSON.stringify(childStories)).not.toContain(draftId);
+});
+
+test("Relay saves a new routine without Today or a previously entered estimate", async ({
+  page,
+}) => {
+  const { id, studio } = await family(page);
+  const goal = "Prepare a routine for today";
+  await studio.getByLabel("What would you like Relay to plan?").fill(goal);
+  await studio.getByRole("button", { name: "Ask Relay to plan" }).click();
+  const run = studio.getByRole("article").first();
+  await expect(run.getByText("Awaiting review", { exact: true })).toBeVisible();
+  const title = "Prepare the art notebook";
+  const activity = run.getByRole("checkbox", { name: title, exact: true });
+  const otherActivities = run.getByText("Other eligible activities", {
+    exact: true,
+  });
+  await otherActivities.click();
+  await activity.focus();
+  await page.keyboard.press("Space");
+  const restore = run.getByRole("checkbox", { name: title, exact: true });
+  await expect(restore).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(activity).toBeFocused();
+  await expect(activity).toBeChecked();
+  await run.getByLabel(`Your estimated minutes for ${title}`).fill("9");
+  await run.getByLabel(`Also create a daily routine from ${title}`).check();
+  await run
+    .getByLabel(`Routine title for ${title}`)
+    .fill("Notebook setup only");
+  await run.getByLabel("Save to Today", { exact: true }).uncheck();
+  await expect(run.getByLabel(/Your estimated minutes for/)).toHaveCount(0);
+  await expect(
+    run.getByText(/No activities scheduled for Today/),
+  ).toBeVisible();
+  const save = run.getByRole("button", { name: "Save edits for review" });
+  await expect(save).toBeEnabled();
+  await save.focus();
+  await page.keyboard.press("Enter");
+  await expect(
+    run.getByRole("button", { name: "Approve these changes" }),
+  ).toBeEnabled();
+  await expect(run.getByRole("heading", { name: goal })).toBeFocused();
+  const runs = await (
+    await page.request.get(`/api/agents/supervisor/runs?child_id=${id}`)
+  ).json();
+  expect(runs.runs[0].preview.effects).toMatchObject([
+    { kind: "add_routine", title: "Notebook setup only" },
+  ]);
+  expect(runs.runs[0].preview.allocations).toEqual({});
+  await run.getByRole("button", { name: "Approve these changes" }).click();
+  await expect(
+    run.getByText(/Added routine: Notebook setup only/),
+  ).toBeVisible();
+  await expect(run.getByText(/Today is ready/)).toHaveCount(0);
+});
+
+test("Relay completes slow active polls and labels pending planning accurately", async ({
+  page,
+}) => {
+  const { id, studio } = await family(page);
+  let activePolls = 0;
+  let created = false;
+  let showFailure = false;
+  await page.route("**/api/agents/supervisor/runs", async (route) => {
+    const upstream = await route.fetch();
+    created = upstream.ok();
+    await route.fulfill({ response: upstream });
+  });
+  await page.route(
+    `**/api/agents/supervisor/runs?child_id=${id}`,
+    async (route) => {
+      if (!created) {
+        await route.continue();
+        return;
+      }
+      const poll = ++activePolls;
+      const upstream = await route.fetch();
+      const body = await upstream.json();
+      if (poll === 1 || showFailure) {
+        body.runs = body.runs.map((row: object) => ({
+          ...row,
+          status: showFailure ? "failed" : "queued",
+          preview: null,
+          question: null,
+        }));
+      }
+      // Hold the real status response past the recurring poll interval.
+      if (!showFailure) {
+        await new Promise((resolve) => setTimeout(resolve, 2200));
+      }
+      await route.fulfill({ response: upstream, json: body });
+    },
+  );
+  await studio
+    .getByLabel("What would you like Relay to plan?")
+    .fill("Prepare a routine for today");
+  await studio.getByRole("button", { name: "Ask Relay to plan" }).click();
+  const run = studio.getByRole("article").first();
+  await expect(run.getByText("Queued", { exact: true })).toBeVisible();
+  await expect(run.getByText(/Planning mode pending/)).toBeVisible();
+  await expect(run.getByText(/Planned using local rules/)).toHaveCount(0);
+  await expect(run.getByText("Awaiting review", { exact: true })).toBeVisible();
+  expect(activePolls).toBeGreaterThanOrEqual(2);
+
+  showFailure = true;
+  await page.reload();
+  await expect(run.getByText("Failed", { exact: true })).toBeVisible();
+  await expect(
+    run.getByRole("button", { name: "Cancel this plan" }),
+  ).toHaveCount(0);
+});
+
+test("Relay reloads a stale preview from a second tab and preserves local edits", async ({
+  page,
+  context,
+}) => {
+  const { studio } = await family(page);
+  await studio
+    .getByLabel("What would you like Relay to plan?")
+    .fill("Prepare a routine for today");
+  await studio.getByRole("button", { name: "Ask Relay to plan" }).click();
+  const run = studio.getByRole("article").first();
+  await expect(run.getByText("Awaiting review", { exact: true })).toBeVisible();
+  const other = await context.newPage();
+  await other.goto(page.url());
+  const otherRun = other
+    .getByRole("region", { name: "Plan with Relay" })
+    .getByRole("article")
+    .first();
+  await expect(
+    otherRun.getByText("Awaiting review", { exact: true }),
+  ).toBeVisible();
+  const sourceTitle = "Prepare the art notebook";
+  const estimate = run.getByLabel(`Your estimated minutes for ${sourceTitle}`);
+  await estimate.fill("12");
+  await otherRun
+    .getByLabel(`Also create a daily routine from ${sourceTitle}`)
+    .check();
+  await otherRun
+    .getByLabel(`Routine title for ${sourceTitle}`)
+    .fill("Routine saved in the second tab");
+  await otherRun.getByRole("button", { name: "Save edits for review" }).click();
+  await expect(
+    otherRun.getByRole("checkbox", {
+      name: /Add a routine.*Routine saved in the second tab/,
+    }),
+  ).toBeVisible();
+
+  const conflict = page.waitForResponse(
+    (response) =>
+      response.url().endsWith("/preview") && response.status() === 409,
+  );
+  const save = run.getByRole("button", { name: "Save edits for review" });
+  await save.click();
+  await conflict;
+  await expect(estimate).toHaveValue("12");
+  await run.getByRole("button", { name: "Load current preview" }).click();
+  const routine = run.getByRole("checkbox", {
+    name: /Add a routine.*Routine saved in the second tab/,
+  });
+  await expect(routine).toBeChecked();
+  await expect(estimate).toHaveValue("12");
+  await save.click();
+  await expect(
+    run.getByRole("button", { name: "Approve these changes" }),
+  ).toBeEnabled();
+  await expect(routine).toBeChecked();
+  await expect(estimate).toHaveValue("12");
 });

@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Sparkles } from "lucide-react";
-import { api } from "@curious-relay/api-client";
+import { api, ApiError } from "@curious-relay/api-client";
 import { useFeature } from "@/lib/features";
 import {
   ErrorBox,
@@ -21,7 +21,6 @@ type Candidate = {
   domain: Domain;
   estimated_minutes: number | null;
   duration_kind: string;
-  href?: string | null;
 };
 type Effect =
   | { kind: "save_daily_plan"; candidate_ids: string[] }
@@ -90,28 +89,186 @@ function candidateIds(effects: Effect[]) {
   ];
 }
 
+function SourceDetails({
+  runId,
+  candidate,
+}: {
+  runId: string;
+  candidate: Candidate;
+}) {
+  const [open, setOpen] = useState(false);
+  const source = useResource<{
+    title: string;
+    kind: string;
+    version: number | null;
+    details: string[];
+  }>(open ? `/agents/supervisor/runs/${runId}/sources/${candidate.id}` : null);
+  return (
+    <details onToggle={(event) => setOpen(event.currentTarget.open)}>
+      <summary>View source: {candidate.title}</summary>
+      {open && (
+        <div className="subtle-card">
+          {source.loading && <Loading />}
+          <ErrorBox message={source.error} />
+          {source.data && (
+            <>
+              <strong>{source.data.title}</strong>
+              <p>
+                {humanize(source.data.kind)}
+                {source.data.version ? ` · Version ${source.data.version}` : ""}
+              </p>
+              {source.data.details.map((line, index) => (
+                <p key={index}>{line}</p>
+              ))}
+            </>
+          )}
+        </div>
+      )}
+    </details>
+  );
+}
+
+const weekdays = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+];
+
+type PreviewEdits = {
+  expected_revision: number;
+  accept_partial: boolean;
+  effects: Effect[];
+  allocations: Record<string, number>;
+};
+
+type Recovery = { previous: Preview; edits: PreviewEdits; revision: number };
+type RunAction = (
+  ...args:
+    | ["preview", PreviewEdits]
+    | ["messages" | "decision" | "cancel", object]
+) => Promise<Run | null>;
+
+function effectKey(effect: Effect) {
+  return effect.kind === "save_daily_plan"
+    ? effect.kind
+    : `${effect.kind}:${effect.candidate_id}`;
+}
+
+function dailyIds(effects: Effect[]) {
+  return (
+    effects.find((effect) => effect.kind === "save_daily_plan")
+      ?.candidate_ids ?? []
+  );
+}
+
+function restoreEdits(preview: Preview, recovery?: Recovery) {
+  const nextIds = candidateIds(preview.effects);
+  const allocations = { ...preview.allocations };
+  if (!recovery)
+    return {
+      selected: nextIds,
+      enabled: preview.effects.map(() => true),
+      allocations,
+      routines: [],
+    };
+
+  const { previous, edits } = recovery;
+  const available = new Set(
+    preview.candidates.map((candidate) => candidate.id),
+  );
+  const previousIds = candidateIds(previous.effects);
+  const editedIds = candidateIds(edits.effects);
+  const retainedIds = nextIds.filter(
+    (id) => !previousIds.includes(id) || editedIds.includes(id),
+  );
+  const changedOrder =
+    dailyIds(previous.effects).join(",") !== dailyIds(edits.effects).join(",");
+  const selected = [
+    ...new Set([
+      ...(changedOrder
+        ? editedIds.filter((id) => retainedIds.includes(id))
+        : []),
+      ...retainedIds,
+      ...editedIds.filter(
+        (id) => !previousIds.includes(id) && available.has(id),
+      ),
+    ]),
+  ];
+  for (const id of dailyIds(edits.effects)) {
+    if (edits.allocations[id] === previous.allocations[id]) continue;
+    if (edits.allocations[id] === undefined) delete allocations[id];
+    else allocations[id] = edits.allocations[id];
+  }
+
+  const previousKeys = new Set(previous.effects.map(effectKey));
+  const editedKeys = new Set(edits.effects.map(effectKey));
+  const currentKeys = new Set(preview.effects.map(effectKey));
+  const enabled = preview.effects.map(
+    (effect) =>
+      !previousKeys.has(effectKey(effect)) || editedKeys.has(effectKey(effect)),
+  );
+  const routines = edits.effects.flatMap((effect) =>
+    effect.kind === "add_routine" &&
+    available.has(effect.candidate_id) &&
+    !previousKeys.has(effectKey(effect)) &&
+    !currentKeys.has(effectKey(effect))
+      ? [effect]
+      : [],
+  );
+  return { selected, enabled, allocations, routines };
+}
+
 function Review({
   row,
   send,
+  recovery,
 }: {
   row: Run;
-  send: (
-    suffix: "messages" | "preview" | "decision" | "cancel",
-    body: object,
-  ) => Promise<Run | null>;
+  send: RunAction;
+  recovery?: Recovery;
 }) {
   const preview = row.preview!;
-  const [selected, setSelected] = useState(() => candidateIds(preview.effects));
-  const [enabled, setEnabled] = useState(() => preview.effects.map(() => true));
-  const [allocations, setAllocations] = useState<Record<string, number>>(
-    preview.allocations || {},
+  const [initial] = useState(() => restoreEdits(preview, recovery));
+  const [selected, setSelected] = useState(initial.selected);
+  const [enabled, setEnabled] = useState(initial.enabled);
+  const [allocations, setAllocations] = useState(initial.allocations);
+  const [dirty, setDirty] = useState(!!recovery);
+  const [acceptPartial, setAcceptPartial] = useState(
+    recovery?.edits.accept_partial ?? false,
   );
-  const [dirty, setDirty] = useState(false);
-  const [acceptPartial, setAcceptPartial] = useState(false);
-  const [routineSources, setRoutineSources] = useState<string[]>([]);
+  const [routineSources, setRoutineSources] = useState(
+    initial.routines.map((effect) => effect.candidate_id),
+  );
   const [routineTitles, setRoutineTitles] = useState<Record<string, string>>(
-    {},
+    Object.fromEntries(
+      initial.routines.map((effect) => [
+        effect.candidate_id,
+        effect.title || "",
+      ]),
+    ),
   );
+  const activityInputs = useRef(new Map<string, HTMLInputElement>());
+  const otherActivities = useRef<HTMLDetailsElement>(null);
+  const effectsHeading = useRef<HTMLLegendElement>(null);
+  const focusActivity = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    const id = focusActivity.current;
+    if (!id) return;
+    focusActivity.current = null;
+    const input = activityInputs.current.get(id);
+    if (input && !selected.includes(id) && otherActivities.current) {
+      otherActivities.current.open = true;
+    }
+    (input ?? effectsHeading.current)?.focus();
+  }, [selected]);
+  const activityRef = (id: string) => (input: HTMLInputElement | null) => {
+    if (input) activityInputs.current.set(id, input);
+    else activityInputs.current.delete(id);
+  };
   const ordered = [...preview.candidates].sort((a, b) => {
     const ai = selected.indexOf(a.id),
       bi = selected.indexOf(b.id);
@@ -129,10 +286,36 @@ function Review({
     setDirty(true);
   };
   const editing = row.status === "awaiting_review";
-  const chosen = preview.candidates.filter(
-    (candidate) =>
-      selected.includes(candidate.id) &&
-      ["reading", "soccer", "routines"].includes(candidate.domain),
+  const originalSources = candidateIds(preview.effects);
+  const effects = preview.effects
+    .filter((_, index) => enabled[index])
+    .flatMap<Effect>((effect) => {
+      if (effect.kind !== "save_daily_plan")
+        return selected.includes(effect.candidate_id) ? [effect] : [];
+      const ids = selected.filter(
+        (id) =>
+          effect.candidate_ids.includes(id) || !originalSources.includes(id),
+      );
+      return ids.length ? [{ ...effect, candidate_ids: ids }] : [];
+    });
+  for (const id of routineSources.filter((id) => selected.includes(id))) {
+    effects.push({
+      kind: "add_routine",
+      candidate_id: id,
+      title:
+        routineTitles[id]?.trim() ||
+        preview.candidates.find((candidate) => candidate.id === id)?.title,
+      weekdays: [0, 1, 2, 3, 4, 5, 6],
+    });
+  }
+  const daily =
+    effects.find((effect) => effect.kind === "save_daily_plan")
+      ?.candidate_ids ?? [];
+  const chosen = preview.candidates.filter((candidate) =>
+    daily.includes(candidate.id),
+  );
+  const proposedAllocations = Object.fromEntries(
+    Object.entries(allocations).filter(([id]) => daily.includes(id)),
   );
   const known = chosen.reduce(
     (total, candidate) =>
@@ -147,12 +330,15 @@ function Review({
       <p>
         <strong>Plan for {preview.local_date}</strong> ·{" "}
         {!chosen.length
-          ? "Private draft preview"
+          ? effects.some((effect) => effect.kind.endsWith("draft")) &&
+            effects.every((effect) => effect.kind.endsWith("draft"))
+            ? "Private draft preview"
+            : "No activities scheduled for Today"
           : unknown
             ? `${known} known minutes; some durations are unknown`
             : `${known} minutes including any parent estimates`}
       </p>
-      <fieldset className={styles.choices} disabled={!editing}>
+      <fieldset className={styles.choices}>
         <legend>Activities in this preview</legend>
         {ordered
           .filter((candidate) => selected.includes(candidate.id))
@@ -161,8 +347,11 @@ function Review({
               <label className={styles.choice}>
                 <input
                   type="checkbox"
+                  ref={activityRef(candidate.id)}
+                  disabled={!editing}
                   checked={selected.includes(candidate.id)}
                   onChange={(event) => {
+                    focusActivity.current = candidate.id;
                     setSelected((ids) =>
                       event.target.checked
                         ? [...ids, candidate.id]
@@ -173,12 +362,14 @@ function Review({
                 />
                 <strong>{candidate.title}</strong>
               </label>
-              <small>
-                {humanize(candidate.domain)} ·{" "}
-                {candidate.estimated_minutes
-                  ? `${candidate.estimated_minutes} minutes (${candidate.duration_kind === "estimate" ? "estimated" : "from source"})`
-                  : "Duration unknown"}
-              </small>
+              {daily.includes(candidate.id) && (
+                <small>
+                  {humanize(candidate.domain)} ·{" "}
+                  {candidate.estimated_minutes
+                    ? `${candidate.estimated_minutes} minutes (${candidate.duration_kind === "estimate" ? "estimated" : "from source"})`
+                    : "Duration unknown"}
+                </small>
+              )}
               {editing && selected.includes(candidate.id) && (
                 <div className="row">
                   <button
@@ -203,16 +394,13 @@ function Review({
                   </button>
                 </div>
               )}
-              {candidate.href && (
-                <a
-                  href={candidate.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View source: {candidate.title}
-                </a>
-              )}
-              {editing && selected.includes(candidate.id) && (
+              <SourceDetails runId={row.id} candidate={candidate} />
+              {!editing &&
+                daily.includes(candidate.id) &&
+                allocations[candidate.id] && (
+                  <p>Parent estimate: {allocations[candidate.id]} minutes</p>
+                )}
+              {editing && daily.includes(candidate.id) && (
                 <label className="field">
                   Your estimated minutes for {candidate.title}
                   <input
@@ -285,7 +473,7 @@ function Review({
       </fieldset>
       {editing &&
         preview.effects.some((effect) => effect.kind === "save_daily_plan") && (
-          <details>
+          <details ref={otherActivities}>
             <summary>Other eligible activities</summary>
             <div className="stack">
               {ordered
@@ -300,8 +488,10 @@ function Review({
                   <label key={candidate.id} className={styles.choice}>
                     <input
                       type="checkbox"
+                      ref={activityRef(candidate.id)}
                       checked={false}
                       onChange={() => {
+                        focusActivity.current = candidate.id;
                         setSelected((ids) => [...ids, candidate.id]);
                         setDirty(true);
                       }}
@@ -313,7 +503,9 @@ function Review({
           </details>
         )}
       <fieldset className={styles.choices} disabled={!editing}>
-        <legend>Changes to approve</legend>
+        <legend ref={effectsHeading} tabIndex={-1}>
+          Changes to approve
+        </legend>
         {preview.effects.map((effect, index) => (
           <label key={index} className={styles.choice}>
             <input
@@ -329,9 +521,11 @@ function Review({
               }}
             />
             {effectsLabel[effect.kind]}
-            {effect.kind !== "save_daily_plan"
-              ? `: ${preview.candidates.find((candidate) => candidate.id === effect.candidate_id)?.title || "Selected source"}`
-              : ""}
+            {effect.kind === "add_routine"
+              ? `: ${effect.title || preview.candidates.find((c) => c.id === effect.candidate_id)?.title} · ${(effect.weekdays ?? [0, 1, 2, 3, 4, 5, 6]).map((day) => weekdays[day]).join(", ")} · 0 points`
+              : effect.kind !== "save_daily_plan"
+                ? `: ${preview.candidates.find((candidate) => candidate.id === effect.candidate_id)?.title || "Selected source"}`
+                : ""}
           </label>
         ))}
       </fieldset>
@@ -378,50 +572,15 @@ function Review({
           {dirty ? (
             <button
               className="btn secondary"
-              disabled={!selected.length || !enabled.some(Boolean)}
+              disabled={!effects.length}
               onClick={() => {
-                const effects = preview.effects
-                  .filter((_, index) => enabled[index])
-                  .flatMap<Effect>((effect) => {
-                    if (effect.kind === "save_daily_plan") {
-                      const ids = selected.filter((id) =>
-                        ["reading", "soccer", "routines"].includes(
-                          preview.candidates.find(
-                            (candidate) => candidate.id === id,
-                          )?.domain || "",
-                        ),
-                      );
-                      return ids.length
-                        ? [{ ...effect, candidate_ids: ids }]
-                        : [];
-                    }
-                    return selected.includes(effect.candidate_id)
-                      ? [effect]
-                      : [];
-                  });
-                for (const id of routineSources.filter((id) =>
-                  selected.includes(id),
-                ))
-                  effects.push({
-                    kind: "add_routine",
-                    candidate_id: id,
-                    title:
-                      routineTitles[id]?.trim() ||
-                      preview.candidates.find(
-                        (candidate) => candidate.id === id,
-                      )?.title,
-                    weekdays: [0, 1, 2, 3, 4, 5, 6],
-                  });
-                void send("preview", {
+                const edits = {
                   expected_revision: row.revision,
                   accept_partial: acceptPartial,
                   effects,
-                  allocations: Object.fromEntries(
-                    Object.entries(allocations).filter(([id]) =>
-                      selected.includes(id),
-                    ),
-                  ),
-                });
+                  allocations: proposedAllocations,
+                };
+                void send("preview", edits);
               }}
             >
               Save edits for review
@@ -461,34 +620,50 @@ function Review({
   );
 }
 
-function RunCard({ row, refresh }: { row: Run; refresh: () => void }) {
+function RunCard({ row: listed, refresh }: { row: Run; refresh: () => void }) {
   const action = useAction();
   const [message, setMessage] = useState("");
-  const [notice, setNotice] = useState("");
+  const [conflict, setConflict] = useState(false);
+  const [failedEdits, setFailedEdits] = useState<Omit<Recovery, "revision">>();
+  const [recovery, setRecovery] = useState<Recovery>();
+  const [returned, setReturned] = useState<Run | null>(null);
+  const preferReturned =
+    returned &&
+    (returned.revision > listed.revision ||
+      (returned.revision === listed.revision &&
+        !(active.has(returned.status) && !active.has(listed.status))));
+  const row = preferReturned ? returned : listed;
+  const heading = useRef<HTMLHeadingElement>(null);
   const controller = useRef<AbortController | null>(null);
   useEffect(() => () => controller.current?.abort(), []);
-  const send = async (
-    suffix: "messages" | "preview" | "decision" | "cancel",
-    body: object,
-  ) => {
+  const send: RunAction = async (...[suffix, body]) => {
     controller.current?.abort();
     controller.current = new AbortController();
-    const result = await action.run(() =>
-      api<Run>(`/agents/supervisor/runs/${row.id}/${suffix}`, {
-        method: "POST",
-        body: JSON.stringify(body),
-        signal: controller.current!.signal,
-      }),
-    );
+    const result = await action.run(async () => {
+      try {
+        return await api<Run>(`/agents/supervisor/runs/${row.id}/${suffix}`, {
+          method: "POST",
+          body: JSON.stringify(body),
+          signal: controller.current!.signal,
+        });
+      } catch (err) {
+        if (err instanceof ApiError && err.status === 409) {
+          setConflict(true);
+          setFailedEdits(
+            suffix === "preview" && row.preview
+              ? { previous: row.preview, edits: body }
+              : undefined,
+          );
+        }
+        throw err;
+      }
+    });
     if (result) {
       setMessage("");
-      setNotice(
-        result.status === "applied"
-          ? "Approved changes saved. Your child’s Today is ready; any drafts still need publication."
-          : result.status === "rejected"
-            ? "Preview rejected."
-            : "",
-      );
+      setReturned(result);
+      setConflict(false);
+      setRecovery(undefined);
+      if (suffix === "preview") heading.current?.focus();
       refresh();
     }
     return result ?? null;
@@ -496,13 +671,17 @@ function RunCard({ row, refresh }: { row: Run; refresh: () => void }) {
   return (
     <article className={`${styles.run} stack`} aria-label="Relay plan">
       <div className="row spread">
-        <h3>{row.goal || "Your Relay plan"}</h3>
+        <h3 tabIndex={-1} ref={heading}>
+          {row.goal || "Your Relay plan"}
+        </h3>
         <span className="pill">{humanize(row.status)}</span>
       </div>
       <small>
-        {row.mode === "local_model"
-          ? "Planned by the local reasoning model"
-          : "Planned using local rules"}{" "}
+        {!row.preview && !row.question
+          ? "Planning mode pending"
+          : row.mode === "local_model"
+            ? "Planned by the local reasoning model"
+            : "Planned using local rules"}{" "}
         · Revision {row.revision}
       </small>
       {active.has(row.status) && (
@@ -527,12 +706,20 @@ function RunCard({ row, refresh }: { row: Run; refresh: () => void }) {
           </ol>
         </details>
       )}
-      <fieldset disabled={action.busy} className={styles.unframed}>
+      {recovery?.revision === row.revision && (
+        <p role="status">
+          Current preview loaded. Check your edits before saving.
+        </p>
+      )}
+      <fieldset disabled={action.busy || conflict} className={styles.unframed}>
         {row.preview && (
           <Review
             key={`${row.id}-${row.revision}-${row.preview.preview_hash}`}
             row={row}
             send={send}
+            recovery={
+              recovery?.revision === row.revision ? recovery : undefined
+            }
           />
         )}
         {["awaiting_input", "awaiting_review"].includes(row.status) && (
@@ -568,13 +755,9 @@ function RunCard({ row, refresh }: { row: Run; refresh: () => void }) {
             </button>
           </form>
         )}
-        {[
-          "queued",
-          "running",
-          "awaiting_input",
-          "awaiting_review",
-          "failed",
-        ].includes(row.status) && (
+        {["queued", "running", "awaiting_input", "awaiting_review"].includes(
+          row.status,
+        ) && (
           <button className="btn ghost" onClick={() => void send("cancel", {})}>
             Cancel this plan
           </button>
@@ -587,7 +770,50 @@ function RunCard({ row, refresh }: { row: Run; refresh: () => void }) {
           ready.
         </p>
       )}
-      {notice && <Status>{notice}</Status>}
+      {conflict && (
+        <button
+          className="btn secondary"
+          disabled={action.busy}
+          onClick={async () => {
+            controller.current?.abort();
+            controller.current = new AbortController();
+            const current = await action.run(() =>
+              api<Run>(`/agents/supervisor/runs/${row.id}`, {
+                signal: controller.current?.signal,
+              }),
+            );
+            if (current) {
+              setRecovery(
+                failedEdits && current.status === "awaiting_review"
+                  ? { ...failedEdits, revision: current.revision }
+                  : undefined,
+              );
+              setReturned(current);
+              setConflict(false);
+              refresh();
+              heading.current?.focus();
+            }
+          }}
+        >
+          Load current preview
+        </button>
+      )}
+      {row.status === "applied" && (
+        <Status>
+          Approved changes saved.{" "}
+          {row.preview?.effects
+            .map((effect) =>
+              effect.kind === "save_daily_plan"
+                ? "Your child’s Today is ready."
+                : effect.kind === "add_routine"
+                  ? `Added routine: ${effect.title || row.preview?.candidates.find((c) => c.id === effect.candidate_id)?.title}.`
+                  : effect.kind === "create_story_draft"
+                    ? "Private story draft created. Review and publish it separately."
+                    : "Private discovery draft created. Review and publish it separately.",
+            )
+            .join(" ")}
+        </Status>
+      )}
     </article>
   );
 }
@@ -613,10 +839,10 @@ function EnabledStudio({
   );
   const planning = runs.data?.runs.some((row) => active.has(row.status));
   useEffect(() => {
-    if (!planning) return;
-    const interval = window.setInterval(runs.refresh, 1500);
-    return () => window.clearInterval(interval);
-  }, [planning, runs.refresh]);
+    if (!planning || runs.loading) return;
+    const interval = window.setTimeout(runs.refresh, 1500);
+    return () => window.clearTimeout(interval);
+  }, [planning, runs.loading, runs.refresh]);
   useEffect(() => () => controller.current?.abort(), []);
   return (
     <section
