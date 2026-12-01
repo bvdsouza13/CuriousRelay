@@ -54,6 +54,7 @@ import ParentOverview, { ChildPreview } from "./parent/ParentOverview";
 import AdultInvitations from "./auth/AdultInvitations";
 import AgentProposal from "./AgentProposal";
 import WorkflowStudio from "./WorkflowStudio";
+import SupervisorStudio from "./SupervisorStudio";
 
 const modules = [
   "reading",
@@ -168,7 +169,7 @@ export default function Caregiver({
       )}
       {tab === "family" && selected && (session.principal.permissions.includes("*") ||
         (["content:approve", "approve_content"].some(permission => session.principal.permissions.includes(permission)) &&
-        ["settings:manage", "manage_settings"].some(permission => session.principal.permissions.includes(permission)))) && <WorkflowStudio key={selected.id} childId={selected.id} />}
+        ["settings:manage", "manage_settings"].some(permission => session.principal.permissions.includes(permission)))) && <><SupervisorStudio key={`supervisor-${selected.id}`} childId={selected.id} timezone={session.household.timezone} /><WorkflowStudio key={selected.id} childId={selected.id} /></>}
       {tab === "catalog" && (
         <AgentProposal kind="curator" childId={selected?.id} />
       )}

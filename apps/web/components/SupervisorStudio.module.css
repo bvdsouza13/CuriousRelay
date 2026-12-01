@@ -1,0 +1,52 @@
+.studio {
+  border-top: 5px solid var(--accent, #27665d);
+}
+.run {
+  border-top: 1px solid var(--border, #d8ded9);
+  padding-top: 1.5rem;
+  overflow-wrap: anywhere;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.choices {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--border, #d8ded9);
+  border-radius: 12px;
+  display: grid;
+  gap: 1rem;
+}
+.choices legend {
+  padding: 0 0.4rem;
+  font-weight: 600;
+}
+.choice {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  min-height: 48px;
+  cursor: pointer;
+}
+.choice input {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+}
+.unframed {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.unframed > form,
+.unframed > button {
+  margin-top: 1rem;
+}
+@media (max-width: 600px) {
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

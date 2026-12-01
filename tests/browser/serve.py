@@ -53,6 +53,7 @@ def main():
                 demo=True,
                 allowed_origins=["http://127.0.0.1:3100"],
                 secure_cookies=False,
+                supervisor_enabled=True,
             )
             engine = create_engine(settings.database_url)
             Base.metadata.create_all(engine)
@@ -141,8 +142,11 @@ def main():
                     )
                 )
                 session.commit()
+            from supervisor_fixture import supervisor_worker
+
+            with supervisor_worker(settings, engine):
+                uvicorn.run(create_app(settings), host="127.0.0.1", port=8100, log_level="warning")
             engine.dispose()
-            uvicorn.run(create_app(settings), host="127.0.0.1", port=8100, log_level="warning")
 
 
 if __name__ == "__main__":

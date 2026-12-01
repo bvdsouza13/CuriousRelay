@@ -2254,6 +2254,109 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/agents/supervisor/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Runs */
+        get: operations["list_runs_api_agents_supervisor_runs_get"];
+        put?: never;
+        /** Start */
+        post: operations["start_api_agents_supervisor_runs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/agents/supervisor/runs/{identifier}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Run */
+        get: operations["get_run_api_agents_supervisor_runs__identifier__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/agents/supervisor/runs/{identifier}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Message */
+        post: operations["message_api_agents_supervisor_runs__identifier__messages_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/agents/supervisor/runs/{identifier}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel */
+        post: operations["cancel_api_agents_supervisor_runs__identifier__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/agents/supervisor/runs/{identifier}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Edit */
+        post: operations["edit_api_agents_supervisor_runs__identifier__preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/agents/supervisor/runs/{identifier}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decide */
+        post: operations["decide_api_agents_supervisor_runs__identifier__decision_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/building/projects": {
         parameters: {
             query?: never;
@@ -3271,6 +3374,20 @@ export interface components {
             /** Weekdays */
             weekdays?: number[] | null;
         };
+        /** AddRoutine */
+        AddRoutine: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "add_routine";
+            /** Candidate Id */
+            candidate_id: string;
+            /** Title */
+            title?: string | null;
+            /** Weekdays */
+            weekdays?: number[];
+        };
         /** AgentProposal */
         AgentProposal: {
             /** Id */
@@ -3623,6 +3740,26 @@ export interface components {
             /** Draft */
             draft?: number | null;
         };
+        /** CreateDiscoveryDraft */
+        CreateDiscoveryDraft: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "create_discovery_draft";
+            /** Candidate Id */
+            candidate_id: string;
+        };
+        /** CreateStoryDraft */
+        CreateStoryDraft: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "create_story_draft";
+            /** Candidate Id */
+            candidate_id: string;
+        };
         /** Cue */
         Cue: {
             /** Id */
@@ -3633,14 +3770,6 @@ export interface components {
             end_ms: number;
             /** Text */
             text: string;
-        };
-        /** Decision */
-        Decision: {
-            /**
-             * Action
-             * @enum {string}
-             */
-            action: "approve" | "reject" | "cancel" | "fulfill";
         };
         /** DestinationInput */
         DestinationInput: {
@@ -3671,6 +3800,22 @@ export interface components {
              * @default
              */
             text: string;
+        };
+        /** Edits */
+        Edits: {
+            /**
+             * Accept Partial
+             * @default false
+             */
+            accept_partial: boolean;
+            /** Expected Revision */
+            expected_revision: number;
+            /** Effects */
+            effects: (components["schemas"]["SaveDailyPlan"] | components["schemas"]["AddRoutine"] | components["schemas"]["CreateStoryDraft"] | components["schemas"]["CreateDiscoveryDraft"])[];
+            /** Allocations */
+            allocations?: {
+                [key: string]: number;
+            };
         };
         /** EducationPlanInput */
         EducationPlanInput: {
@@ -4199,6 +4344,15 @@ export interface components {
              */
             visibility: "caregivers" | "child_and_caregivers";
         };
+        /** Message */
+        Message: {
+            /** Text */
+            text: string;
+            /** Expected Revision */
+            expected_revision: number;
+            /** Request Key */
+            request_key: string;
+        };
         /** Overview */
         Overview: {
             /** Tasks */
@@ -4518,6 +4672,16 @@ export interface components {
             /** Request Key */
             request_key: string;
         };
+        /** SaveDailyPlan */
+        SaveDailyPlan: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "save_daily_plan";
+            /** Candidate Ids */
+            candidate_ids: string[];
+        };
         /** Selection */
         Selection: {
             /** Child Id */
@@ -4555,6 +4719,13 @@ export interface components {
             /** Difficulty */
             difficulty?: number | null;
         };
+        /** SpaceConstraints */
+        SpaceConstraints: {
+            /** Location */
+            location?: ("indoor" | "outdoor") | null;
+            /** Space M2 */
+            space_m2?: number | null;
+        };
         /** StateChange */
         StateChange: {
             /**
@@ -4576,6 +4747,29 @@ export interface components {
             action: "choose" | "pause" | "resume" | "finish" | "skip" | "restart";
             /** Choice Id */
             choice_id?: string | null;
+        };
+        /** SupervisorRequest */
+        SupervisorRequest: {
+            /** Child Id */
+            child_id: string;
+            /** Goal */
+            goal: string;
+            /**
+             * Local Date
+             * Format: date
+             */
+            local_date: string;
+            /** Minutes */
+            minutes?: number | null;
+            /** Domains */
+            domains?: ("reading" | "soccer" | "routines" | "discoveries" | "social")[] | null;
+            /** Equipment */
+            equipment?: string[] | null;
+            space?: components["schemas"]["SpaceConstraints"] | null;
+            /** Grade */
+            grade?: ("PK" | "K" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10" | "11" | "12") | null;
+            /** Request Key */
+            request_key: string;
         };
         /** SupportCardInput */
         SupportCardInput: {
@@ -4924,6 +5118,28 @@ export interface components {
              * Format: date-time
              */
             expires_at: string;
+        };
+        /** Decision */
+        curious_relay__api_family__Decision: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "approve" | "reject" | "cancel" | "fulfill";
+        };
+        /** Decision */
+        curious_relay__api_supervisor__Decision: {
+            /** Revision */
+            revision: number;
+            /**
+             * Decision
+             * @enum {string}
+             */
+            decision: "apply" | "reject";
+            /** Preview Hash */
+            preview_hash: string;
+            /** Request Key */
+            request_key: string;
         };
     };
     responses: never;
@@ -7015,7 +7231,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Decision"];
+                "application/json": components["schemas"]["curious_relay__api_family__Decision"];
             };
         };
         responses: {
@@ -9342,6 +9558,237 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["WorkflowView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_runs_api_agents_supervisor_runs_get: {
+        parameters: {
+            query: {
+                child_id: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    start_api_agents_supervisor_runs_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SupervisorRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_run_api_agents_supervisor_runs__identifier__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    message_api_agents_supervisor_runs__identifier__messages_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Message"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_api_agents_supervisor_runs__identifier__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    edit_api_agents_supervisor_runs__identifier__preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Edits"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    decide_api_agents_supervisor_runs__identifier__decision_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["curious_relay__api_supervisor__Decision"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
             /** @description Validation Error */

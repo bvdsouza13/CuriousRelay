@@ -2515,7 +2515,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Decision"
+                "$ref": "#/components/schemas/curious_relay__api_family__Decision"
               }
             }
           }
@@ -5176,6 +5176,292 @@
                 "schema": {
                   "$ref": "#/components/schemas/WorkflowView"
                 }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/agents/supervisor/runs": {
+      "post": {
+        "summary": "Start",
+        "operationId": "start_api_agents_supervisor_runs_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupervisorRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "List Runs",
+        "operationId": "list_runs_api_agents_supervisor_runs_get",
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Child Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/agents/supervisor/runs/{identifier}": {
+      "get": {
+        "summary": "Get Run",
+        "operationId": "get_run_api_agents_supervisor_runs__identifier__get",
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Identifier"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/agents/supervisor/runs/{identifier}/messages": {
+      "post": {
+        "summary": "Message",
+        "operationId": "message_api_agents_supervisor_runs__identifier__messages_post",
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Identifier"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Message"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/agents/supervisor/runs/{identifier}/cancel": {
+      "post": {
+        "summary": "Cancel",
+        "operationId": "cancel_api_agents_supervisor_runs__identifier__cancel_post",
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Identifier"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/agents/supervisor/runs/{identifier}/preview": {
+      "post": {
+        "summary": "Edit",
+        "operationId": "edit_api_agents_supervisor_runs__identifier__preview_post",
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Identifier"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Edits"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/agents/supervisor/runs/{identifier}/decision": {
+      "post": {
+        "summary": "Decide",
+        "operationId": "decide_api_agents_supervisor_runs__identifier__decision_post",
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Identifier"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/curious_relay__api_supervisor__Decision"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
               }
             }
           },
@@ -7947,6 +8233,52 @@
         ],
         "title": "Action"
       },
+      "AddRoutine": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "add_routine",
+            "title": "Kind",
+            "default": "add_routine"
+          },
+          "candidate_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Candidate Id"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "weekdays": {
+            "items": {
+              "type": "integer",
+              "maximum": 6.0,
+              "minimum": 0.0
+            },
+            "type": "array",
+            "maxItems": 7,
+            "minItems": 1,
+            "title": "Weekdays"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "candidate_id"
+        ],
+        "title": "AddRoutine"
+      },
       "AgentProposal": {
         "properties": {
           "id": {
@@ -8913,6 +9245,50 @@
         ],
         "title": "CoverageCount"
       },
+      "CreateDiscoveryDraft": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "create_discovery_draft",
+            "title": "Kind",
+            "default": "create_discovery_draft"
+          },
+          "candidate_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Candidate Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "candidate_id"
+        ],
+        "title": "CreateDiscoveryDraft"
+      },
+      "CreateStoryDraft": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "create_story_draft",
+            "title": "Kind",
+            "default": "create_story_draft"
+          },
+          "candidate_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Candidate Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "candidate_id"
+        ],
+        "title": "CreateStoryDraft"
+      },
       "Cue": {
         "properties": {
           "id": {
@@ -8943,25 +9319,6 @@
           "text"
         ],
         "title": "Cue"
-      },
-      "Decision": {
-        "properties": {
-          "action": {
-            "type": "string",
-            "enum": [
-              "approve",
-              "reject",
-              "cancel",
-              "fulfill"
-            ],
-            "title": "Action"
-          }
-        },
-        "type": "object",
-        "required": [
-          "action"
-        ],
-        "title": "Decision"
       },
       "DestinationInput": {
         "properties": {
@@ -9024,6 +9381,70 @@
           "prompt_id"
         ],
         "title": "DraftInput"
+      },
+      "Edits": {
+        "properties": {
+          "accept_partial": {
+            "type": "boolean",
+            "title": "Accept Partial",
+            "default": false
+          },
+          "expected_revision": {
+            "type": "integer",
+            "title": "Expected Revision"
+          },
+          "effects": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/SaveDailyPlan"
+                },
+                {
+                  "$ref": "#/components/schemas/AddRoutine"
+                },
+                {
+                  "$ref": "#/components/schemas/CreateStoryDraft"
+                },
+                {
+                  "$ref": "#/components/schemas/CreateDiscoveryDraft"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "kind",
+                "mapping": {
+                  "add_routine": "#/components/schemas/AddRoutine",
+                  "create_discovery_draft": "#/components/schemas/CreateDiscoveryDraft",
+                  "create_story_draft": "#/components/schemas/CreateStoryDraft",
+                  "save_daily_plan": "#/components/schemas/SaveDailyPlan"
+                }
+              }
+            },
+            "type": "array",
+            "maxItems": 6,
+            "minItems": 1,
+            "title": "Effects"
+          },
+          "allocations": {
+            "additionalProperties": {
+              "type": "integer",
+              "maximum": 180.0,
+              "minimum": 1.0
+            },
+            "propertyNames": {
+              "maxLength": 100,
+              "minLength": 1
+            },
+            "type": "object",
+            "title": "Allocations"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_revision",
+          "effects"
+        ],
+        "title": "Edits"
       },
       "EducationPlanInput": {
         "properties": {
@@ -10356,6 +10777,34 @@
         ],
         "title": "MemoryInput"
       },
+      "Message": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "expected_revision": {
+            "type": "integer",
+            "title": "Expected Revision"
+          },
+          "request_key": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Request Key"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text",
+          "expected_revision",
+          "request_key"
+        ],
+        "title": "Message"
+      },
       "Overview": {
         "properties": {
           "tasks": {
@@ -11307,6 +11756,33 @@
         ],
         "title": "RewardInput"
       },
+      "SaveDailyPlan": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "save_daily_plan",
+            "title": "Kind",
+            "default": "save_daily_plan"
+          },
+          "candidate_ids": {
+            "items": {
+              "type": "string",
+              "maxLength": 100,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 16,
+            "minItems": 1,
+            "title": "Candidate Ids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "candidate_ids"
+        ],
+        "title": "SaveDailyPlan"
+      },
       "Selection": {
         "properties": {
           "child_id": {
@@ -11481,6 +11957,41 @@
         ],
         "title": "SoccerConstraints"
       },
+      "SpaceConstraints": {
+        "properties": {
+          "location": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "indoor",
+                  "outdoor"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location"
+          },
+          "space_m2": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Space M2"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "SpaceConstraints"
+      },
       "StateChange": {
         "properties": {
           "action": {
@@ -11550,6 +12061,132 @@
           "action"
         ],
         "title": "StoryAction"
+      },
+      "SupervisorRequest": {
+        "properties": {
+          "child_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Child Id"
+          },
+          "goal": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Goal"
+          },
+          "local_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Local Date"
+          },
+          "minutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 180.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minutes"
+          },
+          "domains": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "reading",
+                    "soccer",
+                    "routines",
+                    "discoveries",
+                    "social"
+                  ]
+                },
+                "type": "array",
+                "maxItems": 5,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Domains"
+          },
+          "equipment": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "maxLength": 40,
+                  "minLength": 1
+                },
+                "type": "array",
+                "maxItems": 20
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Equipment"
+          },
+          "space": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SpaceConstraints"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "grade": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "PK",
+                  "K",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5",
+                  "6",
+                  "7",
+                  "8",
+                  "9",
+                  "10",
+                  "11",
+                  "12"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grade"
+          },
+          "request_key": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Request Key"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "child_id",
+          "goal",
+          "local_date",
+          "request_key"
+        ],
+        "title": "SupervisorRequest"
       },
       "SupportCardInput": {
         "properties": {
@@ -12626,6 +13263,61 @@
           "expires_at"
         ],
         "title": "WorkflowView"
+      },
+      "curious_relay__api_family__Decision": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "approve",
+              "reject",
+              "cancel",
+              "fulfill"
+            ],
+            "title": "Action"
+          }
+        },
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "title": "Decision"
+      },
+      "curious_relay__api_supervisor__Decision": {
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "title": "Revision"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "apply",
+              "reject"
+            ],
+            "title": "Decision"
+          },
+          "preview_hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Preview Hash"
+          },
+          "request_key": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Request Key"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "revision",
+          "decision",
+          "preview_hash",
+          "request_key"
+        ],
+        "title": "Decision"
       }
     }
   }
