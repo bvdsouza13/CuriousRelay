@@ -488,24 +488,35 @@ def caregiver_items(db: DB, p: Caregiver, kind: str | None = None):
     return {"items": [item_view(i) for i in db.scalars(q)]}
 
 
+def create_routine_record(db, p, *, child_id, title, payload):
+    capability(p, "manage_settings")
+    validate_item("routine", payload)
+    if child_id:
+        authorize_child(db, p, child_id)
+    return _create_item_record(db, p, "routine", child_id, title, payload)
+
+
+def _create_item_record(db, p, kind, child_id, title, payload):
+    row = Item(household_id=p.household_id, child_id=child_id, kind=kind, title=title, payload=payload)
+    db.add(row)
+    db.flush()
+    return row
+
+
 @router.post("/caregiver/items")
 def create_item(data: ItemInput, db: DB, p: Caregiver):
-    capability(p, "manage_settings")
-    validate_item(data.kind, data.payload)
-    if data.kind in {"discovery", "sports", "game", "project", "money_lesson"}:
-        capability(p, "approve_content")
-    if data.child_id:
-        authorize_child(db, p, data.child_id)
-    r = Item(
-        household_id=p.household_id,
-        child_id=data.child_id,
-        kind=data.kind,
-        title=data.title,
-        payload=data.payload,
-    )
-    db.add(r)
+    if data.kind == "routine":
+        row = create_routine_record(db, p, child_id=data.child_id, title=data.title, payload=data.payload)
+    else:
+        capability(p, "manage_settings")
+        validate_item(data.kind, data.payload)
+        if data.kind in {"discovery", "sports", "game", "project", "money_lesson"}:
+            capability(p, "approve_content")
+        if data.child_id:
+            authorize_child(db, p, data.child_id)
+        row = _create_item_record(db, p, data.kind, data.child_id, data.title, data.payload)
     db.commit()
-    return item_view(r)
+    return item_view(row)
 
 
 @router.patch("/caregiver/items/{id}")

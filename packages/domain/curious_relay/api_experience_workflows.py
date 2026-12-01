@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 
 from .agents.experience_workflows import build_experience_workflow, choose_candidate
 from .agents.schemas import Candidate
-from .api_catalog import AuthorInput, create_version
+from .api_catalog import create_private_draft_record
 from .api_common import capability, owned, payload_hash, visible_versions
 from .api_social import story_available
 from .auth import Principal, authorize_child, require_permission
@@ -204,6 +204,10 @@ def content_fingerprint(db, p, kind, identifier, version, *, lock):
         ),
         lock=lock,
     )
+    return content_source_fingerprint(source)
+
+
+def content_source_fingerprint(source):
     return payload_hash(
         {
             "id": source.id,
@@ -440,11 +444,13 @@ def graph_for(db, p, request, row, saver, decision):
             else:
                 source = db.get(ContentVersion, snapshot["story"]["source_id"])
                 payload = copied_story_payload(source)
-                result = create_version(
+                result = create_private_draft_record(
                     db,
                     p.household_id,
-                    AuthorInput(kind="social_story", title=payload["title"], payload=payload),
                     child_id=row.child_id,
+                    kind="social_story",
+                    title=payload["title"],
+                    payload=payload,
                 )
             db.flush()
             result_id = result.id

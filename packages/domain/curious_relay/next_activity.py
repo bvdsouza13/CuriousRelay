@@ -15,7 +15,7 @@ from .models.identity import Household
 from .routines import due_occurrence
 
 
-def next_activities(db, principal, at: datetime, *, respect_plan=True):
+def activity_cards(db, principal, at: datetime, *, respect_plan=False):
     profile = child(db, principal)
     household = db.get(Household, principal.household_id)
     scoped = principal.model_copy(update={"demo": False})
@@ -189,7 +189,20 @@ def next_activities(db, principal, at: datetime, *, respect_plan=True):
                     )
                     seen.add(key)
             result = planned + [item for item in result if identity(item) not in seen]
-    return result[:3]
+    return result
+
+
+def next_activities(db, principal, at: datetime, *, respect_plan=True):
+    return activity_cards(db, principal, at, respect_plan=respect_plan)[:3]
+
+
+def eligible_activity_pool(db, principal, at: datetime, limit=16):
+    from .agents.specialist_services import activity_candidates, child_scope
+
+    if not 1 <= limit <= 16:
+        raise ValueError("Candidate pool accepts a limit of 1 to 16.")
+    scoped = child_scope(db, principal, principal.child_id)
+    return [candidate for candidate, _ in activity_candidates(db, scoped, at, limit=limit)]
 
 
 def choose_next_activity(db, principal, at: datetime):

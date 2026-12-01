@@ -7,7 +7,7 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from .api_common import payload_hash
@@ -68,6 +68,8 @@ class SourcePayload(Strict):
     media_id: str | None = None
     origin: str = "caregiver_authored"
     transcript_version_id: str | None = None
+    source_version_id: str | None = Field(default=None, max_length=36)
+    source_payload_hash: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
     cues: list[SourceCue] = Field(default_factory=list, max_length=10000)
 
 
@@ -203,7 +205,13 @@ def validate_payload(kind, value, canonical_id, version, title):
         value["question_ids"] = [q["id"] for q in questions]
         return Passage.model_validate(value).model_dump() | {"questions": questions}
     if kind in {"source", "discovery"}:
-        return SourcePayload.model_validate(value).model_dump()
+        source = SourcePayload.model_validate(value)
+        linked = {"source_version_id", "source_payload_hash"}
+        if bool(source.source_version_id) != bool(source.source_payload_hash):
+            raise ValueError("A discovery's exact source ID and hash must be supplied together.")
+        if source.source_version_id and kind != "discovery":
+            raise ValueError("Only a discovery can derive from an approved source.")
+        return source.model_dump(exclude=None if source.source_version_id else linked)
     video = VideoPayload.model_validate(value)
     if video.provider == "youtube":
         from .media_sources import normalize_youtube_url
@@ -285,20 +293,27 @@ def create_version(db, household_id, data, *, child_id=None):
             validate_strategy_associations(payload, db, household_id, child_id=child_id)
         except ValueError as error:
             raise HTTPException(422, str(error)) from None
+    if data.kind == "discovery":
+        if latest and latest.payload.get("source_version_id"):
+            for field in ("source_version_id", "source_payload_hash"):
+                if payload.get(field, latest.payload[field]) != latest.payload[field]:
+                    raise HTTPException(409, "A revision must preserve the exact discovery source.")
+                payload[field] = latest.payload[field]
+        validate_discovery_lineage(db, household_id, child_id, payload)
     if data.kind in {"source", "discovery"}:
         references = []
         for activity_id in payload["activity_ids"]:
-            activity = db.scalar(
-                select(ContentVersion)
-                .where(
-                    ContentVersion.household_id == household_id,
-                    ContentVersion.canonical_id == activity_id,
-                    ContentVersion.status == "approved",
-                    ContentVersion.kind == ("drill" if payload["domain"] == "soccer" else "passage"),
-                )
-                .order_by(ContentVersion.created_at.desc())
-                .limit(1)
+            activity_query = select(ContentVersion).where(
+                ContentVersion.household_id == household_id,
+                ContentVersion.canonical_id == activity_id,
+                ContentVersion.status == "approved",
+                ContentVersion.kind == ("drill" if payload["domain"] == "soccer" else "passage"),
             )
+            if child_id is not None:
+                activity_query = activity_query.where(
+                    or_(ContentVersion.child_id.is_(None), ContentVersion.child_id == child_id)
+                )
+            activity = db.scalar(activity_query.order_by(ContentVersion.created_at.desc()).limit(1))
             if not activity:
                 raise HTTPException(
                     422, "Source relationships require approved activities in this household and coach."
@@ -374,6 +389,32 @@ def create_version(db, household_id, data, *, child_id=None):
     db.add(row)
     db.flush()
     return row
+
+
+def validate_discovery_lineage(db, household_id, child_id, payload):
+    if not payload.get("source_version_id"):
+        return
+    from types import SimpleNamespace
+
+    from .agents.tools import eligible_discovery_source
+
+    source = db.get(ContentVersion, payload["source_version_id"])
+    scope = SimpleNamespace(household_id=household_id, child_id=child_id, role="child", demo=False)
+    if (
+        child_id is None
+        or not source
+        or source.payload_hash != payload.get("source_payload_hash")
+        or not eligible_discovery_source(db, scope, source)
+    ):
+        raise HTTPException(422, "The discovery's exact approved instructional source is unavailable.")
+
+
+def create_private_draft_record(db, household_id, *, child_id, kind, title, payload):
+    if not child_id or kind not in {"social_story", "discovery"}:
+        raise ValueError("A private draft requires a child and a supported draft kind.")
+    return create_version(
+        db, household_id, AuthorInput(kind=kind, title=title, payload=payload), child_id=child_id
+    )
 
 
 @router.get("/caregiver/catalog")
@@ -662,6 +703,8 @@ def validate_for_publication(row, db=None):
                 validate_visual_associations(row.payload, db, row.household_id)
         elif row.kind in {"source", "discovery"}:
             SourcePayload.model_validate(row.payload)
+            if row.kind == "discovery" and db is not None:
+                validate_discovery_lineage(db, row.household_id, row.child_id, row.payload)
         elif row.kind == "video":
             video = VideoPayload.model_validate(row.payload)
             if db is not None:

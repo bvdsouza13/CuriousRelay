@@ -9,9 +9,9 @@ from .agents.provider import configured_provider
 from .agents.runner import plan
 from .agents.schemas import AgentProposal, AgentRequest, ProposalEdits
 from .agents.tools import SPECIALISTS, candidates, scope
-from .api_catalog import AuthorInput, create_version
+from .api_catalog import create_private_draft_record
 from .api_common import capability, owned, payload_hash
-from .api_family import DB, Caregiver, ItemInput, create_item
+from .api_family import DB, Caregiver, create_routine_record
 from .lifecycle import acquire_household_barrier
 from .models.agents import ProposalRecord
 from .models.application import ContentVersion, Outbox, now
@@ -236,27 +236,22 @@ def apply(id: str, db: DB, p: Caregiver, edits: ProposalEdits | None = None):
         if edits and edits.weekdays:
             raise HTTPException(422, "Weekdays apply to routines only.")
         original = db.get(ContentVersion, source.ref)
-        draft = create_version(
+        draft = create_private_draft_record(
             db,
             p.household_id,
-            AuthorInput(
-                kind="discovery",
-                title=action["title"],
-                payload=original.payload | {"visibility": "household"},
-            ),
+            child_id=row.child_id,
+            kind="discovery",
+            title=action["title"],
+            payload=original.payload | {"visibility": "household"},
         )
-        draft.child_id = row.child_id
         row.details = {**row.details, "result_id": draft.id}
-        db.commit()
     else:
-        create_item(
-            ItemInput(
-                kind="routine",
-                child_id=row.child_id,
-                title=action["title"],
-                payload={"weekdays": days, "points": 0, "source_version_id": source.ref},
-            ),
+        create_routine_record(
             db,
             p,
+            child_id=row.child_id,
+            title=action["title"],
+            payload={"weekdays": days, "points": 0, "source_version_id": source.ref},
         )
+    db.commit()
     return view(row)

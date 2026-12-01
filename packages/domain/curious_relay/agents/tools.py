@@ -97,3 +97,66 @@ def candidates(db, principal, kind, child_id, refs, *, lock=False, tool=None):
     if refs and set(refs) != {r.ref for r in rows}:
         raise HTTPException(409, "A selected source is unavailable. Refresh the proposal.")
     return rows
+
+
+def eligible_discovery_source(db, principal, row):
+    """Require a current approved instructional source and exact accessible dependencies."""
+    from ..api_common import visible_versions
+    from ..models.application import Lesson, Media
+
+    value = row.payload
+    if (
+        row.kind != "source"
+        or row.status != "approved"
+        or row.household_id != principal.household_id
+        or row.child_id not in {None, principal.child_id}
+        or is_erased(db, principal.household_id, child_id=row.child_id, content_id=row.id)
+        or row.payload_hash != payload_hash(value)
+        or value.get("contains_child_data") is not False
+        or value.get("usage_status") not in {"owned", "licensed", "public_domain", "permission_granted"}
+        or value.get("domain") not in {"reading", "soccer"}
+    ):
+        return False
+
+    kind = "drill" if value["domain"] == "soccer" else "passage"
+    activities = value.get("activity_ids", [])
+    if activities:
+        visible = {
+            activity.canonical_id: activity.version for activity in visible_versions(db, principal, kind)
+        }
+        if any(identifier not in visible for identifier in activities):
+            return False
+        if value.get("activity_version_ids", []) != [visible[identifier] for identifier in activities]:
+            return False
+
+    if value.get("media_id"):
+        media = db.get(Media, value["media_id"])
+        if (
+            not media
+            or media.household_id != principal.household_id
+            or media.child_id is not None
+            or media.purpose not in {"lesson", "instructional_source"}
+            or media.deleted_at
+        ):
+            return False
+    if value.get("transcript_version_id"):
+        transcript = db.get(ContentVersion, value["transcript_version_id"])
+        if (
+            not transcript
+            or transcript.kind != "transcript"
+            or transcript.status != "approved"
+            or transcript.household_id != principal.household_id
+            or transcript.child_id is not None
+            or is_erased(db, principal.household_id, content_id=transcript.id)
+        ):
+            return False
+        lesson = db.get(Lesson, transcript.canonical_id)
+        if (
+            not lesson
+            or lesson.household_id != principal.household_id
+            or lesson.child_id is not None
+            or lesson.transcript_version_id != transcript.id
+            or lesson.media_id != value.get("media_id")
+        ):
+            return False
+    return True
