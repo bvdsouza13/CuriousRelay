@@ -592,9 +592,18 @@ async def _recover_queue(settings):
     async with app.open_async():
         stalled = await app.job_manager.get_stalled_jobs(seconds_since_heartbeat=90)
         for job in stalled:
+            from .agents.supervisor_worker import TASK as SUPERVISOR_TASK
+            from .agents.worker import TASK as AGENT_TASK
             from .catalog_operations import WORK_TASK_NAME
 
-            if job.task_name not in {TASK_NAME, CATALOG_TASK_NAME, REMINDER_TASK_NAME, WORK_TASK_NAME}:
+            if job.task_name not in {
+                TASK_NAME,
+                CATALOG_TASK_NAME,
+                REMINDER_TASK_NAME,
+                WORK_TASK_NAME,
+                SUPERVISOR_TASK,
+                AGENT_TASK,
+            }:
                 continue
             try:
                 await app.job_manager.retry_job(job)
