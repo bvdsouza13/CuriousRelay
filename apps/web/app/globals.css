@@ -287,6 +287,11 @@ legend {
   background: #fffefa;
   color: var(--ink);
 }
+.field select {
+  /* WebKit lets long option text overflow the native control. */
+  overflow: clip;
+  text-overflow: ellipsis;
+}
 textarea {
   resize: vertical;
   min-height: 140px;
