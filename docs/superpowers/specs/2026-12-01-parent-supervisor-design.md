@@ -1,6 +1,6 @@
-# Parent supervisor — proposed design
+# Parent supervisor — approved design
 
-Status: **approved for execution by the user on 1 December 2026; implementation in progress**. Prepared 1 December 2026 in response to “Could we have built a supervisor agent? and show me a plan how.” The user selected **parents first; children receive approved plans**. Local processing and disabled external processing of private child data are existing preferences. Other choices below are engineering recommendations, not new user approvals.
+Status: **implemented and verified on 1 December 2026**. Prepared 1 December 2026 in response to “Could we have built a supervisor agent? and show me a plan how.” The user selected **parents first; children receive approved plans**. Local processing and disabled external processing of private child data are existing preferences. Other choices below are engineering recommendations, not new user approvals.
 
 ## Intent
 
