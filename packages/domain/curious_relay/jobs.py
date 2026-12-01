@@ -438,6 +438,9 @@ def make_queue(settings, *, transcriber=None):
     from .agents.worker import register_agent_task
 
     register_agent_task(app, settings)
+    from .agents.supervisor_worker import register_supervisor_task
+
+    register_supervisor_task(app, settings)
 
     return app
 
@@ -469,6 +472,7 @@ def dispatch_outbox(settings, queue=None, limit=50):
                                 "catalog_work",
                                 "learning_projection",
                                 "agent_plan",
+                                "supervisor_plan",
                             ]
                         ),
                         Outbox.dispatched_at.is_(None),
@@ -479,6 +483,12 @@ def dispatch_outbox(settings, queue=None, limit=50):
                 )
             )
             for event in events:
+                if event.kind == "supervisor_plan":
+                    from .agents.supervisor_worker import dispatch_supervisor
+
+                    dispatch_supervisor(db, event, queue)
+                    count += 1
+                    continue
                 if event.kind == "agent_plan":
                     from .agents.worker import dispatch_agent
 
@@ -769,6 +779,7 @@ def scheduler_tick(settings):
 
 
 def _schedule_household(settings):
+    from .agents.supervisor_worker import reconcile_supervisors
     from .agents.worker import reconcile_agent_plans
     from .catalog_operations import reconcile_catalog_work
     from .integrations.workflows import cleanup_workflow_state
@@ -776,6 +787,7 @@ def _schedule_household(settings):
     from .routines import enqueue_due_reminders
 
     agents_reconciled = reconcile_agent_plans(settings)
+    supervisors_reconciled = reconcile_supervisors(settings)
     lifecycle_reconciled = reconcile_lifecycle(settings)
     catalog_work_reconciled = reconcile_catalog_work(settings)
     reminders_enqueued = enqueue_due_reminders(settings)
@@ -791,6 +803,7 @@ def _schedule_household(settings):
     return {
         "lifecycle_reconciled": lifecycle_reconciled,
         "agents_reconciled": agents_reconciled,
+        "supervisors_reconciled": supervisors_reconciled,
         "catalog_work_reconciled": catalog_work_reconciled,
         "cleaned": cleaned,
         "reconciled": reconciled,

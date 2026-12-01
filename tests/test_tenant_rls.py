@@ -79,6 +79,7 @@ def test_real_runtime_role_scopes_reads_writes_and_pool_reuse(settings, monkeypa
                 "database_url": engines[0].url.render_as_string(hide_password=False),
                 "identity_database_url": engines[1].url.render_as_string(hide_password=False),
                 "worker_database_url": engines[2].url.render_as_string(hide_password=False),
+                "supervisor_enabled": True,
             }
         )
         app = create_app(role_settings)
@@ -138,6 +139,50 @@ def test_real_runtime_role_scopes_reads_writes_and_pool_reuse(settings, monkeypa
             applied = first.post(f"{path}/decision", headers=first_headers, json=decision)
             assert applied.is_success, applied.text
             assert applied.json()["status"] == "applied"
+            # The supervisor uses the same non-owner roles and checkpoint policy.
+            from curious_relay.agents.supervisor_provider import RulesSupervisorProvider
+            from curious_relay.agents.supervisor_worker import run_supervisor
+            from curious_relay.supervisor_service import today
+
+            with Session(admin) as clock_db:
+                home = clock_db.get(Household, first.get("/api/me").json()["household"]["id"])
+                household_id, local_date = home.id, today(home).isoformat()
+            started = first.post(
+                "/api/agents/supervisor/runs",
+                headers=first_headers,
+                json={
+                    "child_id": family_children[0],
+                    "goal": "Plan a routine",
+                    "domains": ["routines"],
+                    "local_date": local_date,
+                    "request_key": "tenant-supervisor",
+                },
+            )
+            assert started.status_code == 202, started.text
+            supervisor = started.json()
+            supervisor_path = f"/api/agents/supervisor/runs/{supervisor['id']}"
+            run_supervisor(
+                role_settings.model_copy(update={"database_url": role_settings.worker_database_url}),
+                household_id,
+                supervisor["id"],
+                supervisor["revision"],
+                provider=RulesSupervisorProvider(),
+            )
+            supervisor = first.get(supervisor_path).json()
+            assert supervisor["status"] == "awaiting_review", supervisor
+            assert second.get(supervisor_path).status_code == 404
+            approved_supervisor = first.post(
+                supervisor_path + "/decision",
+                headers=first_headers,
+                json={
+                    "decision": "apply",
+                    "revision": supervisor["revision"],
+                    "preview_hash": supervisor["preview"]["preview_hash"],
+                    "request_key": "role-apply",
+                },
+            )
+            assert approved_supervisor.is_success, approved_supervisor.text
+            assert approved_supervisor.json()["status"] == "applied"
             uploaded = first.post(
                 "/api/caregiver/lessons/media",
                 headers=first_headers,

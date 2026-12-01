@@ -3,7 +3,18 @@
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from sqlalchemy import JSON, CheckConstraint, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
+from sqlalchemy import (
+    JSON,
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+    text,
+)
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .base import Base
@@ -30,6 +41,24 @@ class Item(Owned, Base):
     title: Mapped[str] = mapped_column(String(200))
     payload: Mapped[dict] = mapped_column(JSON, default=dict)
     status: Mapped[str] = mapped_column(String(30), default="approved")
+    __table_args__ = (
+        Index(
+            "uq_supervisor_request_key",
+            "household_id",
+            text("(payload ->> 'request_key')"),
+            unique=True,
+            postgresql_where=text("kind = 'supervisor_workflow'"),
+        ),
+        Index(
+            "uq_supervisor_step_identity",
+            "household_id",
+            text("(payload ->> 'run_id')"),
+            text("(payload ->> 'revision')"),
+            text("(payload ->> 'task_id')"),
+            unique=True,
+            postgresql_where=text("kind = 'supervisor_step'"),
+        ),
+    )
 
 
 class ContentVersion(Owned, Base):
@@ -191,9 +220,9 @@ class RoutineCompletion(Owned, Base):
 
 
 class Reminder(Owned, Base):
-    __tablename__ = 'reminders'
-    routine_id: Mapped[str] = mapped_column(ForeignKey('items.id'))
+    __tablename__ = "reminders"
+    routine_id: Mapped[str] = mapped_column(ForeignKey("items.id"))
     occurrence: Mapped[str] = mapped_column(String(100))
     due_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
-    status: Mapped[str] = mapped_column(String(30), default='queued')
-    __table_args__ = (UniqueConstraint('child_id', 'routine_id', 'occurrence'),)
+    status: Mapped[str] = mapped_column(String(30), default="queued")
+    __table_args__ = (UniqueConstraint("child_id", "routine_id", "occurrence"),)
