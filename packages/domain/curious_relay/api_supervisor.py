@@ -258,3 +258,15 @@ def decide(identifier: str, body: Decision, request: Request, db: DB, p: Editor)
     db.commit()
     close_parent_interrupt(request.app.state.settings, p.household_id, row.id)
     return restricted_view(db, p, row, request.app.state.settings)
+
+
+@router.get("/{identifier}/sources/{candidate_id}")
+def inspect_source(identifier: str, candidate_id: str, request: Request, db: DB, p: Editor):
+    from .supervisor_sources import source_details
+
+    row = fetch(db, p, identifier)
+    preview = restricted_view(db, p, row, request.app.state.settings)["preview"]
+    candidate = next((c for c in (preview or {}).get("candidates", []) if c["id"] == candidate_id), None)
+    if candidate is None:
+        raise HTTPException(404, "Source unavailable.")
+    return source_details(db, child_scope(db, p, row.child_id), candidate)
