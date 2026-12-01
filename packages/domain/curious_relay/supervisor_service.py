@@ -135,14 +135,31 @@ def request_constraints(request, turns):
             for word in re.findall(r"\b(?:indoors?|outdoors?|inside|outside)\b", sentence)
         }
         if locations and (followup or not (request.space and request.space.location)):
-            if len(locations) == 1:
+            # A mention in a question, condition or negation cannot authorize a location.
+            location_text = re.sub(
+                r"\b(?:no|without) (?:a |any )?(?:ball|cones|goal|net|wall|markers)\b", "", sentence
+            )
+            uncertain_location = "?" in location_text or re.search(
+                r"\b(?:cannot|not|no|never|without|unavailable|impossible|maybe|perhaps|if|unless|"
+                r"might|possibly|rather than|instead of)\b|n['’]t\b",
+                location_text,
+            )
+            # For corrections accept direct instructions, a location answer, or a time/location pair.
+            affirmative = not followup or re.search(
+                r"(?:^|[.!;]\s*)(?:please\s+)?(?:(?:stay|go|practice|play|train|move(?: practice)?)\s+"
+                r"|(?:make it )?\d+\s+minutes?\s+)?(?:indoors?|outdoors?|inside|outside)"
+                r"(?:\s+(?:today|now|instead))?[.!]?(?:\s*$|\s+(?:please|thanks)[.!]?$)",
+                location_text.strip(),
+            )
+            if len(locations) == 1 and not uncertain_location and affirmative:
                 space = SpaceConstraints(location=locations.pop(), space_m2=space.space_m2 if space else None)
                 unresolved.pop("location", None)
             else:
                 unresolved["location"] = "Confirm the available practice location."
         for term in ("ball", "cones", "goal", "net", "wall", "markers"):
             if followup and re.search(
-                rf"\b{term} (?:is|are) (?:now )?available\b|\b(?:we (?:now )?have|we can (?:now )?use) (?:a |some )?{term}\b",
+                rf"\b{term} (?:is|are) (?:now )?available\b|"
+                rf"\b(?:we (?:now )?have|we can (?:now )?use) (?:a |some )?{term}\b",
                 sentence,
             ):
                 excluded.discard(term)

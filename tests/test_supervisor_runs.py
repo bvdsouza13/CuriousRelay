@@ -123,3 +123,48 @@ def test_followup_equipment_changes_replace_the_prior_availability():
         request, [*restricted, {"text": "Cones are available now."}]
     )
     assert set(effective.equipment) == {"ball", "cones"} and not excluded and not unresolved
+
+
+def test_negative_or_uncertain_location_never_authorizes_outdoor_only_drill():
+    from curious_relay.agents.supervisor_schemas import Candidate, SaveDailyPlan, SpaceConstraints
+    from curious_relay.supervisor_service import request_constraints
+
+    drill = Candidate(
+        id="drill",
+        source_id="drill",
+        source_kind="drill",
+        source_hash="a" * 64,
+        title="Field practice",
+        domain="soccer",
+        allowed_locations=["outdoor"],
+    )
+    request = SupervisorRequest(
+        child_id="child",
+        goal="Practice today",
+        request_key="key",
+        local_date=date.today(),
+        space=SpaceConstraints(location="indoor"),
+    )
+    for statement in [
+        "We cannot go outside.",
+        "We can’t practice outdoors.",
+        "Outside is not possible.",
+        "Practice without going outdoors.",
+        "Maybe outside?",
+        "If we can go outside",
+        "Going outside would be dangerous.",
+    ]:
+        effective, excluded, constraints = request_constraints(request, [{"text": statement}])
+        assert effective.space.location == "indoor", statement
+        preview = build_preview(
+            effective,
+            [drill],
+            [SaveDailyPlan(candidate_ids=["drill"])],
+            {},
+            2,
+            "settings",
+            request.local_date,
+            excluded=excluded,
+            constraints=constraints,
+        )
+        assert preview["unresolved"], statement
