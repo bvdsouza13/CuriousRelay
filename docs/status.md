@@ -34,6 +34,14 @@ After the core release, two LangGraph workflows were added under **Parent → Fa
 
 See the [release verification](verification/phase-1-2-2026-12-01.md) for current test results and [storage, workflows and rollback](implementation/phase-1-2-data-and-workflows.md) for operational details. These results supersede the earlier release's counts.
 
+## Parent supervisor
+
+**Plan with Relay** adds one coordinating supervisor above the four existing specialist roles. Parents make and refine a request across reading, soccer, routines, discoveries and social stories. LangGraph runs bounded read-only delegations and persists clarification and review interrupts. Exact approval applies the displayed changes atomically. Children receive approved Today plans; story and discovery copies stay private until separately published.
+
+The evaluated local Qwen3 model scored 53/55 on the synthetic routing set. A separate five-request paired graph comparison produced five valid first previews with the model and four with guided rules, with one scripted correction bringing rules to five. These development fixtures are not real-family outcome measurements. Local inference has no cloud fallback; guided rules mode is explicitly labeled. The feature defaults off for new deployments and requires the documented local artifact, interpreter and digest to use model reasoning.
+
+See [the parent guide](supervisor.md), [local model setup](supervisor-model.md), and [verification and release limits](verification/parent-supervisor-2026-12-01.md). PostgreSQL remains canonical; optional vector and graph projections do not hold the supervisor conversation.
+
 ## Acceptance checks requiring the selected deployment or owner
 
 - Physical iPad/Safari microphone capture, permission/interruption handling, orientation, accessibility,
@@ -57,5 +65,5 @@ See the [release verification](verification/phase-1-2-2026-12-01.md) for current
 Live broadcasts, cloud diary recognition, automatic inferred memory, fine-tuning, generated images,
 combined missions, runtime-generated passage proposals, TTS, translations beyond English, external notifications and brokerage-specific import parsers
 remain optional extensions. The selected installation uses in-app reminders, manual verified financial
-inputs and a documented canonical CSV format. No payments, public deployment, GitHub push or real-family
+inputs and a documented canonical CSV format. No payments, public deployment or real-family
 migration was performed.

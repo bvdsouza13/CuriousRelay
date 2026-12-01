@@ -2357,6 +2357,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/agents/supervisor/runs/{identifier}/sources/{candidate_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Inspect Source */
+        get: operations["inspect_source_api_agents_supervisor_runs__identifier__sources__candidate_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/building/projects": {
         parameters: {
             query?: never;
@@ -9781,6 +9798,41 @@ export interface operations {
                 "application/json": components["schemas"]["curious_relay__api_supervisor__Decision"];
             };
         };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    inspect_source_api_agents_supervisor_runs__identifier__sources__candidate_id__get: {
+        parameters: {
+            query: {
+                revision: number;
+                preview_hash: string;
+            };
+            header?: never;
+            path: {
+                identifier: string;
+                candidate_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description Successful Response */
             200: {
