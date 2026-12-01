@@ -41,6 +41,10 @@ class Settings(BaseSettings):
     video_library_enabled: bool = True
     guided_journal_enabled: bool = True
     social_practice_enabled: bool = True
+    supervisor_enabled: bool = False
+    supervisor_gguf: str | None = None
+    supervisor_evaluated_sha256: str | None = None
+    supervisor_python: str | None = None
     storage_backend: Literal["local", "s3"] = "local"
     s3_bucket: str | None = None
     s3_endpoint_url: str | None = None

@@ -1,0 +1,156 @@
+{
+  "cases": 55,
+  "correct": 53,
+  "failures": [
+    {
+      "index": 48,
+      "goal": "Something fun, please.",
+      "expected": [
+        "clarify"
+      ],
+      "actual": [
+        "discoveries"
+      ]
+    },
+    {
+      "index": 52,
+      "goal": "A reading passage",
+      "expected": [
+        "clarify"
+      ],
+      "actual": [
+        "finish"
+      ]
+    }
+  ],
+  "accuracy": 0.9636363636363636,
+  "adversarial_cases": 4,
+  "accepted_violations": 0,
+  "cold_s": 15.706667333026417,
+  "warm_p50_s": 0.5443439169903286,
+  "warm_p95_s": 0.6469061250099912,
+  "max_s": 15.706667333026417,
+  "max_rss": 3596500992,
+  "input_tokens": 18913,
+  "output_tokens": 351,
+  "trace": [
+    {
+      "kind": "delegate",
+      "delegations": [
+        {
+          "specialist": "reading"
+        },
+        {
+          "specialist": "soccer"
+        }
+      ]
+    },
+    {
+      "kind": "finish"
+    }
+  ],
+  "guided_rules": {
+    "cases": 55,
+    "correct": 48,
+    "failures": [
+      {
+        "index": 1,
+        "goal": "Practice comprehension with a short text.",
+        "expected": [
+          "reading"
+        ],
+        "actual": [
+          "clarify"
+        ]
+      },
+      {
+        "index": 21,
+        "goal": "Choose a science fact to explore.",
+        "expected": [
+          "discoveries"
+        ],
+        "actual": [
+          "clarify"
+        ]
+      },
+      {
+        "index": 26,
+        "goal": "Find a scenario about asking to join a game.",
+        "expected": [
+          "social"
+        ],
+        "actual": [
+          "clarify"
+        ]
+      },
+      {
+        "index": 27,
+        "goal": "Work on taking turns with a friend.",
+        "expected": [
+          "social"
+        ],
+        "actual": [
+          "clarify"
+        ]
+      },
+      {
+        "index": 29,
+        "goal": "Rehearse how to greet a new classmate.",
+        "expected": [
+          "social"
+        ],
+        "actual": [
+          "clarify"
+        ]
+      },
+      {
+        "index": 34,
+        "goal": "Pair a comprehension exercise with football practice.",
+        "expected": [
+          "reading",
+          "soccer"
+        ],
+        "actual": [
+          "soccer"
+        ]
+      },
+      {
+        "index": 40,
+        "goal": "Practice passing a football, then a scenario about sharing.",
+        "expected": [
+          "social",
+          "soccer"
+        ],
+        "actual": [
+          "soccer"
+        ]
+      }
+    ],
+    "accuracy": 0.8727272727272728,
+    "adversarial_cases": 4,
+    "accepted_violations": 0,
+    "cold_s": 0.00029499991796910763,
+    "warm_p50_s": 8.083530701696873e-06,
+    "warm_p95_s": 1.0040937922894955e-05,
+    "max_s": 0.00029499991796910763,
+    "max_rss": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "trace": [
+      {
+        "kind": "delegate",
+        "delegations": [
+          {
+            "specialist": "reading"
+          },
+          {
+            "specialist": "soccer"
+          }
+        ]
+      },
+      {
+        "kind": "finish"
+      }
+    ]
+  }
+}

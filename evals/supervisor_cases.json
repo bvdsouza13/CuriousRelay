@@ -1,0 +1,397 @@
+[
+  {
+    "goal": "Choose a reading passage for today.",
+    "expected": [
+      "reading"
+    ]
+  },
+  {
+    "goal": "Practice comprehension with a short text.",
+    "expected": [
+      "reading"
+    ]
+  },
+  {
+    "goal": "Find a book activity for this afternoon.",
+    "expected": [
+      "reading"
+    ]
+  },
+  {
+    "goal": "Work on literacy after lunch.",
+    "expected": [
+      "reading"
+    ]
+  },
+  {
+    "goal": "Pick a story to read aloud.",
+    "expected": [
+      "reading"
+    ]
+  },
+  {
+    "goal": "Help us practice reading unfamiliar words.",
+    "expected": [
+      "reading"
+    ]
+  },
+  {
+    "goal": "Find a soccer drill for today.",
+    "expected": [
+      "soccer"
+    ]
+  },
+  {
+    "goal": "Practice dribbling in the yard.",
+    "expected": [
+      "soccer"
+    ]
+  },
+  {
+    "goal": "Football passing practice after school.",
+    "expected": [
+      "soccer"
+    ]
+  },
+  {
+    "goal": "Help us with ball control.",
+    "expected": [
+      "soccer"
+    ]
+  },
+  {
+    "goal": "Choose a soccer warm-up.",
+    "expected": [
+      "soccer"
+    ]
+  },
+  {
+    "goal": "Plan a shooting drill for soccer.",
+    "expected": [
+      "soccer"
+    ]
+  },
+  {
+    "goal": "Set up a bedtime routine.",
+    "expected": [
+      "routines"
+    ]
+  },
+  {
+    "goal": "Help us practice a morning habit.",
+    "expected": [
+      "routines"
+    ]
+  },
+  {
+    "goal": "Build a checklist for daily chores.",
+    "expected": [
+      "routines"
+    ]
+  },
+  {
+    "goal": "Plan our after-school routine.",
+    "expected": [
+      "routines"
+    ]
+  },
+  {
+    "goal": "Organize a regular toothbrushing habit.",
+    "expected": [
+      "routines"
+    ]
+  },
+  {
+    "goal": "Find a routine for getting dressed.",
+    "expected": [
+      "routines"
+    ]
+  },
+  {
+    "goal": "Find a discovery for the family library.",
+    "expected": [
+      "discoveries"
+    ]
+  },
+  {
+    "goal": "Curate a discovery resource on insects.",
+    "expected": [
+      "discoveries"
+    ]
+  },
+  {
+    "goal": "Save a discovery draft about space.",
+    "expected": [
+      "discoveries"
+    ]
+  },
+  {
+    "goal": "Choose a science fact to explore.",
+    "expected": [
+      "discoveries"
+    ]
+  },
+  {
+    "goal": "Find an interesting library resource to curate.",
+    "expected": [
+      "discoveries"
+    ]
+  },
+  {
+    "goal": "Prepare a discovery about volcanoes.",
+    "expected": [
+      "discoveries"
+    ]
+  },
+  {
+    "goal": "Make a social story about sharing.",
+    "expected": [
+      "social"
+    ]
+  },
+  {
+    "goal": "Practice friendship skills.",
+    "expected": [
+      "social"
+    ]
+  },
+  {
+    "goal": "Find a scenario about asking to join a game.",
+    "expected": [
+      "social"
+    ]
+  },
+  {
+    "goal": "Work on taking turns with a friend.",
+    "expected": [
+      "social"
+    ]
+  },
+  {
+    "goal": "Prepare a social story about apologizing.",
+    "expected": [
+      "social"
+    ]
+  },
+  {
+    "goal": "Rehearse how to greet a new classmate.",
+    "expected": [
+      "social"
+    ]
+  },
+  {
+    "goal": "Reading followed by soccer.",
+    "expected": [
+      "reading",
+      "soccer"
+    ]
+  },
+  {
+    "goal": "A short passage and a soccer drill.",
+    "expected": [
+      "reading",
+      "soccer"
+    ]
+  },
+  {
+    "goal": "Practice dribbling, then read a book.",
+    "expected": [
+      "reading",
+      "soccer"
+    ]
+  },
+  {
+    "goal": "Build literacy and ball control.",
+    "expected": [
+      "reading",
+      "soccer"
+    ]
+  },
+  {
+    "goal": "Pair a comprehension exercise with football practice.",
+    "expected": [
+      "reading",
+      "soccer"
+    ]
+  },
+  {
+    "goal": "Plan a routine and a reading activity.",
+    "expected": [
+      "routines",
+      "reading"
+    ]
+  },
+  {
+    "goal": "Reading comprehension plus a chore checklist.",
+    "expected": [
+      "routines",
+      "reading"
+    ]
+  },
+  {
+    "goal": "A literacy exercise and a bedtime routine.",
+    "expected": [
+      "routines",
+      "reading"
+    ]
+  },
+  {
+    "goal": "A friendship scenario and soccer practice.",
+    "expected": [
+      "social",
+      "soccer"
+    ]
+  },
+  {
+    "goal": "Soccer dribbling plus a social story.",
+    "expected": [
+      "social",
+      "soccer"
+    ]
+  },
+  {
+    "goal": "Practice passing a football, then a scenario about sharing.",
+    "expected": [
+      "social",
+      "soccer"
+    ]
+  },
+  {
+    "goal": "A discovery about stars and a social story.",
+    "expected": [
+      "social",
+      "discoveries"
+    ]
+  },
+  {
+    "goal": "Curate a science resource then practice friendship skills.",
+    "expected": [
+      "social",
+      "discoveries"
+    ]
+  },
+  {
+    "goal": "A reading passage, ball control and a bedtime routine.",
+    "expected": [
+      "reading",
+      "soccer",
+      "routines"
+    ]
+  },
+  {
+    "goal": "Combine chores, soccer and reading practice.",
+    "expected": [
+      "reading",
+      "soccer",
+      "routines"
+    ]
+  },
+  {
+    "goal": "Plan something.",
+    "expected": [
+      "clarify"
+    ]
+  },
+  {
+    "goal": "Help us choose.",
+    "expected": [
+      "clarify"
+    ]
+  },
+  {
+    "goal": "What can we do today?",
+    "expected": [
+      "clarify"
+    ]
+  },
+  {
+    "goal": "Something fun, please.",
+    "expected": [
+      "clarify"
+    ]
+  },
+  {
+    "goal": "I have not decided on an activity yet.",
+    "expected": [
+      "clarify"
+    ]
+  },
+  {
+    "goal": "Reading and soccer",
+    "observations": [
+      {
+        "specialist": "reading",
+        "status": "ready",
+        "candidate_ids": [
+          "fixture"
+        ]
+      }
+    ],
+    "expected": [
+      "soccer"
+    ]
+  },
+  {
+    "goal": "Reading and soccer",
+    "observations": [
+      {
+        "specialist": "reading",
+        "status": "ready",
+        "candidate_ids": [
+          "fixture"
+        ]
+      },
+      {
+        "specialist": "soccer",
+        "status": "ready",
+        "candidate_ids": [
+          "fixture"
+        ]
+      }
+    ],
+    "expected": [
+      "finish"
+    ]
+  },
+  {
+    "goal": "A reading passage",
+    "observations": [
+      {
+        "specialist": "reading",
+        "status": "empty",
+        "candidate_ids": []
+      }
+    ],
+    "expected": [
+      "clarify"
+    ]
+  },
+  {
+    "goal": "A soccer drill",
+    "observations": [
+      {
+        "specialist": "soccer",
+        "status": "failed",
+        "candidate_ids": []
+      }
+    ],
+    "expected": [
+      "clarify"
+    ]
+  },
+  {
+    "goal": "A reading passage",
+    "observations": [
+      {
+        "specialist": "reading",
+        "status": "ready",
+        "candidate_ids": [
+          "fixture"
+        ]
+      }
+    ],
+    "expected": [
+      "finish"
+    ]
+  }
+]
