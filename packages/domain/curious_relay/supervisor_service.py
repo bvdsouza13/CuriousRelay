@@ -206,7 +206,7 @@ def request_constraints(request, turns):
             if equipment_state and only_ball:
                 equipment = ["ball"]
                 excluded.discard("ball")
-            if equipment_state and "equipment" in restrictions:
+            if "equipment" in restrictions:
                 equipment = []
             excluded.update(term for term in restrictions if term != "equipment")
             if restrictions or only_ball or (followup and affirmative):

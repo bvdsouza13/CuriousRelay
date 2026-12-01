@@ -293,3 +293,45 @@ def test_uncertain_correction_cannot_apply_disallowed_drill(studio, db, owner, f
     assert not corrected["preview"]["unresolved"]
     assert post_decision(studio, corrected).status_code == 200
     assert daily_plans(db)
+
+
+def test_equipment_free_goal_excludes_available_equipment_from_initial_plan(studio, db, owner):
+    from test_experience_workflows import learner
+    from test_supervisor_local_model import seed_sources
+    from test_supervisor_review import ROOT, daily_plans, plan, post_decision, queued
+
+    client, headers, _ = studio
+    child = learner(client, headers)
+    seed_sources(db, owner, child)
+    row = plan(
+        studio,
+        owner,
+        queued(
+            studio,
+            child,
+            domains=["soccer"],
+            goal="Soccer with no equipment",
+            minutes=15,
+            equipment=["ball"],
+            space={"location": "outdoor", "space_m2": 12},
+        ),
+    )
+    assert not row["preview"]["candidates"]
+    assert post_decision(studio, row).status_code == 409
+    assert not daily_plans(db)
+
+    confirmed = client.post(
+        f"{ROOT}/{row['id']}/messages",
+        headers=headers,
+        json={
+            "text": "We can now use a ball.",
+            "expected_revision": row["revision"],
+            "request_key": "confirm",
+        },
+    )
+    assert confirmed.status_code == 202, confirmed.text
+    corrected = plan(studio, owner, confirmed.json())
+    [candidate] = corrected["preview"]["candidates"]
+    assert candidate["equipment"] == ["ball"]
+    assert post_decision(studio, corrected).status_code == 200
+    assert daily_plans(db)
