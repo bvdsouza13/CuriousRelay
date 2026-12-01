@@ -6,9 +6,11 @@ A scripted, narrated walkthrough lives in [`demo/`](../demo/). It starts its **o
 
 **Watch it:** [curious-relay-walkthrough.mp4](demo/curious-relay-walkthrough.mp4) (4 min 25 s, 1280×800, spoken narration plus English subtitles; captions are also burned into the picture). The same captions are in [curious-relay-walkthrough.srt](demo/curious-relay-walkthrough.srt).
 
+No sound? VS Code's built-in preview cannot decode the MP4's AAC audio. Open the MP4 in QuickTime Player or a browser, or open [curious-relay-walkthrough.webm](demo/curious-relay-walkthrough.webm) (VP9 + Opus), which plays with sound in VS Code too.
+
 ```sh
 export PATH="$PWD/.tools/node/bin:$PATH"
-npm run demo:record        # headless; rewrites docs/demo/curious-relay-walkthrough.mp4 and .srt
+npm run demo:record        # headless; rewrites docs/demo/curious-relay-walkthrough.mp4, .webm and .srt
 npm run demo:present       # opens a visible browser and plays the same walkthrough at a slower pace
 npm run demo:present:step  # visible browser that pauses at every chapter; press Resume in the Playwright Inspector
 DEMO_VOICE=1 npm run demo:present   # presenter mode that also speaks each caption aloud

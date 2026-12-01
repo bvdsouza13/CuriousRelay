@@ -54,6 +54,19 @@ def write_srt(lines, path):
     path.write_text("\n".join(blocks), encoding="utf-8")
 
 
+def make_webm(ffmpeg, mp4, *, with_audio):
+    """VP9 + Opus copy. VS Code's built-in preview (and other players without
+    licensed codecs) shows the MP4's H.264 picture but cannot decode its AAC sound."""
+    webm = mp4.with_suffix(".webm")
+    command = [ffmpeg, "-y", "-loglevel", "error", "-i", str(mp4), "-map", "0:v"]
+    command += ["-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "36"]
+    command += ["-deadline", "good", "-cpu-used", "4", "-row-mt", "1"]
+    if with_audio:
+        command += ["-map", "0:a", "-c:a", "libopus", "-b:a", "96k", "-map", "0:s", "-c:s", "webvtt"]
+    subprocess.run([*command, str(webm)], check=True)
+    return webm
+
+
 def main() -> int:
     videos = sorted(RESULTS.rglob("*.webm"), key=lambda path: path.stat().st_mtime)
     if not videos:
@@ -99,9 +112,10 @@ def main() -> int:
         command += [*video_codec, "-an", "-movflags", "+faststart", str(mp4)]
 
     subprocess.run(command, check=True)
-    shutil.copyfile(source, ROOT / ".local" / "demo-results" / f"{NAME}.webm")
+    webm = make_webm(ffmpeg, mp4, with_audio=bool(lines))
     narrated = f"with {len(lines)} narrated lines" if lines else "without narration (captions are burned in)"
     print(f"Walkthrough video {narrated}: {mp4}")
+    print(f"Open-codec copy for VS Code and browsers: {webm}")
     if lines:
         print(f"Captions: {srt}")
     return 0
