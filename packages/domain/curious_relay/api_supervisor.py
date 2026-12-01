@@ -3,7 +3,7 @@
 from datetime import timedelta
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException, Query, Request
 from pydantic import Field
 from sqlalchemy import select
 
@@ -261,11 +261,22 @@ def decide(identifier: str, body: Decision, request: Request, db: DB, p: Editor)
 
 
 @router.get("/{identifier}/sources/{candidate_id}")
-def inspect_source(identifier: str, candidate_id: str, request: Request, db: DB, p: Editor):
+def inspect_source(
+    identifier: str,
+    candidate_id: str,
+    request: Request,
+    db: DB,
+    p: Editor,
+    revision: Annotated[int, Query(ge=1)],
+    preview_hash: Annotated[str, Query(pattern=r"^[0-9a-f]{64}$")],
+):
     from .supervisor_sources import source_details
 
     row = fetch(db, p, identifier)
-    preview = restricted_view(db, p, row, request.app.state.settings)["preview"]
+    current = restricted_view(db, p, row, request.app.state.settings)
+    preview = current["preview"]
+    if current["revision"] != revision or (preview and preview["preview_hash"] != preview_hash):
+        raise HTTPException(409, "Refresh the current preview before viewing its source.")
     candidate = next((c for c in (preview or {}).get("candidates", []) if c["id"] == candidate_id), None)
     if candidate is None:
         raise HTTPException(404, "Source unavailable.")

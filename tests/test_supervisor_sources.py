@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 from datetime import timedelta
+from urllib.parse import urlencode
 
 import pytest
 from curious_relay.api_common import payload_hash
@@ -9,7 +10,7 @@ from curious_relay.models.application import ContentVersion, ReadingSession, now
 from curious_relay.models.identity import AccessToken, ChildProfile, Household, Membership
 from curious_relay.starter_packs import load_pack
 from sqlalchemy import select
-from test_experience_workflows import learner
+from test_experience_workflows import learner, routine
 from test_supervisor_review import ROOT, plan, queued
 from test_supervisor_review import studio as _studio_fixture
 
@@ -52,8 +53,10 @@ def reviewed_source(studio, owner, child, domain, key="source"):
     return row, candidate
 
 
-def source_url(row, candidate_id):
-    return f"{ROOT}/{row['id']}/sources/{candidate_id}"
+def source_url(row, candidate_id, **override):
+    preview = row["preview"]
+    query = urlencode({"revision": preview["revision"], "preview_hash": preview["preview_hash"]} | override)
+    return f"{ROOT}/{row['id']}/sources/{candidate_id}?{query}"
 
 
 @pytest.fixture
@@ -203,3 +206,46 @@ def test_approved_discovery_source_includes_instructional_text_only(studio, db, 
     assert response.json()["version"] == source.version and response.json()["kind"] == "source"
     assert text in response.json()["details"]
     assert "PRIVATE-CAREGIVER-NOTE" not in response.text
+
+
+def test_source_endpoint_fences_the_displayed_revision_and_hash(studio, db, owner):
+    client, headers, _ = studio
+    child = learner(client, headers)
+    source = routine(db, owner["household_id"], child)
+    previous, candidate = reviewed_source(studio, owner, child, "routines")
+    assert candidate["id"] == source.id
+    assert client.get(source_url(previous, source.id)).status_code == 200
+
+    update = client.patch(
+        f"/api/caregiver/items/{source.id}",
+        headers=headers,
+        json={"payload": source.payload | {"points": 4}},
+    )
+    assert update.status_code == 200, update.text
+    response = client.post(
+        f"{ROOT}/{previous['id']}/messages",
+        headers=headers,
+        json={
+            "expected_revision": previous["revision"],
+            "text": "Refresh the routine",
+            "request_key": "refresh",
+        },
+    )
+    assert response.status_code == 202, response.text
+    current = plan(studio, owner, response.json())
+    [updated] = current["preview"]["candidates"]
+    assert updated["id"] == candidate["id"] and updated["source_hash"] != candidate["source_hash"]
+    assert current["revision"] > previous["revision"]
+
+    for url in (
+        source_url(previous, source.id),
+        source_url(current, source.id, revision=previous["revision"]),
+        source_url(current, source.id, preview_hash=previous["preview"]["preview_hash"]),
+    ):
+        conflict = client.get(url)
+        assert conflict.status_code == 409, conflict.text
+        assert "4 points" not in conflict.text
+
+    fresh = client.get(source_url(current, source.id))
+    assert fresh.status_code == 200, fresh.text
+    assert "4 points" in fresh.json()["details"]

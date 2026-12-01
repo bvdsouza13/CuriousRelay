@@ -353,6 +353,21 @@ test("Relay creates a private story draft that requires a separate publication r
     run.getByText(/Drafts stay private in the library/),
   ).toBeVisible();
   await expect(run.getByLabel(/Your estimated minutes for/)).toHaveCount(0);
+  const draftSource = run.getByRole("checkbox", {
+    name: sourceTitle,
+    exact: true,
+  });
+  await draftSource.focus();
+  await page.keyboard.press("Space");
+  await expect(draftSource).toBeFocused();
+  await expect(draftSource).not.toBeChecked();
+  await page.keyboard.press("Space");
+  await expect(draftSource).toBeFocused();
+  await expect(draftSource).toBeChecked();
+  await run.getByRole("button", { name: "Save edits for review" }).click();
+  await expect(
+    run.getByRole("button", { name: "Approve these changes" }),
+  ).toBeEnabled();
   const parentUrl = page.url();
   await run.getByText(`View source: ${sourceTitle}`, { exact: true }).click();
   await expect(
@@ -502,10 +517,9 @@ test("Relay reloads a stale preview from a second tab and preserves local edits"
   page,
   context,
 }) => {
-  const { studio } = await family(page);
-  await studio
-    .getByLabel("What would you like Relay to plan?")
-    .fill("Prepare a routine for today");
+  const { id, headers, studio } = await family(page);
+  const goal = "Prepare a routine for today";
+  await studio.getByLabel("What would you like Relay to plan?").fill(goal);
   await studio.getByRole("button", { name: "Ask Relay to plan" }).click();
   const run = studio.getByRole("article").first();
   await expect(run.getByText("Awaiting review", { exact: true })).toBeVisible();
@@ -521,6 +535,51 @@ test("Relay reloads a stale preview from a second tab and preserves local edits"
   const sourceTitle = "Prepare the art notebook";
   const estimate = run.getByLabel(`Your estimated minutes for ${sourceTitle}`);
   await estimate.fill("12");
+
+  const { runs } = await (
+    await page.request.get(`/api/agents/supervisor/runs?child_id=${id}`)
+  ).json();
+  const candidateId = runs[0].preview.candidates.find(
+    (candidate: { title: string }) => candidate.title === sourceTitle,
+  ).id;
+  const changed = await other.request.patch(
+    `/api/caregiver/items/${candidateId}`,
+    {
+      headers,
+      data: {
+        payload: {
+          weekdays: [0, 1, 2, 3, 4, 5, 6],
+          reminder_time: "00:00",
+          points: 4,
+        },
+      },
+    },
+  );
+  expect(changed.ok(), await changed.text()).toBeTruthy();
+  await otherRun
+    .getByLabel("Refine this request")
+    .fill("Keep the art notebook routine");
+  await otherRun.getByRole("button", { name: "Send to Relay" }).click();
+  await expect(otherRun.getByText(/Revision 2/)).toBeVisible();
+  await expect(
+    otherRun.getByText("Awaiting review", { exact: true }),
+  ).toBeVisible();
+
+  const sourceLabel = `View source: ${sourceTitle}`;
+  const staleSource = page.waitForResponse((response) =>
+    response.url().includes(`/sources/${candidateId}?`),
+  );
+  await run.getByText(sourceLabel, { exact: true }).click();
+  expect((await staleSource).status()).toBe(409);
+  await expect(
+    run.getByText("Refresh the current preview before viewing its source.", {
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(run.getByText("4 points", { exact: true })).toHaveCount(0);
+  await otherRun.getByText(sourceLabel, { exact: true }).click();
+  await expect(otherRun.getByText("4 points", { exact: true })).toBeVisible();
+
   await otherRun
     .getByLabel(`Also create a daily routine from ${sourceTitle}`)
     .check();
@@ -554,4 +613,21 @@ test("Relay reloads a stale preview from a second tab and preserves local edits"
   ).toBeEnabled();
   await expect(routine).toBeChecked();
   await expect(estimate).toHaveValue("12");
+
+  await other.reload();
+  await expect(
+    otherRun.getByLabel(`Your estimated minutes for ${sourceTitle}`),
+  ).toHaveValue("12");
+  await otherRun.getByRole("button", { name: "Approve these changes" }).click();
+  await expect(otherRun.getByText("Applied", { exact: true })).toBeVisible();
+  await studio
+    .getByLabel("What would you like Relay to plan?")
+    .fill("Plan a morning routine");
+  await studio.getByRole("button", { name: "Ask Relay to plan" }).click();
+  await expect(
+    studio
+      .getByRole("article")
+      .filter({ has: page.getByRole("heading", { name: goal, exact: true }) })
+      .getByText("Applied", { exact: true }),
+  ).toBeVisible();
 });

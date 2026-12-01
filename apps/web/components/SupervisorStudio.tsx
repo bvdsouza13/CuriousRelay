@@ -92,17 +92,27 @@ function candidateIds(effects: Effect[]) {
 function SourceDetails({
   runId,
   candidate,
+  preview,
 }: {
   runId: string;
   candidate: Candidate;
+  preview: Pick<Preview, "revision" | "preview_hash">;
 }) {
   const [open, setOpen] = useState(false);
+  const params = new URLSearchParams({
+    revision: String(preview.revision),
+    preview_hash: preview.preview_hash,
+  });
   const source = useResource<{
     title: string;
     kind: string;
-    version: number | null;
+    version: string | null;
     details: string[];
-  }>(open ? `/agents/supervisor/runs/${runId}/sources/${candidate.id}` : null);
+  }>(
+    open
+      ? `/agents/supervisor/runs/${runId}/sources/${candidate.id}?${params}`
+      : null,
+  );
   return (
     <details onToggle={(event) => setOpen(event.currentTarget.open)}>
       <summary>View source: {candidate.title}</summary>
@@ -287,6 +297,16 @@ function Review({
   };
   const editing = row.status === "awaiting_review";
   const originalSources = candidateIds(preview.effects);
+  const hasTodayEffect = preview.effects.some(
+    (effect) => effect.kind === "save_daily_plan",
+  );
+  const otherCandidates = ordered.filter(
+    (candidate) =>
+      !selected.includes(candidate.id) &&
+      (originalSources.includes(candidate.id) ||
+        (hasTodayEffect &&
+          ["reading", "soccer", "routines"].includes(candidate.domain))),
+  );
   const effects = preview.effects
     .filter((_, index) => enabled[index])
     .flatMap<Effect>((effect) => {
@@ -394,7 +414,11 @@ function Review({
                   </button>
                 </div>
               )}
-              <SourceDetails runId={row.id} candidate={candidate} />
+              <SourceDetails
+                runId={row.id}
+                candidate={candidate}
+                preview={preview}
+              />
               {!editing &&
                 daily.includes(candidate.id) &&
                 allocations[candidate.id] && (
@@ -471,37 +495,28 @@ function Review({
             </div>
           ))}
       </fieldset>
-      {editing &&
-        preview.effects.some((effect) => effect.kind === "save_daily_plan") && (
-          <details ref={otherActivities}>
-            <summary>Other eligible activities</summary>
-            <div className="stack">
-              {ordered
-                .filter(
-                  (candidate) =>
-                    !selected.includes(candidate.id) &&
-                    ["reading", "soccer", "routines"].includes(
-                      candidate.domain,
-                    ),
-                )
-                .map((candidate) => (
-                  <label key={candidate.id} className={styles.choice}>
-                    <input
-                      type="checkbox"
-                      ref={activityRef(candidate.id)}
-                      checked={false}
-                      onChange={() => {
-                        focusActivity.current = candidate.id;
-                        setSelected((ids) => [...ids, candidate.id]);
-                        setDirty(true);
-                      }}
-                    />
-                    {candidate.title}
-                  </label>
-                ))}
-            </div>
-          </details>
-        )}
+      {editing && (hasTodayEffect || otherCandidates.length > 0) && (
+        <details ref={otherActivities}>
+          <summary>Other eligible activities</summary>
+          <div className="stack">
+            {otherCandidates.map((candidate) => (
+              <label key={candidate.id} className={styles.choice}>
+                <input
+                  type="checkbox"
+                  ref={activityRef(candidate.id)}
+                  checked={false}
+                  onChange={() => {
+                    focusActivity.current = candidate.id;
+                    setSelected((ids) => [...ids, candidate.id]);
+                    setDirty(true);
+                  }}
+                />
+                {candidate.title}
+              </label>
+            ))}
+          </div>
+        </details>
+      )}
       <fieldset className={styles.choices} disabled={!editing}>
         <legend ref={effectsHeading} tabIndex={-1}>
           Changes to approve
@@ -626,13 +641,16 @@ function RunCard({ row: listed, refresh }: { row: Run; refresh: () => void }) {
   const [conflict, setConflict] = useState(false);
   const [failedEdits, setFailedEdits] = useState<Omit<Recovery, "revision">>();
   const [recovery, setRecovery] = useState<Recovery>();
-  const [returned, setReturned] = useState<Run | null>(null);
+  const [returned, setReturned] = useState<{
+    run: Run;
+    previousListRow: Run;
+  } | null>(null);
+  // Use the mutation immediately, then defer to refreshed server permissions and status.
   const preferReturned =
     returned &&
-    (returned.revision > listed.revision ||
-      (returned.revision === listed.revision &&
-        !(active.has(returned.status) && !active.has(listed.status))));
-  const row = preferReturned ? returned : listed;
+    (returned.run.revision > listed.revision ||
+      returned.previousListRow === listed);
+  const row = preferReturned ? returned.run : listed;
   const heading = useRef<HTMLHeadingElement>(null);
   const controller = useRef<AbortController | null>(null);
   useEffect(() => () => controller.current?.abort(), []);
@@ -660,7 +678,7 @@ function RunCard({ row: listed, refresh }: { row: Run; refresh: () => void }) {
     });
     if (result) {
       setMessage("");
-      setReturned(result);
+      setReturned({ run: result, previousListRow: listed });
       setConflict(false);
       setRecovery(undefined);
       if (suffix === "preview") heading.current?.focus();
@@ -788,7 +806,7 @@ function RunCard({ row: listed, refresh }: { row: Run; refresh: () => void }) {
                   ? { ...failedEdits, revision: current.revision }
                   : undefined,
               );
-              setReturned(current);
+              setReturned({ run: current, previousListRow: listed });
               setConflict(false);
               refresh();
               heading.current?.focus();
