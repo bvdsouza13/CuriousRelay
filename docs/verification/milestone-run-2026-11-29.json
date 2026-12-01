@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-29",
+  "data": "synthetic only",
+  "backend": {
+    "command": "RELAY_RUN_LOCAL_SPEECH=1 RELAY_RUN_LOCAL_GRAPH=1 uv run pytest -q --tb=short",
+    "passed": 234,
+    "skipped": 0,
+    "seconds": 48.08
+  },
+  "browser": {
+    "command": "npm run test:browser",
+    "passed": 34,
+    "projects": [
+      "Chromium 1024x768",
+      "desktop WebKit 810x1080"
+    ],
+    "duration_display": "1.3m"
+  },
+  "browser_after_layout_fix": {
+    "command": "npm run test:browser -- tests/browser/lifecycle.spec.ts",
+    "passed": 2,
+    "seconds": 7.6
+  },
+  "api_client": {
+    "command": "npm run test:client",
+    "passed": 6
+  },
+  "checks_passed": [
+    "Ruff",
+    "ESLint",
+    "TypeScript",
+    "Next.js production build",
+    "alembic check",
+    "local documentation links"
+  ],
+  "actual_services": [
+    "PostgreSQL",
+    "local faster-whisper inference",
+    "Neo4j",
+    "worker process loss and restart",
+    "PostgreSQL and media restore"
+  ],
+  "not_executed": [
+    "physical iPad",
+    "live Pinecone/OpenAI evaluation",
+    "real S3 bucket",
+    "external video playback",
+    "Docker/compose",
+    "hosted deployment",
+    "natural child speech evaluation",
+    "human educational review"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "executed_at": "2026-11-29T15:32:38.197938+00:00",
+  "mode": "actual_local_inference",
+  "input_kind": "original synthetic computer narration, not child speech",
+  "seconds": 2.189,
+  "reference_text": "Place two cones three steps apart. Roll the ball gently between the cones. Stop the ball with your foot. Take a short break before trying again.",
+  "result": {
+    "text": "Place two cones three steps apart. Roll the ball gently between the cones. Stop the ball with your foot. Take a short break before trying again.",
+    "cues": [
+      {
+        "id": "afe75385-d0e1-4463-a70f-1514742c17e8",
+        "start_ms": 0,
+        "end_ms": 4460,
+        "text": "Place two cones three steps apart. Roll the ball gently between the cones."
+      },
+      {
+        "id": "1e190c08-3fb9-422f-b752-3980f747836b",
+        "start_ms": 5400,
+        "end_ms": 9120,
+        "text": "Stop the ball with your foot. Take a short break before trying again."
+      }
+    ],
+    "provider": "faster-whisper",
+    "model": "faster-whisper-base.en",
+    "language": "en",
+    "duration_ms": 9792
+  },
+  "word_edit_distance": 0,
+  "reference_words": 26,
+  "physical_ipad_capture": "not_verified",
+  "child_speech_accuracy": "not_evaluated",
+  "model": {
+    "repository": "Systran/faster-whisper-base.en",
+    "revision": "3d3d5dee26484f91867d81cb899cfcf72b96be6c"
+  }
+}

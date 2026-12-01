@@ -1,0 +1,3509 @@
+{
+  "catalog_version": "original-demo-1",
+  "label": "Synthetic demonstration — original samples awaiting human review",
+  "interests": [
+    "soccer",
+    "building",
+    "space",
+    "animals",
+    "friendship",
+    "science"
+  ],
+  "equipment": [
+    "ball",
+    "cones"
+  ],
+  "learner": {
+    "id": "demo-learner-river",
+    "display_name": "River",
+    "synthetic": true,
+    "age_range": "8–10",
+    "interests": [
+      "space",
+      "building"
+    ],
+    "soccer_profile": {
+      "id": "demo-soccer-profile-river",
+      "target_skills": [
+        "close_control"
+      ]
+    },
+    "reading_profile": {
+      "id": "demo-reading-profile-river",
+      "target_skills": [
+        "sequencing"
+      ],
+      "accessibility": "starter",
+      "synthetic": true
+    }
+  },
+  "drills": [
+    {
+      "id": "drill-close-gates",
+      "version_id": "drill-close-gates-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "Small-Touch Gates",
+      "description": "A gentle solo route through two cone gates.",
+      "skills": [
+        "close_control"
+      ],
+      "duration_minutes": 6,
+      "min_participants": 1,
+      "max_participants": 1,
+      "required_equipment": [
+        "ball",
+        "cones"
+      ],
+      "equipment_counts": {
+        "cones": 4,
+        "ball": 1
+      },
+      "space_m2": 16,
+      "allowed_locations": [
+        "outdoor"
+      ],
+      "age_min": 6,
+      "age_max": 14,
+      "difficulty": 1,
+      "setup": "On level grass, place two gates two metres apart; each gate uses two cones one metre apart.",
+      "steps": [
+        "Check that the area is clear and choose a comfortable walking pace.",
+        "Use small touches to guide the ball through the first gate.",
+        "Stop the ball before reaching the second gate, then move through it.",
+        "Walk back around the outside and repeat, resting whenever you want."
+      ],
+      "coaching_cues": [
+        "Keep the ball close enough to reach with your next touch.",
+        "Look up when it is safe to check your route."
+      ],
+      "safety_notes": [
+        "Original sample: caregiver or educator review is required before real-child publication.",
+        "Use a clear, level area; wear suitable footwear; pause for rest or discomfort.",
+        "No heading, tackles, pushing or physical contact in this sample."
+      ],
+      "source_ids": [
+        "source-close-gates-v1"
+      ],
+      "visual_ids": [
+        "visual-drill-close-gates"
+      ]
+    },
+    {
+      "id": "drill-corner-colors",
+      "version_id": "drill-corner-colors-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "Choose a Corner",
+      "description": "Choose an open corner before moving the ball toward it.",
+      "skills": [
+        "close_control",
+        "spatial_awareness"
+      ],
+      "duration_minutes": 7,
+      "min_participants": 1,
+      "max_participants": 1,
+      "required_equipment": [
+        "ball",
+        "cones"
+      ],
+      "equipment_counts": {
+        "cones": 4,
+        "ball": 1
+      },
+      "space_m2": 25,
+      "allowed_locations": [
+        "outdoor"
+      ],
+      "age_min": 6,
+      "age_max": 14,
+      "difficulty": 1,
+      "setup": "Mark a five-by-five-metre square with four cones and give each corner a number.",
+      "steps": [
+        "Stand near the centre with the ball.",
+        "Look at the corners and say a number.",
+        "Move the ball slowly toward that corner and stop short of the cone.",
+        "Look for a clear route back to the centre and repeat with another corner."
+      ],
+      "coaching_cues": [
+        "Choose your route before moving.",
+        "Slow down as you approach the marker."
+      ],
+      "safety_notes": [
+        "Original sample: caregiver or educator review is required before real-child publication.",
+        "Use a clear, level area; wear suitable footwear; pause for rest or discomfort.",
+        "No heading, tackles, pushing or physical contact in this sample."
+      ],
+      "source_ids": [
+        "source-corner-colors-v1"
+      ],
+      "visual_ids": []
+    },
+    {
+      "id": "drill-turn-return",
+      "version_id": "drill-turn-return-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "Turn and Return",
+      "description": "Practise changing direction at a marker without rushing.",
+      "skills": [
+        "turning"
+      ],
+      "duration_minutes": 6,
+      "min_participants": 1,
+      "max_participants": 1,
+      "required_equipment": [
+        "ball",
+        "cones"
+      ],
+      "equipment_counts": {
+        "cones": 2,
+        "ball": 1
+      },
+      "space_m2": 20,
+      "allowed_locations": [
+        "outdoor"
+      ],
+      "age_min": 6,
+      "age_max": 14,
+      "difficulty": 1,
+      "setup": "Place two cones four metres apart on a level, clear outdoor surface.",
+      "steps": [
+        "Start with the ball beside the first cone.",
+        "Move toward the other cone at walking pace.",
+        "Stop before the cone and use small touches to turn back safely.",
+        "Return to the first cone and pause before repeating."
+      ],
+      "coaching_cues": [
+        "Leave room to turn without touching the cone.",
+        "Keep the turn comfortable and controlled."
+      ],
+      "safety_notes": [
+        "Original sample: caregiver or educator review is required before real-child publication.",
+        "Use a clear, level area; wear suitable footwear; pause for rest or discomfort.",
+        "No heading, tackles, pushing or physical contact in this sample."
+      ],
+      "source_ids": [
+        "source-turn-return-v1"
+      ],
+      "visual_ids": [
+        "visual-drill-turn-return"
+      ]
+    },
+    {
+      "id": "drill-triangle-tour",
+      "version_id": "drill-triangle-tour-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "Triangle Tour",
+      "description": "Follow a triangle and slow down before each change of direction.",
+      "skills": [
+        "turning",
+        "close_control"
+      ],
+      "duration_minutes": 8,
+      "min_participants": 1,
+      "max_participants": 1,
+      "required_equipment": [
+        "ball",
+        "cones"
+      ],
+      "equipment_counts": {
+        "cones": 3,
+        "ball": 1
+      },
+      "space_m2": 30,
+      "allowed_locations": [
+        "outdoor"
+      ],
+      "age_min": 6,
+      "age_max": 14,
+      "difficulty": 2,
+      "setup": "Place three cones in a triangle with sides about five metres long.",
+      "steps": [
+        "Check the route around all three cones.",
+        "Guide the ball around the outside of the triangle.",
+        "Pause before each corner and change direction with small touches.",
+        "Rest, then try the route in the other direction."
+      ],
+      "coaching_cues": [
+        "Leave a safe gap around every cone.",
+        "Accuracy matters more than speed."
+      ],
+      "safety_notes": [
+        "Original sample: caregiver or educator review is required before real-child publication.",
+        "Use a clear, level area; wear suitable footwear; pause for rest or discomfort.",
+        "No heading, tackles, pushing or physical contact in this sample."
+      ],
+      "source_ids": [
+        "source-triangle-tour-v1"
+      ],
+      "visual_ids": []
+    },
+    {
+      "id": "drill-partner-gate",
+      "version_id": "drill-partner-gate-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "Partner Gate Pass",
+      "description": "Two people send a gentle ground pass through a wide gate.",
+      "skills": [
+        "passing"
+      ],
+      "duration_minutes": 8,
+      "min_participants": 2,
+      "max_participants": 2,
+      "required_equipment": [
+        "ball",
+        "cones"
+      ],
+      "equipment_counts": {
+        "cones": 2,
+        "ball": 1
+      },
+      "space_m2": 24,
+      "allowed_locations": [
+        "outdoor"
+      ],
+      "age_min": 6,
+      "age_max": 14,
+      "difficulty": 1,
+      "setup": "Place two cones one metre apart; partners stand two metres from opposite sides of the gate.",
+      "steps": [
+        "Agree that either person may pause the practice.",
+        "Send a gentle ground pass through the gate toward your partner.",
+        "Your partner stops the ball before returning a gentle pass.",
+        "Take turns, pausing to reset any ball that leaves the area."
+      ],
+      "coaching_cues": [
+        "Aim for the middle of the gate.",
+        "Wait until your partner is ready."
+      ],
+      "safety_notes": [
+        "Original sample: caregiver or educator review is required before real-child publication.",
+        "Use a clear, level area; wear suitable footwear; pause for rest or discomfort.",
+        "No heading, tackles, pushing or physical contact in this sample."
+      ],
+      "source_ids": [
+        "source-partner-gate-v1"
+      ],
+      "visual_ids": [
+        "visual-drill-partner-gate"
+      ]
+    },
+    {
+      "id": "drill-solo-target",
+      "version_id": "drill-solo-target-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "Pass to a Space",
+      "description": "Aim a gentle pass between markers, then walk to collect it.",
+      "skills": [
+        "passing"
+      ],
+      "duration_minutes": 6,
+      "min_participants": 1,
+      "max_participants": 1,
+      "required_equipment": [
+        "ball",
+        "cones"
+      ],
+      "equipment_counts": {
+        "cones": 2,
+        "ball": 1
+      },
+      "space_m2": 25,
+      "allowed_locations": [
+        "outdoor"
+      ],
+      "age_min": 6,
+      "age_max": 14,
+      "difficulty": 1,
+      "setup": "Make a one-metre-wide cone gate with clear stopping space behind it; begin three metres away.",
+      "steps": [
+        "Check that nobody is behind the gate.",
+        "Aim a gentle ground pass toward the centre.",
+        "Let the ball stop, then walk to collect it.",
+        "Return to the same starting point and try again."
+      ],
+      "coaching_cues": [
+        "Use only enough force to reach the target.",
+        "Reset safely before every pass."
+      ],
+      "safety_notes": [
+        "Original sample: caregiver or educator review is required before real-child publication.",
+        "Use a clear, level area; wear suitable footwear; pause for rest or discomfort.",
+        "No heading, tackles, pushing or physical contact in this sample."
+      ],
+      "source_ids": [
+        "source-solo-target-v1"
+      ],
+      "visual_ids": []
+    },
+    {
+      "id": "drill-receive-ready",
+      "version_id": "drill-receive-ready-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "Receive and Reset",
+      "description": "A partner sends gentle passes for controlled receiving.",
+      "skills": [
+        "receiving"
+      ],
+      "duration_minutes": 8,
+      "min_participants": 2,
+      "max_participants": 2,
+      "required_equipment": [
+        "ball",
+        "cones"
+      ],
+      "equipment_counts": {
+        "cones": 2,
+        "ball": 1
+      },
+      "space_m2": 24,
+      "allowed_locations": [
+        "outdoor"
+      ],
+      "age_min": 6,
+      "age_max": 14,
+      "difficulty": 1,
+      "setup": "Place two cones four metres apart; one partner starts beside each cone.",
+      "steps": [
+        "Check that your partner is looking and ready.",
+        "Send a gentle ground pass toward your partner.",
+        "The receiver stops the ball nearby before sending it back.",
+        "Pause after several turns and swap starting sides."
+      ],
+      "coaching_cues": [
+        "Prepare before the pass arrives.",
+        "A comfortable first touch keeps the next action manageable."
+      ],
+      "safety_notes": [
+        "Original sample: caregiver or educator review is required before real-child publication.",
+        "Use a clear, level area; wear suitable footwear; pause for rest or discomfort.",
+        "No heading, tackles, pushing or physical contact in this sample."
+      ],
+      "source_ids": [
+        "source-receive-ready-v1"
+      ],
+      "visual_ids": [
+        "visual-drill-receive-ready"
+      ]
+    },
+    {
+      "id": "drill-receive-choose",
+      "version_id": "drill-receive-choose-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "Receive, Look, Choose",
+      "description": "After receiving a pass, choose one of two clear return lanes.",
+      "skills": [
+        "receiving",
+        "spatial_awareness"
+      ],
+      "duration_minutes": 10,
+      "min_participants": 2,
+      "max_participants": 2,
+      "required_equipment": [
+        "ball",
+        "cones"
+      ],
+      "equipment_counts": {
+        "cones": 4,
+        "ball": 1
+      },
+      "space_m2": 36,
+      "allowed_locations": [
+        "outdoor"
+      ],
+      "age_min": 6,
+      "age_max": 14,
+      "difficulty": 2,
+      "setup": "Mark two wide gates with four cones; partners remain four metres apart with both lanes clear.",
+      "steps": [
+        "One partner sends a gentle ground pass.",
+        "The receiver stops the ball and looks at both gates.",
+        "Name a gate and send a gentle pass through it to the waiting partner.",
+        "Pause and change roles, keeping all movement at a comfortable pace."
+      ],
+      "coaching_cues": [
+        "Look before choosing a lane.",
+        "Keep the pass within your partner's comfortable reach."
+      ],
+      "safety_notes": [
+        "Original sample: caregiver or educator review is required before real-child publication.",
+        "Use a clear, level area; wear suitable footwear; pause for rest or discomfort.",
+        "No heading, tackles, pushing or physical contact in this sample."
+      ],
+      "source_ids": [
+        "source-receive-choose-v1"
+      ],
+      "visual_ids": []
+    },
+    {
+      "id": "drill-ground-finish",
+      "version_id": "drill-ground-finish-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "Ground Target Finish",
+      "description": "Aim controlled ground shots toward a wide, empty target.",
+      "skills": [
+        "shooting"
+      ],
+      "duration_minutes": 8,
+      "min_participants": 1,
+      "max_participants": 1,
+      "required_equipment": [
+        "ball",
+        "cones"
+      ],
+      "equipment_counts": {
+        "cones": 2,
+        "ball": 1
+      },
+      "space_m2": 40,
+      "allowed_locations": [
+        "outdoor"
+      ],
+      "age_min": 6,
+      "age_max": 14,
+      "difficulty": 2,
+      "setup": "Use two cones as a two-metre target with a clear safe run-out behind; start four metres away.",
+      "steps": [
+        "An adult checks that nobody can enter behind the target.",
+        "Place the ball at the starting point.",
+        "Send a controlled low shot toward the target without using maximum power.",
+        "Wait for the ball to stop, collect it, and reset."
+      ],
+      "coaching_cues": [
+        "Aim before kicking.",
+        "Control and a clear area matter more than force."
+      ],
+      "safety_notes": [
+        "Original sample: caregiver or educator review is required before real-child publication.",
+        "Use a clear, level area; wear suitable footwear; pause for rest or discomfort.",
+        "No heading, tackles, pushing or physical contact in this sample."
+      ],
+      "source_ids": [
+        "source-ground-finish-v1"
+      ],
+      "visual_ids": []
+    },
+    {
+      "id": "drill-shield-shadow",
+      "version_id": "drill-shield-shadow-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "Shielding Without Contact",
+      "description": "Explore keeping your body between a stationary ball and a distant partner.",
+      "skills": [
+        "shielding"
+      ],
+      "duration_minutes": 8,
+      "min_participants": 2,
+      "max_participants": 2,
+      "required_equipment": [
+        "ball",
+        "cones"
+      ],
+      "equipment_counts": {
+        "cones": 4,
+        "ball": 1
+      },
+      "space_m2": 25,
+      "allowed_locations": [
+        "outdoor"
+      ],
+      "age_min": 6,
+      "age_max": 14,
+      "difficulty": 2,
+      "setup": "Mark a five-by-five-metre square; partners agree on a no-contact rule and a one-metre gap.",
+      "steps": [
+        "Stand near a stationary ball while your partner stays at least one metre away.",
+        "Your partner walks slowly to one side without trying to take the ball.",
+        "Turn comfortably so you remain between the ball and your partner.",
+        "Stop and reset, then swap roles; do not push or hold."
+      ],
+      "coaching_cues": [
+        "Keep space between people.",
+        "Move slowly and stop if either person is uncomfortable."
+      ],
+      "safety_notes": [
+        "Original sample: caregiver or educator review is required before real-child publication.",
+        "Use a clear, level area; wear suitable footwear; pause for rest or discomfort.",
+        "No heading, tackles, pushing or physical contact in this sample."
+      ],
+      "source_ids": [
+        "source-shield-shadow-v1"
+      ],
+      "visual_ids": []
+    },
+    {
+      "id": "drill-mirror-space",
+      "version_id": "drill-mirror-space-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "Defending Mirror Steps",
+      "description": "Practise watching a partner and maintaining safe space, without tackling.",
+      "skills": [
+        "defending"
+      ],
+      "duration_minutes": 7,
+      "min_participants": 2,
+      "max_participants": 2,
+      "required_equipment": [
+        "cones"
+      ],
+      "equipment_counts": {
+        "cones": 4
+      },
+      "space_m2": 25,
+      "allowed_locations": [
+        "outdoor"
+      ],
+      "age_min": 6,
+      "age_max": 14,
+      "difficulty": 1,
+      "setup": "Mark a five-by-five-metre square; two partners face each other with a two-metre gap. No ball is needed.",
+      "steps": [
+        "Agree on a slow walking pace and no contact.",
+        "The leader takes a few steps sideways within the square.",
+        "The other partner follows the direction while keeping the gap.",
+        "Pause, switch roles and repeat. Stop at the boundary rather than chasing."
+      ],
+      "coaching_cues": [
+        "Watch the partner and the boundary.",
+        "Keep movements small enough to stop safely."
+      ],
+      "safety_notes": [
+        "Original sample: caregiver or educator review is required before real-child publication.",
+        "Use a clear, level area; wear suitable footwear; pause for rest or discomfort.",
+        "No heading, tackles, pushing or physical contact in this sample."
+      ],
+      "source_ids": [
+        "source-mirror-space-v1"
+      ],
+      "visual_ids": []
+    },
+    {
+      "id": "drill-scan-space",
+      "version_id": "drill-scan-space-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "Look for Open Space",
+      "description": "Choose a clear route before moving to an empty corner.",
+      "skills": [
+        "spatial_awareness"
+      ],
+      "duration_minutes": 7,
+      "min_participants": 1,
+      "max_participants": 1,
+      "required_equipment": [
+        "ball",
+        "cones"
+      ],
+      "equipment_counts": {
+        "cones": 4,
+        "ball": 1
+      },
+      "space_m2": 36,
+      "allowed_locations": [
+        "outdoor"
+      ],
+      "age_min": 6,
+      "age_max": 14,
+      "difficulty": 1,
+      "setup": "Mark a six-by-six-metre square with four cones and place the ball near the centre.",
+      "steps": [
+        "Pause and look around the whole square.",
+        "Choose a corner with a clear route and name it.",
+        "Guide the ball toward that corner at walking pace.",
+        "Stop, look again and choose the next route; do not rush."
+      ],
+      "coaching_cues": [
+        "Looking is a separate step before moving.",
+        "Stop if someone enters your route."
+      ],
+      "safety_notes": [
+        "Original sample: caregiver or educator review is required before real-child publication.",
+        "Use a clear, level area; wear suitable footwear; pause for rest or discomfort.",
+        "No heading, tackles, pushing or physical contact in this sample."
+      ],
+      "source_ids": [
+        "source-scan-space-v1"
+      ],
+      "visual_ids": []
+    }
+  ],
+  "passages": [
+    {
+      "id": "passage-quiet-ball",
+      "version_id": "passage-quiet-ball-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "The Quiet Ball",
+      "text": "Mina wanted to practise with her ball, but her little brother was resting. She looked at the small yard. A hard kick could send the ball against the fence with a bang. Mina asked her dad for a quieter idea. Together they set four cones in a square on the grass. Mina moved the ball with small taps, keeping it inside the square. When the ball reached a cone, she stopped and turned. Her dad watched from the steps. After a few turns, Mina noticed that slow taps helped her stay close to the ball. She had found a way to practise without making a big noise.",
+      "word_count": 107,
+      "estimated_level": "Author-estimated second-grade-style",
+      "accessibility_estimate": "Short connected sentences; vocabulary and difficulty are author estimates, not validated levels.",
+      "age_min": 6,
+      "age_max": 14,
+      "challenge": 1,
+      "interests": [
+        "soccer"
+      ],
+      "pack": "starter",
+      "question_ids": [
+        "passage-quiet-ball-q1",
+        "passage-quiet-ball-q2",
+        "passage-quiet-ball-q3"
+      ],
+      "visual_ids": [
+        "visual-passage-quiet-ball-sequence"
+      ]
+    },
+    {
+      "id": "passage-shared-goal",
+      "version_id": "passage-shared-goal-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "A Goal for Everyone",
+      "text": "At the park, Eli and Jo made a goal with two bags. Their friend Sam wanted to join them. Sam had never played their passing game. Eli began to explain every rule at once. Sam looked puzzled. Jo asked everyone to pause. She showed one slow pass, then invited Sam to try it. Next, they practised taking turns. They moved the bags farther apart so there was more room to aim. Sam's first pass went beside the goal, but the next one went through. The friends kept playing. Eli decided that showing one step at a time had helped more than his long speech.",
+      "word_count": 104,
+      "estimated_level": "Author-estimated second-grade-style",
+      "accessibility_estimate": "Short connected sentences; vocabulary and difficulty are author estimates, not validated levels.",
+      "age_min": 6,
+      "age_max": 14,
+      "challenge": 1,
+      "interests": [
+        "soccer"
+      ],
+      "pack": "starter",
+      "question_ids": [
+        "passage-shared-goal-q1",
+        "passage-shared-goal-q2",
+        "passage-shared-goal-q3"
+      ],
+      "visual_ids": []
+    },
+    {
+      "id": "passage-paper-bridge",
+      "version_id": "passage-paper-bridge-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "The Paper Bridge",
+      "text": "Nia put a sheet of paper across two books to make a tiny bridge. She placed a toy car in the middle. The paper bent, and the car slid down. Nia did not throw the paper away. She folded it back and forth into a row of narrow ridges. Then she laid the folded paper across the same books. This time the bridge held the car. Nia drew both bridges in her notebook. Under the pictures, she wrote what she had changed. Her friend asked if two cars would fit. Nia smiled and reached for another car. That would be her next test.",
+      "word_count": 103,
+      "estimated_level": "Author-estimated second-grade-style",
+      "accessibility_estimate": "Short connected sentences; vocabulary and difficulty are author estimates, not validated levels.",
+      "age_min": 6,
+      "age_max": 14,
+      "challenge": 1,
+      "interests": [
+        "building"
+      ],
+      "pack": "starter",
+      "question_ids": [
+        "passage-paper-bridge-q1",
+        "passage-paper-bridge-q2",
+        "passage-paper-bridge-q3"
+      ],
+      "visual_ids": [
+        "visual-passage-paper-bridge-sequence"
+      ]
+    },
+    {
+      "id": "passage-missing-wheel",
+      "version_id": "passage-missing-wheel-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "The Missing Wheel",
+      "text": "Arun planned to build a small delivery cart from a box and four toy wheels. He found only three wheels in the parts tray. He checked under the table, but the fourth wheel was still missing. Arun could not finish his first plan. Instead, he drew a new cart with one wheel in front and two at the back. He asked an adult to help attach them safely. The new cart tipped when he put a heavy block near the front. Arun moved the block toward the middle. Now the cart rolled steadily across the floor. He saved his drawing beside the finished cart.",
+      "word_count": 104,
+      "estimated_level": "Author-estimated second-grade-style",
+      "accessibility_estimate": "Short connected sentences; vocabulary and difficulty are author estimates, not validated levels.",
+      "age_min": 6,
+      "age_max": 14,
+      "challenge": 1,
+      "interests": [
+        "building"
+      ],
+      "pack": "starter",
+      "question_ids": [
+        "passage-missing-wheel-q1",
+        "passage-missing-wheel-q2",
+        "passage-missing-wheel-q3"
+      ],
+      "visual_ids": []
+    },
+    {
+      "id": "passage-moon-notebook",
+      "version_id": "passage-moon-notebook-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "The Moon Notebook",
+      "text": "On Monday evening, Tess saw a bright curved shape in the sky. Her aunt told her it was the Moon. Tess drew the shape in a notebook and wrote the date. A few evenings later, she looked again from the same window. The bright part looked wider. Tess drew another picture rather than erasing the first one. On Friday, clouds covered the sky. She wrote that she could not see the Moon that night. When she compared her pages, Tess could see what she had observed and what she had missed. She wanted to keep the notebook for a whole month.",
+      "word_count": 101,
+      "estimated_level": "Author-estimated second-grade-style",
+      "accessibility_estimate": "Short connected sentences; vocabulary and difficulty are author estimates, not validated levels.",
+      "age_min": 6,
+      "age_max": 14,
+      "challenge": 1,
+      "interests": [
+        "space"
+      ],
+      "pack": "starter",
+      "question_ids": [
+        "passage-moon-notebook-q1",
+        "passage-moon-notebook-q2",
+        "passage-moon-notebook-q3"
+      ],
+      "visual_ids": []
+    },
+    {
+      "id": "passage-space-packing",
+      "version_id": "passage-space-packing-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "Packing for Planet Cedar",
+      "text": "Luca and Bea were writing a pretend space adventure. Their characters would visit an imaginary place called Planet Cedar. Luca filled a small paper bag with cards showing supplies. There were cards for food, water, a radio, and a huge sofa. The bag would not close. Bea reminded him that their pretend ship had limited room. They placed the cards in two groups: things the characters needed and things that were only nice to have. The sofa went into the second group. Now the bag closed. They added a note saying their story was make-believe, then began writing about the launch.",
+      "word_count": 101,
+      "estimated_level": "Author-estimated second-grade-style",
+      "accessibility_estimate": "Short connected sentences; vocabulary and difficulty are author estimates, not validated levels.",
+      "age_min": 6,
+      "age_max": 14,
+      "challenge": 1,
+      "interests": [
+        "space"
+      ],
+      "pack": "starter",
+      "question_ids": [
+        "passage-space-packing-q1",
+        "passage-space-packing-q2",
+        "passage-space-packing-q3"
+      ],
+      "visual_ids": []
+    },
+    {
+      "id": "passage-beetle-path",
+      "version_id": "passage-beetle-path-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "A Path for a Beetle",
+      "text": "Ivy spotted a beetle beside the garden path. A fallen leaf lay across its way. Ivy wanted a closer look, so she crouched at a distance and stayed still. The beetle climbed over the leaf, stopped, and then continued toward the soil. Ivy's cousin suggested picking it up. Ivy asked to watch without touching it instead. They noticed the beetle use its legs to cross a small twig. Soon it disappeared under another leaf. Ivy sketched the path in her notebook. She could describe what the beetle had done, but she could not tell exactly where it went after it disappeared.",
+      "word_count": 101,
+      "estimated_level": "Author-estimated second-grade-style",
+      "accessibility_estimate": "Short connected sentences; vocabulary and difficulty are author estimates, not validated levels.",
+      "age_min": 6,
+      "age_max": 14,
+      "challenge": 1,
+      "interests": [
+        "animals"
+      ],
+      "pack": "starter",
+      "question_ids": [
+        "passage-beetle-path-q1",
+        "passage-beetle-path-q2",
+        "passage-beetle-path-q3"
+      ],
+      "visual_ids": []
+    },
+    {
+      "id": "passage-cat-box",
+      "version_id": "passage-cat-box-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "A Box for Pebble",
+      "text": "The family cat, Pebble, hid under a chair when a loud truck passed the house. Rosa did not pull her out. She made a quiet corner with a blanket and an open cardboard box. Then Rosa sat nearby with a book. After a while, Pebble peeked out from under the chair. She walked slowly toward the box and sniffed its edge. Rosa kept reading quietly. Pebble stepped inside and curled up on the blanket. Later, Rosa told her brother what had happened. She said that Pebble had chosen the box herself. The family left the corner ready for another quiet rest.",
+      "word_count": 101,
+      "estimated_level": "Author-estimated second-grade-style",
+      "accessibility_estimate": "Short connected sentences; vocabulary and difficulty are author estimates, not validated levels.",
+      "age_min": 6,
+      "age_max": 14,
+      "challenge": 1,
+      "interests": [
+        "animals"
+      ],
+      "pack": "starter",
+      "question_ids": [
+        "passage-cat-box-q1",
+        "passage-cat-box-q2",
+        "passage-cat-box-q3"
+      ],
+      "visual_ids": []
+    },
+    {
+      "id": "passage-bench-plan",
+      "version_id": "passage-bench-plan-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "The Bench Plan",
+      "text": "Jun and Ada agreed to meet by a bench after lunch. Jun thought they meant the bench near the trees. Ada thought they meant the one beside the gate. Jun waited for a few minutes, then asked their teacher for help. The teacher helped the friends find each other. Ada pointed out that both places had benches. They decided to make a clearer plan next time. Ada drew a small map with the gate, trees, and the bench they would use. Jun added a star beside that bench. The next day they checked the map together before lunch and met in the same place.",
+      "word_count": 104,
+      "estimated_level": "Author-estimated second-grade-style",
+      "accessibility_estimate": "Short connected sentences; vocabulary and difficulty are author estimates, not validated levels.",
+      "age_min": 6,
+      "age_max": 14,
+      "challenge": 1,
+      "interests": [
+        "friendship"
+      ],
+      "pack": "starter",
+      "question_ids": [
+        "passage-bench-plan-q1",
+        "passage-bench-plan-q2",
+        "passage-bench-plan-q3"
+      ],
+      "visual_ids": [
+        "visual-passage-bench-plan-sequence"
+      ]
+    },
+    {
+      "id": "passage-different-games",
+      "version_id": "passage-different-games-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "Two Ideas for Recess",
+      "text": "Malik wanted to draw a treasure map at recess. Wren wanted to play a running game. Each friend hoped the other would choose the same activity. They sat together and explained their ideas. Malik liked inventing clues, while Wren liked moving around. Wren suggested drawing a short map first and then walking its route to find pretend treasure. Malik liked that plan, but asked for a rest stop along the way. They marked one beside a tree. Another friend joined them as the map reader. At the end of recess, they had tried parts of both ideas without needing everyone to enjoy exactly the same things.",
+      "word_count": 106,
+      "estimated_level": "Author-estimated second-grade-style",
+      "accessibility_estimate": "Short connected sentences; vocabulary and difficulty are author estimates, not validated levels.",
+      "age_min": 6,
+      "age_max": 14,
+      "challenge": 1,
+      "interests": [
+        "friendship"
+      ],
+      "pack": "starter",
+      "question_ids": [
+        "passage-different-games-q1",
+        "passage-different-games-q2",
+        "passage-different-games-q3"
+      ],
+      "visual_ids": []
+    },
+    {
+      "id": "passage-ice-race",
+      "version_id": "passage-ice-race-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "The Two Ice Cubes",
+      "text": "Leah put two similar ice cubes on separate plates. She placed one plate in a sunny spot and the other in the shade. Before starting, she guessed which cube would melt first. Every few minutes, she looked at both plates and drew what she saw. The cube in the sun became a puddle while part of the other cube remained. Leah wrote her result beside her guess. Her brother suggested trying again with much larger cubes. Leah said they should keep the cubes similar to each other for a fair comparison. They planned another test for the next sunny afternoon.",
+      "word_count": 100,
+      "estimated_level": "Author-estimated second-grade-style",
+      "accessibility_estimate": "Short connected sentences; vocabulary and difficulty are author estimates, not validated levels.",
+      "age_min": 6,
+      "age_max": 14,
+      "challenge": 1,
+      "interests": [
+        "science"
+      ],
+      "pack": "starter",
+      "question_ids": [
+        "passage-ice-race-q1",
+        "passage-ice-race-q2",
+        "passage-ice-race-q3"
+      ],
+      "visual_ids": [
+        "visual-passage-ice-race-sequence"
+      ]
+    },
+    {
+      "id": "passage-sound-cups",
+      "version_id": "passage-sound-cups-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "The Cup Message",
+      "text": "Omar and Nell made a pretend telephone with two paper cups and a string. An adult helped them attach the string. They stood close together, leaving it loose. Omar spoke softly into his cup, but Nell could not hear the message clearly. They moved farther apart until the string was straight. This time Nell heard Omar say, 'The red kite is ready.' They changed places so both could try listening. Next, they wrote down what they had changed and what they had noticed. They did not claim their cup telephone worked over every distance. They had tested only the space across their room.",
+      "word_count": 103,
+      "estimated_level": "Author-estimated second-grade-style",
+      "accessibility_estimate": "Short connected sentences; vocabulary and difficulty are author estimates, not validated levels.",
+      "age_min": 6,
+      "age_max": 14,
+      "challenge": 1,
+      "interests": [
+        "science"
+      ],
+      "pack": "starter",
+      "question_ids": [
+        "passage-sound-cups-q1",
+        "passage-sound-cups-q2",
+        "passage-sound-cups-q3"
+      ],
+      "visual_ids": []
+    },
+    {
+      "id": "passage-club-ramp",
+      "version_id": "passage-club-ramp-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "The Club's Ramp",
+      "text": "The model-building club wanted a ramp that could carry a marble into a cardboard garage. Everyone proposed a steep slope because they expected more speed to help. During the first trial, the marble shot past the entrance. Suri suggested testing a gentler slope while keeping the starting point marked. The second trial reached the entrance but stopped at a rough edge. The team smoothed that edge and tried again. This time the marble entered the garage. They recorded each change separately. Their notes did not prove the ramp would work with every marble, but they showed which changes helped with the marble they had tested.",
+      "word_count": 105,
+      "estimated_level": "Author-estimated upper-elementary text; review pending",
+      "accessibility_estimate": "Short connected sentences; vocabulary and difficulty are author estimates, not validated levels.",
+      "age_min": 9,
+      "age_max": 14,
+      "challenge": 2,
+      "interests": [
+        "building"
+      ],
+      "pack": "upper_elementary",
+      "question_ids": [
+        "passage-club-ramp-q1",
+        "passage-club-ramp-q2",
+        "passage-club-ramp-q3"
+      ],
+      "visual_ids": []
+    },
+    {
+      "id": "passage-garden-rota",
+      "version_id": "passage-garden-rota-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "A Fair Garden Rota",
+      "text": "A class garden needed watering during a dry week. The first rota gave every student the same morning job. Noor noticed that some students arrived after the watering time because they took a later bus. The group discussed the problem without blaming those students. They listed other useful jobs: checking soil after lunch, recording plant growth, and cleaning tools. Each student chose a job that fit their schedule, and the group checked that all jobs were covered. The new plan was not identical for everyone. It gave everyone a way to contribute. At the end of the week, they reviewed which tasks still needed help.",
+      "word_count": 105,
+      "estimated_level": "Author-estimated upper-elementary text; review pending",
+      "accessibility_estimate": "Short connected sentences; vocabulary and difficulty are author estimates, not validated levels.",
+      "age_min": 9,
+      "age_max": 14,
+      "challenge": 2,
+      "interests": [
+        "friendship"
+      ],
+      "pack": "upper_elementary",
+      "question_ids": [
+        "passage-garden-rota-q1",
+        "passage-garden-rota-q2",
+        "passage-garden-rota-q3"
+      ],
+      "visual_ids": []
+    },
+    {
+      "id": "passage-night-light",
+      "version_id": "passage-night-light-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "A Better Night-Sky Plan",
+      "text": "The science club planned an evening of sky watching in the school courtyard. Their first visit was difficult because bright doorway lights shone toward the chairs. Some members suggested moving to a remote field. Others explained that families needed a nearby, accessible location. The club asked the caretaker about a safer corner of the courtyard. With adult permission, they moved their chairs away from the brightest lights while keeping paths lit. Clouds still hid several objects they hoped to see. Their report described the light problem they had reduced and the weather problem they could not control. They saved the plan for another evening.",
+      "word_count": 104,
+      "estimated_level": "Author-estimated upper-elementary text; review pending",
+      "accessibility_estimate": "Short connected sentences; vocabulary and difficulty are author estimates, not validated levels.",
+      "age_min": 9,
+      "age_max": 14,
+      "challenge": 2,
+      "interests": [
+        "space"
+      ],
+      "pack": "upper_elementary",
+      "question_ids": [
+        "passage-night-light-q1",
+        "passage-night-light-q2",
+        "passage-night-light-q3"
+      ],
+      "visual_ids": []
+    },
+    {
+      "id": "passage-repair-cafe",
+      "version_id": "passage-repair-cafe-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "The Repair Table",
+      "text": "At a neighborhood repair event, Casey helped record what visitors brought to the table. One person carried a lamp with a damaged cable. Another brought a jacket with a loose button. A volunteer explained that electrical repairs needed a qualified adult; Casey could help sort buttons and label items instead. The team used tags for waiting, being checked, repaired, and unable to repair. When a jacket was finished, its owner tested the new button before taking it home. Casey noticed that the tags prevented a partly checked item from being mistaken for a completed repair. Clear records mattered as much as a busy table.",
+      "word_count": 104,
+      "estimated_level": "Author-estimated upper-elementary text; review pending",
+      "accessibility_estimate": "Short connected sentences; vocabulary and difficulty are author estimates, not validated levels.",
+      "age_min": 11,
+      "age_max": 14,
+      "challenge": 2,
+      "interests": [
+        "building"
+      ],
+      "pack": "middle_school",
+      "question_ids": [
+        "passage-repair-cafe-q1",
+        "passage-repair-cafe-q2",
+        "passage-repair-cafe-q3"
+      ],
+      "visual_ids": []
+    },
+    {
+      "id": "passage-team-survey",
+      "version_id": "passage-team-survey-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "Whose Voices Were Missing?",
+      "text": "A student team surveyed classmates about a weekend soccer event. Most early replies favored Saturday morning. Before announcing the result, Devon checked how the survey had been shared. The link had appeared only in a group that met on Saturday mornings. Students with other activities might never have seen it. The team shared the same questions through the school bulletin and left time for more replies. The next set included more requests for Sunday afternoon. The team did not call either set of replies a perfect picture of the whole school. They reported how each group had been reached before choosing a time.",
+      "word_count": 103,
+      "estimated_level": "Author-estimated upper-elementary text; review pending",
+      "accessibility_estimate": "Short connected sentences; vocabulary and difficulty are author estimates, not validated levels.",
+      "age_min": 11,
+      "age_max": 14,
+      "challenge": 2,
+      "interests": [
+        "soccer"
+      ],
+      "pack": "middle_school",
+      "question_ids": [
+        "passage-team-survey-q1",
+        "passage-team-survey-q2",
+        "passage-team-survey-q3"
+      ],
+      "visual_ids": []
+    },
+    {
+      "id": "passage-stream-sample",
+      "version_id": "passage-stream-sample-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "title": "One Sample, Careful Claims",
+      "text": "In a supervised outdoor science activity, Ren's group compared water clarity in two sealed sample jars provided by their teacher. One jar looked cloudier. A teammate wanted to write that the whole stream was polluted. Ren pointed out that they had only two samples and no test identifying what made them cloudy. The group described the difference they could observe and listed questions for further study. They also recorded where and when the teacher had collected the samples. Their report was less dramatic than the first suggestion, but it separated observation from explanation. The teacher invited them to plan what evidence another claim would need.",
+      "word_count": 105,
+      "estimated_level": "Author-estimated upper-elementary text; review pending",
+      "accessibility_estimate": "Short connected sentences; vocabulary and difficulty are author estimates, not validated levels.",
+      "age_min": 11,
+      "age_max": 14,
+      "challenge": 2,
+      "interests": [
+        "science"
+      ],
+      "pack": "middle_school",
+      "question_ids": [
+        "passage-stream-sample-q1",
+        "passage-stream-sample-q2",
+        "passage-stream-sample-q3"
+      ],
+      "visual_ids": []
+    }
+  ],
+  "questions": [
+    {
+      "id": "passage-quiet-ball-q1",
+      "version_id": "passage-quiet-ball-q1-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-quiet-ball",
+      "passage_version_id": "passage-quiet-ball-v1",
+      "permitted_visual_ids": [],
+      "skill": "recall",
+      "prompt": "Where did Mina and her dad put the cones?",
+      "type": "choice",
+      "options": [
+        "On the grass",
+        "In the kitchen",
+        "On the roof"
+      ],
+      "acceptable_answers": [
+        "On the grass"
+      ],
+      "rubric": "The selected answer must match the stated event or detail in the passage.",
+      "evidence_locations": [
+        [
+          248,
+          260
+        ]
+      ],
+      "hints": [
+        "Find the sentence that mentions the detail in the question.",
+        "The passage says: On the grass."
+      ]
+    },
+    {
+      "id": "passage-quiet-ball-q2",
+      "version_id": "passage-quiet-ball-q2-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-quiet-ball",
+      "passage_version_id": "passage-quiet-ball-v1",
+      "permitted_visual_ids": [],
+      "skill": "sequencing",
+      "prompt": "Put these events in the order they happened.",
+      "type": "sequence",
+      "options": [
+        "Mina practised small taps.",
+        "Mina asked her dad for an idea.",
+        "They set out four cones."
+      ],
+      "acceptable_answers": [
+        [
+          "Mina asked her dad for an idea.",
+          "They set out four cones.",
+          "Mina practised small taps."
+        ]
+      ],
+      "rubric": "All three events appear exactly once in the order given by the passage.",
+      "evidence_locations": [
+        [
+          0,
+          556
+        ]
+      ],
+      "hints": [
+        "Look for what happened before the characters made a change.",
+        "The first event is: Mina asked her dad for an idea."
+      ]
+    },
+    {
+      "id": "passage-quiet-ball-q3",
+      "version_id": "passage-quiet-ball-q3-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-quiet-ball",
+      "passage_version_id": "passage-quiet-ball-v1",
+      "permitted_visual_ids": [],
+      "skill": "main_idea",
+      "prompt": "What is this story mostly about?",
+      "type": "free_text",
+      "options": [],
+      "acceptable_answers": [
+        "Mina finds a quiet way to practise with a ball."
+      ],
+      "rubric": "Accept a supported paraphrase, not only the example wording: Mina finds a quiet way to practise with a ball. Ask for clarification when the response is ambiguous. Do not penalize spelling or a different valid phrasing.",
+      "evidence_locations": [
+        [
+          0,
+          556
+        ]
+      ],
+      "hints": [
+        "Think about the problem, the change, and what happened afterward.",
+        "Point to a sentence that supports your explanation; more than one wording can work."
+      ]
+    },
+    {
+      "id": "passage-shared-goal-q1",
+      "version_id": "passage-shared-goal-q1-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-shared-goal",
+      "passage_version_id": "passage-shared-goal-v1",
+      "permitted_visual_ids": [],
+      "skill": "recall",
+      "prompt": "What did the friends use to make a goal?",
+      "type": "choice",
+      "options": [
+        "Two chairs",
+        "Two bags",
+        "Two trees"
+      ],
+      "acceptable_answers": [
+        "Two bags"
+      ],
+      "rubric": "The selected answer must match the stated event or detail in the passage.",
+      "evidence_locations": [
+        [
+          41,
+          49
+        ]
+      ],
+      "hints": [
+        "Find the sentence that mentions the detail in the question.",
+        "The passage says: Two bags."
+      ]
+    },
+    {
+      "id": "passage-shared-goal-q2",
+      "version_id": "passage-shared-goal-q2-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-shared-goal",
+      "passage_version_id": "passage-shared-goal-v1",
+      "permitted_visual_ids": [],
+      "skill": "sequencing",
+      "prompt": "Put these events in the order they happened.",
+      "type": "sequence",
+      "options": [
+        "Sam tried the passing game.",
+        "Eli explained many rules.",
+        "Jo showed one slow pass."
+      ],
+      "acceptable_answers": [
+        [
+          "Eli explained many rules.",
+          "Jo showed one slow pass.",
+          "Sam tried the passing game."
+        ]
+      ],
+      "rubric": "All three events appear exactly once in the order given by the passage.",
+      "evidence_locations": [
+        [
+          0,
+          550
+        ]
+      ],
+      "hints": [
+        "Look for what happened before the characters made a change.",
+        "The first event is: Eli explained many rules."
+      ]
+    },
+    {
+      "id": "passage-shared-goal-q3",
+      "version_id": "passage-shared-goal-q3-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-shared-goal",
+      "passage_version_id": "passage-shared-goal-v1",
+      "permitted_visual_ids": [],
+      "skill": "inference",
+      "prompt": "Why might Sam have looked puzzled at first? Use a clue from the story.",
+      "type": "free_text",
+      "options": [],
+      "acceptable_answers": [
+        "Eli explained every rule at once, so Sam may have had too much to remember."
+      ],
+      "rubric": "Accept a supported paraphrase, not only the example wording: Eli explained every rule at once, so Sam may have had too much to remember. Ask for clarification when the response is ambiguous. Do not penalize spelling or a different valid phrasing.",
+      "evidence_locations": [
+        [
+          0,
+          550
+        ]
+      ],
+      "hints": [
+        "Think about the problem, the change, and what happened afterward.",
+        "Point to a sentence that supports your explanation; more than one wording can work."
+      ]
+    },
+    {
+      "id": "passage-paper-bridge-q1",
+      "version_id": "passage-paper-bridge-q1-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-paper-bridge",
+      "passage_version_id": "passage-paper-bridge-v1",
+      "permitted_visual_ids": [],
+      "skill": "recall",
+      "prompt": "What did Nia put on the bridge?",
+      "type": "choice",
+      "options": [
+        "A toy car",
+        "A cup of water",
+        "A large stone"
+      ],
+      "acceptable_answers": [
+        "A toy car"
+      ],
+      "rubric": "The selected answer must match the stated event or detail in the passage.",
+      "evidence_locations": [
+        [
+          76,
+          85
+        ]
+      ],
+      "hints": [
+        "Find the sentence that mentions the detail in the question.",
+        "The passage says: A toy car."
+      ]
+    },
+    {
+      "id": "passage-paper-bridge-q2",
+      "version_id": "passage-paper-bridge-q2-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-paper-bridge",
+      "passage_version_id": "passage-paper-bridge-v1",
+      "permitted_visual_ids": [],
+      "skill": "sequencing",
+      "prompt": "Put these events in the order they happened.",
+      "type": "sequence",
+      "options": [
+        "The folded bridge held the car.",
+        "The flat paper bent.",
+        "Nia folded narrow ridges."
+      ],
+      "acceptable_answers": [
+        [
+          "The flat paper bent.",
+          "Nia folded narrow ridges.",
+          "The folded bridge held the car."
+        ]
+      ],
+      "rubric": "All three events appear exactly once in the order given by the passage.",
+      "evidence_locations": [
+        [
+          0,
+          520
+        ]
+      ],
+      "hints": [
+        "Look for what happened before the characters made a change.",
+        "The first event is: The flat paper bent."
+      ]
+    },
+    {
+      "id": "passage-paper-bridge-q3",
+      "version_id": "passage-paper-bridge-q3-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-paper-bridge",
+      "passage_version_id": "passage-paper-bridge-v1",
+      "permitted_visual_ids": [],
+      "skill": "cause_effect",
+      "prompt": "What change helped Nia's second bridge hold the car?",
+      "type": "free_text",
+      "options": [],
+      "acceptable_answers": [
+        "She folded ridges into the paper instead of leaving it flat."
+      ],
+      "rubric": "Accept a supported paraphrase, not only the example wording: She folded ridges into the paper instead of leaving it flat. Ask for clarification when the response is ambiguous. Do not penalize spelling or a different valid phrasing.",
+      "evidence_locations": [
+        [
+          0,
+          520
+        ]
+      ],
+      "hints": [
+        "Think about the problem, the change, and what happened afterward.",
+        "Point to a sentence that supports your explanation; more than one wording can work."
+      ]
+    },
+    {
+      "id": "passage-missing-wheel-q1",
+      "version_id": "passage-missing-wheel-q1-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-missing-wheel",
+      "passage_version_id": "passage-missing-wheel-v1",
+      "permitted_visual_ids": [],
+      "skill": "recall",
+      "prompt": "How many wheels did Arun find?",
+      "type": "choice",
+      "options": [
+        "One",
+        "Three",
+        "Five"
+      ],
+      "acceptable_answers": [
+        "Three"
+      ],
+      "rubric": "The selected answer must match the stated event or detail in the passage.",
+      "evidence_locations": [
+        [
+          90,
+          95
+        ]
+      ],
+      "hints": [
+        "Find the sentence that mentions the detail in the question.",
+        "The passage says: Three."
+      ]
+    },
+    {
+      "id": "passage-missing-wheel-q2",
+      "version_id": "passage-missing-wheel-q2-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-missing-wheel",
+      "passage_version_id": "passage-missing-wheel-v1",
+      "permitted_visual_ids": [],
+      "skill": "sequencing",
+      "prompt": "Put these events in the order they happened.",
+      "type": "sequence",
+      "options": [
+        "He moved the block toward the middle.",
+        "Arun found only three wheels.",
+        "He drew a new cart."
+      ],
+      "acceptable_answers": [
+        [
+          "Arun found only three wheels.",
+          "He drew a new cart.",
+          "He moved the block toward the middle."
+        ]
+      ],
+      "rubric": "All three events appear exactly once in the order given by the passage.",
+      "evidence_locations": [
+        [
+          0,
+          542
+        ]
+      ],
+      "hints": [
+        "Look for what happened before the characters made a change.",
+        "The first event is: Arun found only three wheels."
+      ]
+    },
+    {
+      "id": "passage-missing-wheel-q3",
+      "version_id": "passage-missing-wheel-q3-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-missing-wheel",
+      "passage_version_id": "passage-missing-wheel-v1",
+      "permitted_visual_ids": [],
+      "skill": "summarizing",
+      "prompt": "Retell the problem, one change Arun made, and how the story ended.",
+      "type": "free_text",
+      "options": [],
+      "acceptable_answers": [
+        "A wheel was missing, so Arun designed a three-wheel cart and moved the load until it rolled steadily."
+      ],
+      "rubric": "Accept a supported paraphrase, not only the example wording: A wheel was missing, so Arun designed a three-wheel cart and moved the load until it rolled steadily. Ask for clarification when the response is ambiguous. Do not penalize spelling or a different valid phrasing.",
+      "evidence_locations": [
+        [
+          0,
+          542
+        ]
+      ],
+      "hints": [
+        "Think about the problem, the change, and what happened afterward.",
+        "Point to a sentence that supports your explanation; more than one wording can work."
+      ]
+    },
+    {
+      "id": "passage-moon-notebook-q1",
+      "version_id": "passage-moon-notebook-q1-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-moon-notebook",
+      "passage_version_id": "passage-moon-notebook-v1",
+      "permitted_visual_ids": [],
+      "skill": "recall",
+      "prompt": "Why could Tess not see the Moon on Friday?",
+      "type": "choice",
+      "options": [
+        "Clouds covered the sky",
+        "She lost her notebook",
+        "Her window was painted"
+      ],
+      "acceptable_answers": [
+        "Clouds covered the sky"
+      ],
+      "rubric": "The selected answer must match the stated event or detail in the passage.",
+      "evidence_locations": [
+        [
+          314,
+          336
+        ]
+      ],
+      "hints": [
+        "Find the sentence that mentions the detail in the question.",
+        "The passage says: Clouds covered the sky."
+      ]
+    },
+    {
+      "id": "passage-moon-notebook-q2",
+      "version_id": "passage-moon-notebook-q2-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-moon-notebook",
+      "passage_version_id": "passage-moon-notebook-v1",
+      "permitted_visual_ids": [],
+      "skill": "sequencing",
+      "prompt": "Put these events in the order they happened.",
+      "type": "sequence",
+      "options": [
+        "She recorded a cloudy night.",
+        "Tess drew a curved Moon.",
+        "She drew a wider bright part."
+      ],
+      "acceptable_answers": [
+        [
+          "Tess drew a curved Moon.",
+          "She drew a wider bright part.",
+          "She recorded a cloudy night."
+        ]
+      ],
+      "rubric": "All three events appear exactly once in the order given by the passage.",
+      "evidence_locations": [
+        [
+          0,
+          533
+        ]
+      ],
+      "hints": [
+        "Look for what happened before the characters made a change.",
+        "The first event is: Tess drew a curved Moon."
+      ]
+    },
+    {
+      "id": "passage-moon-notebook-q3",
+      "version_id": "passage-moon-notebook-q3-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-moon-notebook",
+      "passage_version_id": "passage-moon-notebook-v1",
+      "permitted_visual_ids": [],
+      "skill": "main_idea",
+      "prompt": "What is the main idea of Tess's notebook activity?",
+      "type": "free_text",
+      "options": [],
+      "acceptable_answers": [
+        "Tess records observations over time, including nights when she cannot see the Moon."
+      ],
+      "rubric": "Accept a supported paraphrase, not only the example wording: Tess records observations over time, including nights when she cannot see the Moon. Ask for clarification when the response is ambiguous. Do not penalize spelling or a different valid phrasing.",
+      "evidence_locations": [
+        [
+          0,
+          533
+        ]
+      ],
+      "hints": [
+        "Think about the problem, the change, and what happened afterward.",
+        "Point to a sentence that supports your explanation; more than one wording can work."
+      ]
+    },
+    {
+      "id": "passage-space-packing-q1",
+      "version_id": "passage-space-packing-q1-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-space-packing",
+      "passage_version_id": "passage-space-packing-v1",
+      "permitted_visual_ids": [],
+      "skill": "recall",
+      "prompt": "Which supply did the friends decide was only nice to have?",
+      "type": "choice",
+      "options": [
+        "Water",
+        "A huge sofa",
+        "Food"
+      ],
+      "acceptable_answers": [
+        "A huge sofa"
+      ],
+      "rubric": "The selected answer must match the stated event or detail in the passage.",
+      "evidence_locations": [
+        [
+          228,
+          239
+        ]
+      ],
+      "hints": [
+        "Find the sentence that mentions the detail in the question.",
+        "The passage says: A huge sofa."
+      ]
+    },
+    {
+      "id": "passage-space-packing-q2",
+      "version_id": "passage-space-packing-q2-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-space-packing",
+      "passage_version_id": "passage-space-packing-v1",
+      "permitted_visual_ids": [],
+      "skill": "sequencing",
+      "prompt": "Put these events in the order they happened.",
+      "type": "sequence",
+      "options": [
+        "They began writing about the launch.",
+        "Luca filled the paper bag.",
+        "They sorted the supply cards."
+      ],
+      "acceptable_answers": [
+        [
+          "Luca filled the paper bag.",
+          "They sorted the supply cards.",
+          "They began writing about the launch."
+        ]
+      ],
+      "rubric": "All three events appear exactly once in the order given by the passage.",
+      "evidence_locations": [
+        [
+          0,
+          579
+        ]
+      ],
+      "hints": [
+        "Look for what happened before the characters made a change.",
+        "The first event is: Luca filled the paper bag."
+      ]
+    },
+    {
+      "id": "passage-space-packing-q3",
+      "version_id": "passage-space-packing-q3-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-space-packing",
+      "passage_version_id": "passage-space-packing-v1",
+      "permitted_visual_ids": [],
+      "skill": "inference",
+      "prompt": "Why did sorting the cards help the friends?",
+      "type": "free_text",
+      "options": [],
+      "acceptable_answers": [
+        "Sorting helped them choose needed supplies that fit in the limited space."
+      ],
+      "rubric": "Accept a supported paraphrase, not only the example wording: Sorting helped them choose needed supplies that fit in the limited space. Ask for clarification when the response is ambiguous. Do not penalize spelling or a different valid phrasing.",
+      "evidence_locations": [
+        [
+          0,
+          579
+        ]
+      ],
+      "hints": [
+        "Think about the problem, the change, and what happened afterward.",
+        "Point to a sentence that supports your explanation; more than one wording can work."
+      ]
+    },
+    {
+      "id": "passage-beetle-path-q1",
+      "version_id": "passage-beetle-path-q1-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-beetle-path",
+      "passage_version_id": "passage-beetle-path-v1",
+      "permitted_visual_ids": [],
+      "skill": "recall",
+      "prompt": "What did the beetle climb over first?",
+      "type": "choice",
+      "options": [
+        "A fallen leaf",
+        "A flowerpot",
+        "A shoe"
+      ],
+      "acceptable_answers": [
+        "A fallen leaf"
+      ],
+      "rubric": "The selected answer must match the stated event or detail in the passage.",
+      "evidence_locations": [
+        [
+          45,
+          58
+        ]
+      ],
+      "hints": [
+        "Find the sentence that mentions the detail in the question.",
+        "The passage says: A fallen leaf."
+      ]
+    },
+    {
+      "id": "passage-beetle-path-q2",
+      "version_id": "passage-beetle-path-q2-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-beetle-path",
+      "passage_version_id": "passage-beetle-path-v1",
+      "permitted_visual_ids": [],
+      "skill": "sequencing",
+      "prompt": "Put these events in the order they happened.",
+      "type": "sequence",
+      "options": [
+        "Ivy sketched its path.",
+        "Ivy spotted the beetle.",
+        "The beetle crossed a twig."
+      ],
+      "acceptable_answers": [
+        [
+          "Ivy spotted the beetle.",
+          "The beetle crossed a twig.",
+          "Ivy sketched its path."
+        ]
+      ],
+      "rubric": "All three events appear exactly once in the order given by the passage.",
+      "evidence_locations": [
+        [
+          0,
+          568
+        ]
+      ],
+      "hints": [
+        "Look for what happened before the characters made a change.",
+        "The first event is: Ivy spotted the beetle."
+      ]
+    },
+    {
+      "id": "passage-beetle-path-q3",
+      "version_id": "passage-beetle-path-q3-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-beetle-path",
+      "passage_version_id": "passage-beetle-path-v1",
+      "permitted_visual_ids": [],
+      "skill": "cause_effect",
+      "prompt": "Why could Ivy not describe the beetle's whole journey?",
+      "type": "free_text",
+      "options": [],
+      "acceptable_answers": [
+        "It disappeared under a leaf, where she could no longer see it."
+      ],
+      "rubric": "Accept a supported paraphrase, not only the example wording: It disappeared under a leaf, where she could no longer see it. Ask for clarification when the response is ambiguous. Do not penalize spelling or a different valid phrasing.",
+      "evidence_locations": [
+        [
+          0,
+          568
+        ]
+      ],
+      "hints": [
+        "Think about the problem, the change, and what happened afterward.",
+        "Point to a sentence that supports your explanation; more than one wording can work."
+      ]
+    },
+    {
+      "id": "passage-cat-box-q1",
+      "version_id": "passage-cat-box-q1-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-cat-box",
+      "passage_version_id": "passage-cat-box-v1",
+      "permitted_visual_ids": [],
+      "skill": "recall",
+      "prompt": "What did Rosa put in the quiet corner?",
+      "type": "choice",
+      "options": [
+        "A drum and a bell",
+        "A blanket and an open box",
+        "A bowl of paint"
+      ],
+      "acceptable_answers": [
+        "A blanket and an open box"
+      ],
+      "rubric": "The selected answer must match the stated event or detail in the passage.",
+      "evidence_locations": [
+        [
+          0,
+          547
+        ]
+      ],
+      "hints": [
+        "Find the sentence that mentions the detail in the question.",
+        "The passage says: A blanket and an open box."
+      ]
+    },
+    {
+      "id": "passage-cat-box-q2",
+      "version_id": "passage-cat-box-q2-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-cat-box",
+      "passage_version_id": "passage-cat-box-v1",
+      "permitted_visual_ids": [],
+      "skill": "sequencing",
+      "prompt": "Put these events in the order they happened.",
+      "type": "sequence",
+      "options": [
+        "Pebble curled up in the box.",
+        "A loud truck passed.",
+        "Rosa made a quiet corner."
+      ],
+      "acceptable_answers": [
+        [
+          "A loud truck passed.",
+          "Rosa made a quiet corner.",
+          "Pebble curled up in the box."
+        ]
+      ],
+      "rubric": "All three events appear exactly once in the order given by the passage.",
+      "evidence_locations": [
+        [
+          0,
+          547
+        ]
+      ],
+      "hints": [
+        "Look for what happened before the characters made a change.",
+        "The first event is: A loud truck passed."
+      ]
+    },
+    {
+      "id": "passage-cat-box-q3",
+      "version_id": "passage-cat-box-q3-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-cat-box",
+      "passage_version_id": "passage-cat-box-v1",
+      "permitted_visual_ids": [],
+      "skill": "summarizing",
+      "prompt": "Retell how Rosa helped Pebble, including what Pebble chose to do.",
+      "type": "free_text",
+      "options": [],
+      "acceptable_answers": [
+        "After a truck scared Pebble, Rosa made a quiet space and waited; Pebble chose to rest in the box."
+      ],
+      "rubric": "Accept a supported paraphrase, not only the example wording: After a truck scared Pebble, Rosa made a quiet space and waited; Pebble chose to rest in the box. Ask for clarification when the response is ambiguous. Do not penalize spelling or a different valid phrasing.",
+      "evidence_locations": [
+        [
+          0,
+          547
+        ]
+      ],
+      "hints": [
+        "Think about the problem, the change, and what happened afterward.",
+        "Point to a sentence that supports your explanation; more than one wording can work."
+      ]
+    },
+    {
+      "id": "passage-bench-plan-q1",
+      "version_id": "passage-bench-plan-q1-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-bench-plan",
+      "passage_version_id": "passage-bench-plan-v1",
+      "permitted_visual_ids": [],
+      "skill": "recall",
+      "prompt": "Who helped the friends find each other?",
+      "type": "choice",
+      "options": [
+        "Their teacher",
+        "A bus driver",
+        "A shopkeeper"
+      ],
+      "acceptable_answers": [
+        "Their teacher"
+      ],
+      "rubric": "The selected answer must match the stated event or detail in the passage.",
+      "evidence_locations": [
+        [
+          189,
+          202
+        ]
+      ],
+      "hints": [
+        "Find the sentence that mentions the detail in the question.",
+        "The passage says: Their teacher."
+      ]
+    },
+    {
+      "id": "passage-bench-plan-q2",
+      "version_id": "passage-bench-plan-q2-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-bench-plan",
+      "passage_version_id": "passage-bench-plan-v1",
+      "permitted_visual_ids": [],
+      "skill": "sequencing",
+      "prompt": "Put these events in the order they happened.",
+      "type": "sequence",
+      "options": [
+        "They made a map.",
+        "The friends waited at different benches.",
+        "Their teacher helped them meet."
+      ],
+      "acceptable_answers": [
+        [
+          "The friends waited at different benches.",
+          "Their teacher helped them meet.",
+          "They made a map."
+        ]
+      ],
+      "rubric": "All three events appear exactly once in the order given by the passage.",
+      "evidence_locations": [
+        [
+          0,
+          545
+        ]
+      ],
+      "hints": [
+        "Look for what happened before the characters made a change.",
+        "The first event is: The friends waited at different benches."
+      ]
+    },
+    {
+      "id": "passage-bench-plan-q3",
+      "version_id": "passage-bench-plan-q3-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-bench-plan",
+      "passage_version_id": "passage-bench-plan-v1",
+      "permitted_visual_ids": [],
+      "skill": "main_idea",
+      "prompt": "What did Jun and Ada learn about making a plan?",
+      "type": "free_text",
+      "options": [],
+      "acceptable_answers": [
+        "A plan is easier to follow when it names the meeting place clearly."
+      ],
+      "rubric": "Accept a supported paraphrase, not only the example wording: A plan is easier to follow when it names the meeting place clearly. Ask for clarification when the response is ambiguous. Do not penalize spelling or a different valid phrasing.",
+      "evidence_locations": [
+        [
+          0,
+          545
+        ]
+      ],
+      "hints": [
+        "Think about the problem, the change, and what happened afterward.",
+        "Point to a sentence that supports your explanation; more than one wording can work."
+      ]
+    },
+    {
+      "id": "passage-different-games-q1",
+      "version_id": "passage-different-games-q1-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-different-games",
+      "passage_version_id": "passage-different-games-v1",
+      "permitted_visual_ids": [],
+      "skill": "recall",
+      "prompt": "Where did the friends put a rest stop?",
+      "type": "choice",
+      "options": [
+        "Inside a shop",
+        "Beside a tree",
+        "Behind a bus"
+      ],
+      "acceptable_answers": [
+        "Beside a tree"
+      ],
+      "rubric": "The selected answer must match the stated event or detail in the passage.",
+      "evidence_locations": [
+        [
+          423,
+          436
+        ]
+      ],
+      "hints": [
+        "Find the sentence that mentions the detail in the question.",
+        "The passage says: Beside a tree."
+      ]
+    },
+    {
+      "id": "passage-different-games-q2",
+      "version_id": "passage-different-games-q2-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-different-games",
+      "passage_version_id": "passage-different-games-v1",
+      "permitted_visual_ids": [],
+      "skill": "sequencing",
+      "prompt": "Put these events in the order they happened.",
+      "type": "sequence",
+      "options": [
+        "They followed the route.",
+        "The friends explained their ideas.",
+        "They made a map with a rest stop."
+      ],
+      "acceptable_answers": [
+        [
+          "The friends explained their ideas.",
+          "They made a map with a rest stop.",
+          "They followed the route."
+        ]
+      ],
+      "rubric": "All three events appear exactly once in the order given by the passage.",
+      "evidence_locations": [
+        [
+          0,
+          599
+        ]
+      ],
+      "hints": [
+        "Look for what happened before the characters made a change.",
+        "The first event is: The friends explained their ideas."
+      ]
+    },
+    {
+      "id": "passage-different-games-q3",
+      "version_id": "passage-different-games-q3-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-different-games",
+      "passage_version_id": "passage-different-games-v1",
+      "permitted_visual_ids": [],
+      "skill": "inference",
+      "prompt": "Why might the final plan have worked for both friends?",
+      "type": "free_text",
+      "options": [],
+      "acceptable_answers": [
+        "It included inventing clues and moving around, with a rest stop Malik requested."
+      ],
+      "rubric": "Accept a supported paraphrase, not only the example wording: It included inventing clues and moving around, with a rest stop Malik requested. Ask for clarification when the response is ambiguous. Do not penalize spelling or a different valid phrasing.",
+      "evidence_locations": [
+        [
+          0,
+          599
+        ]
+      ],
+      "hints": [
+        "Think about the problem, the change, and what happened afterward.",
+        "Point to a sentence that supports your explanation; more than one wording can work."
+      ]
+    },
+    {
+      "id": "passage-ice-race-q1",
+      "version_id": "passage-ice-race-q1-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-ice-race",
+      "passage_version_id": "passage-ice-race-v1",
+      "permitted_visual_ids": [],
+      "skill": "recall",
+      "prompt": "Which ice cube became a puddle first?",
+      "type": "choice",
+      "options": [
+        "The cube in the sun",
+        "The cube in the shade",
+        "Neither cube melted"
+      ],
+      "acceptable_answers": [
+        "The cube in the sun"
+      ],
+      "rubric": "The selected answer must match the stated event or detail in the passage.",
+      "evidence_locations": [
+        [
+          242,
+          261
+        ]
+      ],
+      "hints": [
+        "Find the sentence that mentions the detail in the question.",
+        "The passage says: The cube in the sun."
+      ]
+    },
+    {
+      "id": "passage-ice-race-q2",
+      "version_id": "passage-ice-race-q2-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-ice-race",
+      "passage_version_id": "passage-ice-race-v1",
+      "permitted_visual_ids": [],
+      "skill": "sequencing",
+      "prompt": "Put these events in the order they happened.",
+      "type": "sequence",
+      "options": [
+        "She wrote the result.",
+        "Leah placed the plates.",
+        "She drew her observations."
+      ],
+      "acceptable_answers": [
+        [
+          "Leah placed the plates.",
+          "She drew her observations.",
+          "She wrote the result."
+        ]
+      ],
+      "rubric": "All three events appear exactly once in the order given by the passage.",
+      "evidence_locations": [
+        [
+          0,
+          553
+        ]
+      ],
+      "hints": [
+        "Look for what happened before the characters made a change.",
+        "The first event is: Leah placed the plates."
+      ]
+    },
+    {
+      "id": "passage-ice-race-q3",
+      "version_id": "passage-ice-race-q3-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-ice-race",
+      "passage_version_id": "passage-ice-race-v1",
+      "permitted_visual_ids": [],
+      "skill": "cause_effect",
+      "prompt": "Why did Leah want the next pair of cubes to be similar in size?",
+      "type": "free_text",
+      "options": [],
+      "acceptable_answers": [
+        "Similar sizes would help make the comparison fair."
+      ],
+      "rubric": "Accept a supported paraphrase, not only the example wording: Similar sizes would help make the comparison fair. Ask for clarification when the response is ambiguous. Do not penalize spelling or a different valid phrasing.",
+      "evidence_locations": [
+        [
+          0,
+          553
+        ]
+      ],
+      "hints": [
+        "Think about the problem, the change, and what happened afterward.",
+        "Point to a sentence that supports your explanation; more than one wording can work."
+      ]
+    },
+    {
+      "id": "passage-sound-cups-q1",
+      "version_id": "passage-sound-cups-q1-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-sound-cups",
+      "passage_version_id": "passage-sound-cups-v1",
+      "permitted_visual_ids": [],
+      "skill": "recall",
+      "prompt": "What message did Nell hear clearly?",
+      "type": "choice",
+      "options": [
+        "The blue boat is lost",
+        "The red kite is ready",
+        "The green bus is late"
+      ],
+      "acceptable_answers": [
+        "The red kite is ready"
+      ],
+      "rubric": "The selected answer must match the stated event or detail in the passage.",
+      "evidence_locations": [
+        [
+          323,
+          344
+        ]
+      ],
+      "hints": [
+        "Find the sentence that mentions the detail in the question.",
+        "The passage says: The red kite is ready."
+      ]
+    },
+    {
+      "id": "passage-sound-cups-q2",
+      "version_id": "passage-sound-cups-q2-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-sound-cups",
+      "passage_version_id": "passage-sound-cups-v1",
+      "permitted_visual_ids": [],
+      "skill": "sequencing",
+      "prompt": "Put these events in the order they happened.",
+      "type": "sequence",
+      "options": [
+        "They wrote down what they noticed.",
+        "They tried with loose string.",
+        "They moved until the string was straight."
+      ],
+      "acceptable_answers": [
+        [
+          "They tried with loose string.",
+          "They moved until the string was straight.",
+          "They wrote down what they noticed."
+        ]
+      ],
+      "rubric": "All three events appear exactly once in the order given by the passage.",
+      "evidence_locations": [
+        [
+          0,
+          583
+        ]
+      ],
+      "hints": [
+        "Look for what happened before the characters made a change.",
+        "The first event is: They tried with loose string."
+      ]
+    },
+    {
+      "id": "passage-sound-cups-q3",
+      "version_id": "passage-sound-cups-q3-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-sound-cups",
+      "passage_version_id": "passage-sound-cups-v1",
+      "permitted_visual_ids": [],
+      "skill": "summarizing",
+      "prompt": "Summarize the test, the change, and what the friends observed.",
+      "type": "free_text",
+      "options": [],
+      "acceptable_answers": [
+        "The message was unclear with loose string; after straightening it they heard the message and recorded that result."
+      ],
+      "rubric": "Accept a supported paraphrase, not only the example wording: The message was unclear with loose string; after straightening it they heard the message and recorded that result. Ask for clarification when the response is ambiguous. Do not penalize spelling or a different valid phrasing.",
+      "evidence_locations": [
+        [
+          0,
+          583
+        ]
+      ],
+      "hints": [
+        "Think about the problem, the change, and what happened afterward.",
+        "Point to a sentence that supports your explanation; more than one wording can work."
+      ]
+    },
+    {
+      "id": "passage-club-ramp-q1",
+      "version_id": "passage-club-ramp-q1-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-club-ramp",
+      "passage_version_id": "passage-club-ramp-v1",
+      "permitted_visual_ids": [],
+      "skill": "recall",
+      "prompt": "What stopped the marble during the second trial?",
+      "type": "choice",
+      "options": [
+        "A rough edge",
+        "A closed door",
+        "A pile of sand"
+      ],
+      "acceptable_answers": [
+        "A rough edge"
+      ],
+      "rubric": "The selected answer must match the stated event or detail in the passage.",
+      "evidence_locations": [
+        [
+          355,
+          367
+        ]
+      ],
+      "hints": [
+        "Find the sentence that mentions the detail in the question.",
+        "The passage says: A rough edge."
+      ]
+    },
+    {
+      "id": "passage-club-ramp-q2",
+      "version_id": "passage-club-ramp-q2-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-club-ramp",
+      "passage_version_id": "passage-club-ramp-v1",
+      "permitted_visual_ids": [],
+      "skill": "sequencing",
+      "prompt": "Put these events in the order they happened.",
+      "type": "sequence",
+      "options": [
+        "The team smoothed the rough edge.",
+        "A steep ramp sent the marble too far.",
+        "A gentler ramp reached the entrance."
+      ],
+      "acceptable_answers": [
+        [
+          "A steep ramp sent the marble too far.",
+          "A gentler ramp reached the entrance.",
+          "The team smoothed the rough edge."
+        ]
+      ],
+      "rubric": "All three events appear exactly once in the order given by the passage.",
+      "evidence_locations": [
+        [
+          0,
+          627
+        ]
+      ],
+      "hints": [
+        "Look for what happened before the characters made a change.",
+        "The first event is: A steep ramp sent the marble too far."
+      ]
+    },
+    {
+      "id": "passage-club-ramp-q3",
+      "version_id": "passage-club-ramp-q3-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-club-ramp",
+      "passage_version_id": "passage-club-ramp-v1",
+      "permitted_visual_ids": [],
+      "skill": "cause_effect",
+      "prompt": "Why was it useful to record each change separately?",
+      "type": "free_text",
+      "options": [],
+      "acceptable_answers": [
+        "Separate notes let the club connect each change with what happened in that trial."
+      ],
+      "rubric": "Accept a supported paraphrase, not only the example wording: Separate notes let the club connect each change with what happened in that trial. Ask for clarification when the response is ambiguous. Do not penalize spelling or a different valid phrasing.",
+      "evidence_locations": [
+        [
+          0,
+          627
+        ]
+      ],
+      "hints": [
+        "Think about the problem, the change, and what happened afterward.",
+        "Point to a sentence that supports your explanation; more than one wording can work."
+      ]
+    },
+    {
+      "id": "passage-garden-rota-q1",
+      "version_id": "passage-garden-rota-q1-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-garden-rota",
+      "passage_version_id": "passage-garden-rota-v1",
+      "permitted_visual_ids": [],
+      "skill": "recall",
+      "prompt": "Why could some students not do the morning job?",
+      "type": "choice",
+      "options": [
+        "The garden was indoors",
+        "They arrived on a later bus",
+        "All tools were missing"
+      ],
+      "acceptable_answers": [
+        "They arrived on a later bus"
+      ],
+      "rubric": "The selected answer must match the stated event or detail in the passage.",
+      "evidence_locations": [
+        [
+          0,
+          618
+        ]
+      ],
+      "hints": [
+        "Find the sentence that mentions the detail in the question.",
+        "The passage says: They arrived on a later bus."
+      ]
+    },
+    {
+      "id": "passage-garden-rota-q2",
+      "version_id": "passage-garden-rota-q2-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-garden-rota",
+      "passage_version_id": "passage-garden-rota-v1",
+      "permitted_visual_ids": [],
+      "skill": "sequencing",
+      "prompt": "Put these events in the order they happened.",
+      "type": "sequence",
+      "options": [
+        "Students chose tasks that fit their schedules.",
+        "The first rota assigned one morning job.",
+        "The group listed other jobs."
+      ],
+      "acceptable_answers": [
+        [
+          "The first rota assigned one morning job.",
+          "The group listed other jobs.",
+          "Students chose tasks that fit their schedules."
+        ]
+      ],
+      "rubric": "All three events appear exactly once in the order given by the passage.",
+      "evidence_locations": [
+        [
+          0,
+          618
+        ]
+      ],
+      "hints": [
+        "Look for what happened before the characters made a change.",
+        "The first event is: The first rota assigned one morning job."
+      ]
+    },
+    {
+      "id": "passage-garden-rota-q3",
+      "version_id": "passage-garden-rota-q3-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-garden-rota",
+      "passage_version_id": "passage-garden-rota-v1",
+      "permitted_visual_ids": [],
+      "skill": "main_idea",
+      "prompt": "What does the new rota show about sharing work fairly?",
+      "type": "free_text",
+      "options": [],
+      "acceptable_answers": [
+        "Different tasks can provide fair ways to contribute when people have different schedules."
+      ],
+      "rubric": "Accept a supported paraphrase, not only the example wording: Different tasks can provide fair ways to contribute when people have different schedules. Ask for clarification when the response is ambiguous. Do not penalize spelling or a different valid phrasing.",
+      "evidence_locations": [
+        [
+          0,
+          618
+        ]
+      ],
+      "hints": [
+        "Think about the problem, the change, and what happened afterward.",
+        "Point to a sentence that supports your explanation; more than one wording can work."
+      ]
+    },
+    {
+      "id": "passage-night-light-q1",
+      "version_id": "passage-night-light-q1-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-night-light",
+      "passage_version_id": "passage-night-light-v1",
+      "permitted_visual_ids": [],
+      "skill": "recall",
+      "prompt": "Why did the club keep the event near school?",
+      "type": "choice",
+      "options": [
+        "Families needed a nearby accessible location",
+        "They wanted more doorway lights",
+        "All remote fields were closed forever"
+      ],
+      "acceptable_answers": [
+        "Families needed a nearby accessible location"
+      ],
+      "rubric": "The selected answer must match the stated event or detail in the passage.",
+      "evidence_locations": [
+        [
+          0,
+          651
+        ]
+      ],
+      "hints": [
+        "Find the sentence that mentions the detail in the question.",
+        "The passage says: Families needed a nearby accessible location."
+      ]
+    },
+    {
+      "id": "passage-night-light-q2",
+      "version_id": "passage-night-light-q2-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-night-light",
+      "passage_version_id": "passage-night-light-v1",
+      "permitted_visual_ids": [],
+      "skill": "sequencing",
+      "prompt": "Put these events in the order they happened.",
+      "type": "sequence",
+      "options": [
+        "They moved chairs to a safer corner.",
+        "Bright lights made viewing difficult.",
+        "The club discussed location needs."
+      ],
+      "acceptable_answers": [
+        [
+          "Bright lights made viewing difficult.",
+          "The club discussed location needs.",
+          "They moved chairs to a safer corner."
+        ]
+      ],
+      "rubric": "All three events appear exactly once in the order given by the passage.",
+      "evidence_locations": [
+        [
+          0,
+          651
+        ]
+      ],
+      "hints": [
+        "Look for what happened before the characters made a change.",
+        "The first event is: Bright lights made viewing difficult."
+      ]
+    },
+    {
+      "id": "passage-night-light-q3",
+      "version_id": "passage-night-light-q3-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-night-light",
+      "passage_version_id": "passage-night-light-v1",
+      "permitted_visual_ids": [],
+      "skill": "inference",
+      "prompt": "Why did the report mention both lighting and clouds?",
+      "type": "free_text",
+      "options": [],
+      "acceptable_answers": [
+        "It separated a problem they reduced from a problem they could not control."
+      ],
+      "rubric": "Accept a supported paraphrase, not only the example wording: It separated a problem they reduced from a problem they could not control. Ask for clarification when the response is ambiguous. Do not penalize spelling or a different valid phrasing.",
+      "evidence_locations": [
+        [
+          0,
+          651
+        ]
+      ],
+      "hints": [
+        "Think about the problem, the change, and what happened afterward.",
+        "Point to a sentence that supports your explanation; more than one wording can work."
+      ]
+    },
+    {
+      "id": "passage-repair-cafe-q1",
+      "version_id": "passage-repair-cafe-q1-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-repair-cafe",
+      "passage_version_id": "passage-repair-cafe-v1",
+      "permitted_visual_ids": [],
+      "skill": "recall",
+      "prompt": "Which item needed a qualified adult's electrical repair skills?",
+      "type": "choice",
+      "options": [
+        "The jacket button",
+        "The lamp with a damaged cable",
+        "A paper label"
+      ],
+      "acceptable_answers": [
+        "The lamp with a damaged cable"
+      ],
+      "rubric": "The selected answer must match the stated event or detail in the passage.",
+      "evidence_locations": [
+        [
+          0,
+          622
+        ]
+      ],
+      "hints": [
+        "Find the sentence that mentions the detail in the question.",
+        "The passage says: The lamp with a damaged cable."
+      ]
+    },
+    {
+      "id": "passage-repair-cafe-q2",
+      "version_id": "passage-repair-cafe-q2-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-repair-cafe",
+      "passage_version_id": "passage-repair-cafe-v1",
+      "permitted_visual_ids": [],
+      "skill": "sequencing",
+      "prompt": "Put these events in the order they happened.",
+      "type": "sequence",
+      "options": [
+        "The jacket owner tested the repaired button.",
+        "Visitors brought items to the table.",
+        "The team added status tags."
+      ],
+      "acceptable_answers": [
+        [
+          "Visitors brought items to the table.",
+          "The team added status tags.",
+          "The jacket owner tested the repaired button."
+        ]
+      ],
+      "rubric": "All three events appear exactly once in the order given by the passage.",
+      "evidence_locations": [
+        [
+          0,
+          622
+        ]
+      ],
+      "hints": [
+        "Look for what happened before the characters made a change.",
+        "The first event is: Visitors brought items to the table."
+      ]
+    },
+    {
+      "id": "passage-repair-cafe-q3",
+      "version_id": "passage-repair-cafe-q3-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-repair-cafe",
+      "passage_version_id": "passage-repair-cafe-v1",
+      "permitted_visual_ids": [],
+      "skill": "main_idea",
+      "prompt": "Explain the main idea about clear records at the repair table.",
+      "type": "free_text",
+      "options": [],
+      "acceptable_answers": [
+        "Status tags helped people distinguish unfinished checks from completed repairs."
+      ],
+      "rubric": "Accept a supported paraphrase, not only the example wording: Status tags helped people distinguish unfinished checks from completed repairs. Ask for clarification when the response is ambiguous. Do not penalize spelling or a different valid phrasing.",
+      "evidence_locations": [
+        [
+          0,
+          622
+        ]
+      ],
+      "hints": [
+        "Think about the problem, the change, and what happened afterward.",
+        "Point to a sentence that supports your explanation; more than one wording can work."
+      ]
+    },
+    {
+      "id": "passage-team-survey-q1",
+      "version_id": "passage-team-survey-q1-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-team-survey",
+      "passage_version_id": "passage-team-survey-v1",
+      "permitted_visual_ids": [],
+      "skill": "recall",
+      "prompt": "Where had the first survey link appeared?",
+      "type": "choice",
+      "options": [
+        "In a group that met on Saturday mornings",
+        "On every school desk",
+        "In a public library book"
+      ],
+      "acceptable_answers": [
+        "In a group that met on Saturday mornings"
+      ],
+      "rubric": "The selected answer must match the stated event or detail in the passage.",
+      "evidence_locations": [
+        [
+          213,
+          253
+        ]
+      ],
+      "hints": [
+        "Find the sentence that mentions the detail in the question.",
+        "The passage says: In a group that met on Saturday mornings."
+      ]
+    },
+    {
+      "id": "passage-team-survey-q2",
+      "version_id": "passage-team-survey-q2-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-team-survey",
+      "passage_version_id": "passage-team-survey-v1",
+      "permitted_visual_ids": [],
+      "skill": "sequencing",
+      "prompt": "Put these events in the order they happened.",
+      "type": "sequence",
+      "options": [
+        "The team shared the questions in the bulletin.",
+        "Early replies favored Saturday.",
+        "Devon checked how the link was shared."
+      ],
+      "acceptable_answers": [
+        [
+          "Early replies favored Saturday.",
+          "Devon checked how the link was shared.",
+          "The team shared the questions in the bulletin."
+        ]
+      ],
+      "rubric": "All three events appear exactly once in the order given by the passage.",
+      "evidence_locations": [
+        [
+          0,
+          617
+        ]
+      ],
+      "hints": [
+        "Look for what happened before the characters made a change.",
+        "The first event is: Early replies favored Saturday."
+      ]
+    },
+    {
+      "id": "passage-team-survey-q3",
+      "version_id": "passage-team-survey-q3-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-team-survey",
+      "passage_version_id": "passage-team-survey-v1",
+      "permitted_visual_ids": [],
+      "skill": "inference",
+      "prompt": "Why might the first set of replies have favored Saturday?",
+      "type": "free_text",
+      "options": [],
+      "acceptable_answers": [
+        "The survey first reached people already available for a Saturday group, so other schedules may have been missed."
+      ],
+      "rubric": "Accept a supported paraphrase, not only the example wording: The survey first reached people already available for a Saturday group, so other schedules may have been missed. Ask for clarification when the response is ambiguous. Do not penalize spelling or a different valid phrasing.",
+      "evidence_locations": [
+        [
+          0,
+          617
+        ]
+      ],
+      "hints": [
+        "Think about the problem, the change, and what happened afterward.",
+        "Point to a sentence that supports your explanation; more than one wording can work."
+      ]
+    },
+    {
+      "id": "passage-stream-sample-q1",
+      "version_id": "passage-stream-sample-q1-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-stream-sample",
+      "passage_version_id": "passage-stream-sample-v1",
+      "permitted_visual_ids": [],
+      "skill": "recall",
+      "prompt": "What difference could the group directly observe?",
+      "type": "choice",
+      "options": [
+        "Every stream animal was missing",
+        "One jar looked cloudier",
+        "The exact chemical in the water"
+      ],
+      "acceptable_answers": [
+        "One jar looked cloudier"
+      ],
+      "rubric": "The selected answer must match the stated event or detail in the passage.",
+      "evidence_locations": [
+        [
+          130,
+          153
+        ]
+      ],
+      "hints": [
+        "Find the sentence that mentions the detail in the question.",
+        "The passage says: One jar looked cloudier."
+      ]
+    },
+    {
+      "id": "passage-stream-sample-q2",
+      "version_id": "passage-stream-sample-q2-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-stream-sample",
+      "passage_version_id": "passage-stream-sample-v1",
+      "permitted_visual_ids": [],
+      "skill": "sequencing",
+      "prompt": "Put these events in the order they happened.",
+      "type": "sequence",
+      "options": [
+        "They described observations and further questions.",
+        "The group compared two jars.",
+        "Ren questioned the broad claim."
+      ],
+      "acceptable_answers": [
+        [
+          "The group compared two jars.",
+          "Ren questioned the broad claim.",
+          "They described observations and further questions."
+        ]
+      ],
+      "rubric": "All three events appear exactly once in the order given by the passage.",
+      "evidence_locations": [
+        [
+          0,
+          656
+        ]
+      ],
+      "hints": [
+        "Look for what happened before the characters made a change.",
+        "The first event is: The group compared two jars."
+      ]
+    },
+    {
+      "id": "passage-stream-sample-q3",
+      "version_id": "passage-stream-sample-q3-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "passage_id": "passage-stream-sample",
+      "passage_version_id": "passage-stream-sample-v1",
+      "permitted_visual_ids": [],
+      "skill": "summarizing",
+      "prompt": "Summarize how the group's final report differed from its first proposed claim.",
+      "type": "free_text",
+      "options": [],
+      "acceptable_answers": [
+        "Instead of calling the whole stream polluted, the group reported observed cloudiness and questions requiring more evidence."
+      ],
+      "rubric": "Accept a supported paraphrase, not only the example wording: Instead of calling the whole stream polluted, the group reported observed cloudiness and questions requiring more evidence. Ask for clarification when the response is ambiguous. Do not penalize spelling or a different valid phrasing.",
+      "evidence_locations": [
+        [
+          0,
+          656
+        ]
+      ],
+      "hints": [
+        "Think about the problem, the change, and what happened afterward.",
+        "Point to a sentence that supports your explanation; more than one wording can work."
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "id": "visual-drill-close-gates",
+      "version_id": "visual-drill-close-gates-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "domain": "soccer",
+      "activity_id": "drill-close-gates",
+      "activity_version_id": "drill-close-gates-v1",
+      "width": 400,
+      "height": 300,
+      "question_ids": [],
+      "answer_revealing": false,
+      "elements": [
+        {
+          "kind": "cone",
+          "x": 160,
+          "y": 80,
+          "label": "Cone 1"
+        },
+        {
+          "kind": "cone",
+          "x": 240,
+          "y": 80,
+          "label": "Cone 2"
+        },
+        {
+          "kind": "cone",
+          "x": 160,
+          "y": 220,
+          "label": "Cone 3"
+        },
+        {
+          "kind": "cone",
+          "x": 240,
+          "y": 220,
+          "label": "Cone 4"
+        },
+        {
+          "kind": "player",
+          "x": 200,
+          "y": 260,
+          "label": "Player 1"
+        },
+        {
+          "kind": "ball",
+          "x": 200,
+          "y": 245,
+          "label": "Ball"
+        },
+        {
+          "kind": "arrow",
+          "x": 200,
+          "y": 235,
+          "x2": 200,
+          "y2": 90,
+          "label": "1. Through the gates"
+        }
+      ],
+      "alt_text": "Setup for Small-Touch Gates: 1 player(s), 4 cones and one ball. On level grass, place two gates two metres apart; each gate uses two cones one metre apart. Arrows show the route, not precise body mechanics."
+    },
+    {
+      "id": "visual-drill-turn-return",
+      "version_id": "visual-drill-turn-return-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "domain": "soccer",
+      "activity_id": "drill-turn-return",
+      "activity_version_id": "drill-turn-return-v1",
+      "width": 400,
+      "height": 300,
+      "question_ids": [],
+      "answer_revealing": false,
+      "elements": [
+        {
+          "kind": "cone",
+          "x": 200,
+          "y": 70,
+          "label": "Cone 1"
+        },
+        {
+          "kind": "cone",
+          "x": 200,
+          "y": 230,
+          "label": "Cone 2"
+        },
+        {
+          "kind": "player",
+          "x": 160,
+          "y": 230,
+          "label": "Player 1"
+        },
+        {
+          "kind": "ball",
+          "x": 180,
+          "y": 225,
+          "label": "Ball"
+        },
+        {
+          "kind": "arrow",
+          "x": 185,
+          "y": 220,
+          "x2": 185,
+          "y2": 90,
+          "label": "1. Go"
+        },
+        {
+          "kind": "arrow",
+          "x": 215,
+          "y": 90,
+          "x2": 215,
+          "y2": 220,
+          "label": "2. Return"
+        }
+      ],
+      "alt_text": "Setup for Turn and Return: 1 player(s), 2 cones and one ball. Place two cones four metres apart on a level, clear outdoor surface. Arrows show the route, not precise body mechanics."
+    },
+    {
+      "id": "visual-drill-partner-gate",
+      "version_id": "visual-drill-partner-gate-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "domain": "soccer",
+      "activity_id": "drill-partner-gate",
+      "activity_version_id": "drill-partner-gate-v1",
+      "width": 400,
+      "height": 300,
+      "question_ids": [],
+      "answer_revealing": false,
+      "elements": [
+        {
+          "kind": "cone",
+          "x": 160,
+          "y": 150,
+          "label": "Cone 1"
+        },
+        {
+          "kind": "cone",
+          "x": 240,
+          "y": 150,
+          "label": "Cone 2"
+        },
+        {
+          "kind": "player",
+          "x": 200,
+          "y": 50,
+          "label": "Player 1"
+        },
+        {
+          "kind": "player",
+          "x": 200,
+          "y": 250,
+          "label": "Player 2"
+        },
+        {
+          "kind": "ball",
+          "x": 200,
+          "y": 70,
+          "label": "Ball"
+        },
+        {
+          "kind": "arrow",
+          "x": 200,
+          "y": 80,
+          "x2": 200,
+          "y2": 230,
+          "label": "1. Gentle ground pass"
+        }
+      ],
+      "alt_text": "Setup for Partner Gate Pass: 2 player(s), 2 cones and one ball. Place two cones one metre apart; partners stand two metres from opposite sides of the gate. Arrows show the route, not precise body mechanics."
+    },
+    {
+      "id": "visual-drill-receive-ready",
+      "version_id": "visual-drill-receive-ready-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "domain": "soccer",
+      "activity_id": "drill-receive-ready",
+      "activity_version_id": "drill-receive-ready-v1",
+      "width": 400,
+      "height": 300,
+      "question_ids": [],
+      "answer_revealing": false,
+      "elements": [
+        {
+          "kind": "cone",
+          "x": 100,
+          "y": 150,
+          "label": "Cone 1"
+        },
+        {
+          "kind": "cone",
+          "x": 300,
+          "y": 150,
+          "label": "Cone 2"
+        },
+        {
+          "kind": "player",
+          "x": 110,
+          "y": 160,
+          "label": "Player 1"
+        },
+        {
+          "kind": "player",
+          "x": 290,
+          "y": 160,
+          "label": "Player 2"
+        },
+        {
+          "kind": "ball",
+          "x": 130,
+          "y": 160,
+          "label": "Ball"
+        },
+        {
+          "kind": "arrow",
+          "x": 140,
+          "y": 160,
+          "x2": 270,
+          "y2": 160,
+          "label": "1. Pass; 2. stop"
+        }
+      ],
+      "alt_text": "Setup for Receive and Reset: 2 player(s), 2 cones and one ball. Place two cones four metres apart; one partner starts beside each cone. Arrows show the route, not precise body mechanics."
+    },
+    {
+      "id": "visual-passage-quiet-ball-sequence",
+      "version_id": "visual-passage-quiet-ball-sequence-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "domain": "reading",
+      "activity_id": "passage-quiet-ball",
+      "activity_version_id": "passage-quiet-ball-v1",
+      "question_ids": [
+        "passage-quiet-ball-q2"
+      ],
+      "width": 600,
+      "height": 340,
+      "answer_revealing": true,
+      "alt_text": "Sequence organizer: Mina asked her dad for an idea. Then, They set out four cones. Then, Mina practised small taps.",
+      "elements": [
+        {
+          "kind": "box",
+          "x": 20,
+          "y": 20,
+          "x2": 580,
+          "y2": 90,
+          "label": "1. Mina asked her dad for an idea."
+        },
+        {
+          "kind": "arrow",
+          "x": 300,
+          "y": 92,
+          "x2": 300,
+          "y2": 125,
+          "label": "Then"
+        },
+        {
+          "kind": "box",
+          "x": 20,
+          "y": 130,
+          "x2": 580,
+          "y2": 200,
+          "label": "2. They set out four cones."
+        },
+        {
+          "kind": "arrow",
+          "x": 300,
+          "y": 202,
+          "x2": 300,
+          "y2": 235,
+          "label": "Then"
+        },
+        {
+          "kind": "box",
+          "x": 20,
+          "y": 240,
+          "x2": 580,
+          "y2": 310,
+          "label": "3. Mina practised small taps."
+        }
+      ]
+    },
+    {
+      "id": "visual-passage-paper-bridge-sequence",
+      "version_id": "visual-passage-paper-bridge-sequence-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "domain": "reading",
+      "activity_id": "passage-paper-bridge",
+      "activity_version_id": "passage-paper-bridge-v1",
+      "question_ids": [
+        "passage-paper-bridge-q2"
+      ],
+      "width": 600,
+      "height": 340,
+      "answer_revealing": true,
+      "alt_text": "Sequence organizer: The flat paper bent. Then, Nia folded narrow ridges. Then, The folded bridge held the car.",
+      "elements": [
+        {
+          "kind": "box",
+          "x": 20,
+          "y": 20,
+          "x2": 580,
+          "y2": 90,
+          "label": "1. The flat paper bent."
+        },
+        {
+          "kind": "arrow",
+          "x": 300,
+          "y": 92,
+          "x2": 300,
+          "y2": 125,
+          "label": "Then"
+        },
+        {
+          "kind": "box",
+          "x": 20,
+          "y": 130,
+          "x2": 580,
+          "y2": 200,
+          "label": "2. Nia folded narrow ridges."
+        },
+        {
+          "kind": "arrow",
+          "x": 300,
+          "y": 202,
+          "x2": 300,
+          "y2": 235,
+          "label": "Then"
+        },
+        {
+          "kind": "box",
+          "x": 20,
+          "y": 240,
+          "x2": 580,
+          "y2": 310,
+          "label": "3. The folded bridge held the car."
+        }
+      ]
+    },
+    {
+      "id": "visual-passage-bench-plan-sequence",
+      "version_id": "visual-passage-bench-plan-sequence-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "domain": "reading",
+      "activity_id": "passage-bench-plan",
+      "activity_version_id": "passage-bench-plan-v1",
+      "question_ids": [
+        "passage-bench-plan-q2"
+      ],
+      "width": 600,
+      "height": 340,
+      "answer_revealing": true,
+      "alt_text": "Sequence organizer: The friends waited at different benches. Then, Their teacher helped them meet. Then, They made a map.",
+      "elements": [
+        {
+          "kind": "box",
+          "x": 20,
+          "y": 20,
+          "x2": 580,
+          "y2": 90,
+          "label": "1. The friends waited at different benches."
+        },
+        {
+          "kind": "arrow",
+          "x": 300,
+          "y": 92,
+          "x2": 300,
+          "y2": 125,
+          "label": "Then"
+        },
+        {
+          "kind": "box",
+          "x": 20,
+          "y": 130,
+          "x2": 580,
+          "y2": 200,
+          "label": "2. Their teacher helped them meet."
+        },
+        {
+          "kind": "arrow",
+          "x": 300,
+          "y": 202,
+          "x2": 300,
+          "y2": 235,
+          "label": "Then"
+        },
+        {
+          "kind": "box",
+          "x": 20,
+          "y": 240,
+          "x2": 580,
+          "y2": 310,
+          "label": "3. They made a map."
+        }
+      ]
+    },
+    {
+      "id": "visual-passage-ice-race-sequence",
+      "version_id": "visual-passage-ice-race-sequence-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "domain": "reading",
+      "activity_id": "passage-ice-race",
+      "activity_version_id": "passage-ice-race-v1",
+      "question_ids": [
+        "passage-ice-race-q2"
+      ],
+      "width": 600,
+      "height": 340,
+      "answer_revealing": true,
+      "alt_text": "Sequence organizer: Leah placed the plates. Then, She drew her observations. Then, She wrote the result.",
+      "elements": [
+        {
+          "kind": "box",
+          "x": 20,
+          "y": 20,
+          "x2": 580,
+          "y2": 90,
+          "label": "1. Leah placed the plates."
+        },
+        {
+          "kind": "arrow",
+          "x": 300,
+          "y": 92,
+          "x2": 300,
+          "y2": 125,
+          "label": "Then"
+        },
+        {
+          "kind": "box",
+          "x": 20,
+          "y": 130,
+          "x2": 580,
+          "y2": 200,
+          "label": "2. She drew her observations."
+        },
+        {
+          "kind": "arrow",
+          "x": 300,
+          "y": 202,
+          "x2": 300,
+          "y2": 235,
+          "label": "Then"
+        },
+        {
+          "kind": "box",
+          "x": 20,
+          "y": 240,
+          "x2": 580,
+          "y2": 310,
+          "label": "3. She wrote the result."
+        }
+      ]
+    }
+  ],
+  "video_slots": [
+    {
+      "id": "video-slot-soccer-close_control",
+      "version_id": "video-slot-soccer-close_control-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "domain": "soccer",
+      "title": "Close Control video awaiting review",
+      "intended_skill": "close_control",
+      "provider": null,
+      "url": null,
+      "segment_start_ms": null,
+      "segment_end_ms": null,
+      "availability": "unavailable",
+      "transcript_status": "unavailable",
+      "note": "Catalog slot only. Identity, rights, availability, content, segment timing and accessibility alternatives are unverified. No video has been approved."
+    },
+    {
+      "id": "video-slot-soccer-passing",
+      "version_id": "video-slot-soccer-passing-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "domain": "soccer",
+      "title": "Passing video awaiting review",
+      "intended_skill": "passing",
+      "provider": null,
+      "url": null,
+      "segment_start_ms": null,
+      "segment_end_ms": null,
+      "availability": "unavailable",
+      "transcript_status": "unavailable",
+      "note": "Catalog slot only. Identity, rights, availability, content, segment timing and accessibility alternatives are unverified. No video has been approved."
+    },
+    {
+      "id": "video-slot-soccer-receiving",
+      "version_id": "video-slot-soccer-receiving-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "domain": "soccer",
+      "title": "Receiving video awaiting review",
+      "intended_skill": "receiving",
+      "provider": null,
+      "url": null,
+      "segment_start_ms": null,
+      "segment_end_ms": null,
+      "availability": "unavailable",
+      "transcript_status": "unavailable",
+      "note": "Catalog slot only. Identity, rights, availability, content, segment timing and accessibility alternatives are unverified. No video has been approved."
+    },
+    {
+      "id": "video-slot-reading-sequencing",
+      "version_id": "video-slot-reading-sequencing-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "domain": "reading",
+      "title": "Sequencing video awaiting review",
+      "intended_skill": "sequencing",
+      "provider": null,
+      "url": null,
+      "segment_start_ms": null,
+      "segment_end_ms": null,
+      "availability": "unavailable",
+      "transcript_status": "unavailable",
+      "note": "Catalog slot only. Identity, rights, availability, content, segment timing and accessibility alternatives are unverified. No video has been approved."
+    },
+    {
+      "id": "video-slot-reading-inference",
+      "version_id": "video-slot-reading-inference-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "domain": "reading",
+      "title": "Inference video awaiting review",
+      "intended_skill": "inference",
+      "provider": null,
+      "url": null,
+      "segment_start_ms": null,
+      "segment_end_ms": null,
+      "availability": "unavailable",
+      "transcript_status": "unavailable",
+      "note": "Catalog slot only. Identity, rights, availability, content, segment timing and accessibility alternatives are unverified. No video has been approved."
+    },
+    {
+      "id": "video-slot-reading-summarizing",
+      "version_id": "video-slot-reading-summarizing-v1",
+      "version": 1,
+      "origin": "original_demo",
+      "review_status": "pending_review",
+      "synthetic": true,
+      "domain": "reading",
+      "title": "Summarizing video awaiting review",
+      "intended_skill": "summarizing",
+      "provider": null,
+      "url": null,
+      "segment_start_ms": null,
+      "segment_end_ms": null,
+      "availability": "unavailable",
+      "transcript_status": "unavailable",
+      "note": "Catalog slot only. Identity, rights, availability, content, segment timing and accessibility alternatives are unverified. No video has been approved."
+    }
+  ]
+}

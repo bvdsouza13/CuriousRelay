@@ -1,0 +1,53 @@
+[project]
+name = "curious-relay"
+version = "0.1.0"
+description = "Private household learning, practice and reflection"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.34,<1",
+  "sqlalchemy[asyncio]>=2.0,<3",
+  "alembic>=1.15,<2",
+  "psycopg[binary,pool]>=3.2,<4",
+  "pydantic-settings>=2.8,<3",
+  "fastapi-users[sqlalchemy]>=14,<16",
+  "starlette-csrf>=3,<4",
+  "python-multipart>=0.0.20,<1",
+  "httpx>=0.28,<1",
+  "procrastinate>=3.12,<4",
+  "langgraph>=1,<2",
+  "langgraph-checkpoint-postgres>=3,<4",
+  "neo4j>=5,<7",
+  "pinecone>=7,<9",
+  "boto3>=1.37,<2",
+  "srt>=3.5,<4",
+  "webvtt-py>=0.5,<1",
+  "pypdf>=5,<7",
+  "pillow>=11,<13",
+]
+
+[project.optional-dependencies]
+speech = ["faster-whisper>=1.2,<2", "imageio-ffmpeg>=0.6,<1"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.25,<2", "ruff>=0.11,<1", "embedded-postgres>=0.1"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["packages/domain/curious_relay"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = [".", "packages/domain"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

@@ -1,0 +1,38 @@
+{
+  "categories": {
+    "content": 166,
+    "learner_projections": 0,
+    "media": 8
+  },
+  "live_connectivity_verified": false,
+  "mode": "explicit_local_fixture",
+  "nodes": {
+    "Chunk": 30,
+    "Drill": 12,
+    "Equipment": 2,
+    "Passage": 18,
+    "Question": 54,
+    "ReadingSkill": 6,
+    "SoccerSkill": 8,
+    "SourceDocument": 30,
+    "Topic": 6,
+    "VisualAsset": 8
+  },
+  "relationship_categories": {
+    "content": 278,
+    "learner_projections": 0,
+    "media": 8
+  },
+  "relationships": {
+    "ABOUT": 18,
+    "ANSWER_SUPPORTED_BY": 54,
+    "ASSESSES": 54,
+    "DEVELOPS": 15,
+    "HAS_QUESTION": 54,
+    "HAS_SOURCE": 18,
+    "ILLUSTRATES": 8,
+    "PART_OF": 30,
+    "REQUIRES": 23,
+    "SUPPORTED_BY": 12
+  }
+}

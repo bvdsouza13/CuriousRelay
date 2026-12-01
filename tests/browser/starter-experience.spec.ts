@@ -1,0 +1,38 @@
+import { expect, test } from "@playwright/test";
+
+test("a parent reviews starter dependencies and opens the child's first activity", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel("Email address", { exact: true }).fill(process.env.RELAY_BROWSER_EMAIL!);
+  await page.getByLabel("Password", { exact: true }).fill(process.env.RELAY_BROWSER_PASSWORD!);
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Whose space are we opening?" })).toBeVisible();
+  const csrf = (await (await page.request.get("/api/auth/csrf")).json()).csrf_token;
+  const headers = { Origin: "http://127.0.0.1:3100", "x-csrftoken": csrf };
+  const name = `Starter ${test.info().project.name}`;
+  const created = await page.request.post("/api/children", {headers, data:{display_name:name,age_range:"8–10"}});
+  expect(created.status()).toBe(201);
+  const child = await created.json();
+  await page.goto(`/parent?child=${child.id}`);
+  const prepare = page.locator("details").filter({has:page.locator("summary", {hasText:"Prepare starter activities"})});
+  await prepare.locator("summary").first().click();
+  const pack = prepare.getByRole("region", {name:`Starter activities for ${name}`});
+  await pack.getByLabel("Show reading grade").selectOption("3");
+  const listing = await (await page.request.get("/api/caregiver/starter-packs")).json();
+  const passage = listing.packs[0].resources.find((item:{id:string}) => item.id === "reading-3-narrative");
+  await pack.getByText(`${passage.title} · Passage`, { exact:true }).click();
+  await pack.getByLabel(`Include ${passage.title}`, { exact:true }).check();
+  await pack.getByRole("button", {name:/Preview selected activities/}).click();
+  await expect(pack.getByRole("heading", {name:"Review the exact activities"})).toBeVisible();
+  await expect(pack.getByRole("button", {name:"Apply reviewed selection"})).toBeDisabled();
+  const acknowledgments = pack.getByRole("checkbox", {name:/I reviewed/});
+  expect(await acknowledgments.count()).toBeGreaterThan(1);
+  for (const checkbox of await acknowledgments.all()) await checkbox.check();
+  await pack.getByRole("button", {name:"Apply reviewed selection"}).click();
+  await expect(pack.getByRole("status")).toContainText("activities approved");
+  await page.getByRole("button", {name:new RegExp(`${name} Open my space`)}).click();
+  await expect(page.getByRole("heading", {name:`Good to see you, ${name}.`})).toBeVisible();
+  await page.getByRole("region", {name:"A next step"}).getByRole("button", {name:"Let’s begin"}).click();
+  await expect(page.getByRole("heading", {name:passage.title, exact:true})).toBeVisible();
+  const wallet = await (await page.request.get("/api/wallet")).json();
+  expect(wallet.balance).toBe(0);
+});

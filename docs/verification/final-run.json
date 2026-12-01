@@ -1,0 +1,99 @@
+{
+  "date": "2026-11-30",
+  "data": "Synthetic isolated tests; existing local installation backed up and preserved",
+  "backend": {
+    "command": "RELAY_RUN_LOCAL_SPEECH=1 RELAY_RUN_LOCAL_GRAPH=1 uv run pytest -q --tb=short",
+    "passed": 269,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 64.26
+  },
+  "browser": {
+    "command": "npm run test:browser",
+    "passed": 50,
+    "failed": 0,
+    "projects": [
+      "chromium-tablet",
+      "webkit-tablet"
+    ],
+    "duration_display": "1.5m"
+  },
+  "account_browser": {
+    "command": "npm run test:accounts",
+    "passed": 2,
+    "failed": 0,
+    "seconds": 44.8,
+    "mail": "isolated captured adapter, no sent email"
+  },
+  "local_setup_browser": {
+    "command": "npm run test:setup",
+    "passed": 2,
+    "failed": 0,
+    "separate_fresh_installation_per_project": true
+  },
+  "api_client": {
+    "command": "npm run test:client",
+    "passed": 10,
+    "failed": 0
+  },
+  "checks_passed": [
+    "Ruff domain/services/tests/scripts/evals/Alembic",
+    "ESLint",
+    "TypeScript",
+    "Next.js production build",
+    "Alembic upgrade and metadata check",
+    "local documentation links",
+    "local launcher start/status/stop/restart",
+    "loopback API/web HTTP 200 and unauthenticated private API HTTP 401"
+  ],
+  "actual_services": [
+    "PostgreSQL with distinct runtime/identity/worker roles",
+    "local faster-whisper inference",
+    "Neo4j",
+    "durable worker process loss/restart",
+    "PostgreSQL and media restore"
+  ],
+  "layout": {
+    "rendered_screenshots": 26,
+    "widths": [
+      390,
+      810,
+      1080
+    ],
+    "variants": [
+      "Vivid",
+      "Quiet",
+      "large text",
+      "double root text"
+    ],
+    "primary_target_px": 48
+  },
+  "migration": "20261130_agents",
+  "backup": ".local/backups/before-redesign-20261130-093940",
+  "not_executed": [
+    "physical iPad/VoiceOver/real parent-child observation",
+    "real SMTP/S3/HTTPS hosting",
+    "live evaluated GGUF reasoning",
+    "live Pinecone/OpenAI evaluation",
+    "external video continuous playback",
+    "Docker/compose",
+    "natural child speech and educational-content review"
+  ],
+  "report": "docs/verification/redesign-2026-11-30.md",
+  "local_signup_followup": {
+    "date": "2026-11-30",
+    "mode": "local_signup",
+    "backend_passed": 278,
+    "backend_skipped": 0,
+    "backend_seconds": 67.28,
+    "local_signup_browser_passed": 2,
+    "hosted_account_browser_passed": 2,
+    "first_run_browser_passed": 2,
+    "client_passed": 10,
+    "static_checks_and_production_build": "passed",
+    "existing_identity_records": "unchanged",
+    "live_signup_form": "verified in browser",
+    "report": "docs/implementation/local-signup.md",
+    "scope": "Synthetic loopback signup; no email verification or public deployment"
+  }
+}

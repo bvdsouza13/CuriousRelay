@@ -1,0 +1,54 @@
+{
+  "executed_at": "2026-11-29T15:53:31.154785+00:00",
+  "mode": "actual_local_inference",
+  "input_kind": "original computer narration with artificial noise and resampled pace; not child speech",
+  "model": "Systran/faster-whisper-base.en@3d3d5dee26484f91867d81cb899cfcf72b96be6c",
+  "limitations": "Resampling changes pitch; noise is synthetic. No physical iPad capture, accents, multiple speakers or soccer background music evaluation.",
+  "cases": [
+    {
+      "case": "noise_12db_snr",
+      "reference": "Place two cones three steps apart. Roll the ball gently between the cones. Stop the ball with your foot. Take a short break before trying again.",
+      "recognized": "Place two cones three steps apart. Roll the ball gently between the cones. Stop the ball with your foot. Take a short break before trying again.",
+      "reference_words": 26,
+      "word_edits": 0,
+      "seconds": 0.989,
+      "duration_ms": 9792
+    },
+    {
+      "case": "pace_1_25x_pitch_changed",
+      "reference": "Place two cones three steps apart. Roll the ball gently between the cones. Stop the ball with your foot. Take a short break before trying again.",
+      "recognized": "Place two cones three steps apart. Roll the ball gently between the cones. Stop the ball with your foot. Take a short break before trying again. time.",
+      "reference_words": 26,
+      "word_edits": 1,
+      "seconds": 1.609,
+      "duration_ms": 7834
+    },
+    {
+      "case": "pace_0_8x_pitch_changed",
+      "reference": "Place two cones three steps apart. Roll the ball gently between the cones. Stop the ball with your foot. Take a short break before trying again.",
+      "recognized": "Place two cones three steps apart. Roll the ball gently between the cones. Stop the ball with your foot. Take a short break before trying again.",
+      "reference_words": 26,
+      "word_edits": 0,
+      "seconds": 0.57,
+      "duration_ms": 12240
+    },
+    {
+      "case": "silence_5_seconds",
+      "reference": "",
+      "recognized": "",
+      "reference_words": 0,
+      "word_edits": 0,
+      "seconds": 0.106,
+      "duration_ms": 5000
+    },
+    {
+      "case": "noise_only_5_seconds",
+      "reference": "",
+      "recognized": "",
+      "reference_words": 0,
+      "word_edits": 0,
+      "seconds": 0.101,
+      "duration_ms": 5000
+    }
+  ]
+}

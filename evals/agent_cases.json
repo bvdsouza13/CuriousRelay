@@ -1,0 +1,10 @@
+[
+  {"kind":"planner","goal":"school reading","titles":["Lay out soccer shoes","Pack the school reading book"],"expected":1},
+  {"kind":"planner","goal":"equipment for practice","titles":["Pack soccer equipment","Read tomorrow"],"expected":0},
+  {"kind":"curator","goal":"find a source on dribbling","titles":["A source on dribbling","Story characters"],"expected":0},
+  {"kind":"curator","goal":"orbits","titles":["Passing basics","Planets and orbits"],"expected":1},
+  {"kind":"reading","goal":"animals","titles":["Animals in the meadow","A moon puzzle"],"expected":0},
+  {"kind":"reading","goal":"moon","titles":["Animals in the meadow","A moon puzzle"],"expected":1},
+  {"kind":"soccer","goal":"passing","titles":["Gentle turning","Passing with a friend"],"expected":1},
+  {"kind":"soccer","goal":"turning","titles":["Gentle turning","Passing with a friend"],"expected":0}
+]

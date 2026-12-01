@@ -1,0 +1,32 @@
+import { expect, test } from "@playwright/test";
+
+test("first local parent creates an empty family entirely in the browser and setup then closes", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Create parent account", exact: true }).click();
+  await page.getByLabel("Your name", { exact: true }).fill("Local Parent");
+  await page.getByLabel("Family space name").fill("Local Curious Family");
+  await page.getByLabel("Email address", { exact: true }).fill("local-synthetic@example.com");
+  await page.getByLabel("Password", { exact: true }).fill("Synthetic-local-setup-2026!");
+  await page.getByLabel("Confirm password").fill("Synthetic-local-setup-2026!");
+  await page.getByRole("button", { name: "Create my family space" }).click();
+  await expect(page.getByRole("heading", { name: "Set up Local Curious Family" })).toBeVisible();
+  const identity = await (await page.request.get("/api/me")).json();
+  expect(identity.children).toEqual([]);
+  expect(identity.principal.platform_operator).toBe(false);
+  await page.getByLabel("Child’s name").fill("Local Rowan");
+  await page.getByRole("button", { name: "Save child and continue" }).click();
+  await expect(page.getByRole("heading", { name: "A comfortable space for Local Rowan" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "A comfortable space for Local Rowan" })).toBeVisible();
+  await page.getByRole("button", { name: "Choose later", exact: true }).click();
+  await page.getByRole("button", { name: "Finish in Parent view" }).click();
+  const items = await page.request.get("/api/caregiver/items?kind=routine");
+  expect(items.ok()).toBeTruthy();
+  expect((await items.json()).items).toEqual([]);
+  const csrf = (await (await page.request.get("/api/auth/csrf")).json()).csrf_token;
+  await page.request.post("/api/auth/logout", { headers: { Origin: "http://127.0.0.1:3101", "x-csrftoken": csrf } });
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Welcome to your relay." })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Create parent account", exact: true })).toHaveCount(0);
+  expect((await (await page.request.get("/api/auth/options")).json()).registration_mode).toBe("closed");
+});

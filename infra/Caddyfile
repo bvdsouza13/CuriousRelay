@@ -1,0 +1,14 @@
+# Set RELAY_HOST to the private hostname whose certificate the iPad trusts.
+{$RELAY_HOST:relay.local} {
+    tls internal
+    handle /api/* {
+        reverse_proxy 127.0.0.1:8000
+    }
+    handle {
+        reverse_proxy 127.0.0.1:3000
+    }
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy same-origin
+    }
+}

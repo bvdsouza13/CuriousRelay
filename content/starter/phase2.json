@@ -1,0 +1,522 @@
+{
+  "id": "phase2",
+  "phase": 2,
+  "version": 1,
+  "resources": [
+    {
+      "id": "story-join-activity",
+      "kind": "social_story",
+      "title": "Joining in at the table",
+      "payload": {
+        "title": "Joining in at the table",
+        "situation": "Rae sees two people building at a table. They are sorting blocks and have left one seat empty. Rae wants to join and is unsure what they are making.",
+        "example": "Rae waits for a gap in the conversation. “Can I build with you?” One builder explains that they are finishing a bridge. Rae can ask what would help, or choose a nearby activity while they finish.",
+        "illustration_asset_id": null,
+        "starter_illustration": "join-activity",
+        "starter_illustration_alt": "Rae stands beside a table where two people build with blocks and a seat is available.",
+        "choices": [
+          {
+            "id": "ask-to-join",
+            "label": "“Can I build with you?”",
+            "response": "An invitation gives the group a chance to explain what they are doing. You can listen to the answer and decide what you want to do next."
+          },
+          {
+            "id": "watch-a-moment",
+            "label": "“Can I watch for a moment?”",
+            "response": "Watching can give you time to learn what is happening. You can ask before moving closer or touching materials."
+          },
+          {
+            "id": "try-later",
+            "label": "“I’ll come back in a bit.”",
+            "response": "You can choose to do something else now. You can see whether the activity is still open when you return."
+          }
+        ]
+      },
+      "usage_basis": "original",
+      "review_status": "pending_review",
+      "illustration_sha256": "60f1d9d9e26022e6f2077966a3f13039144fd5c7a073ac6a8c1d72027b0e249e",
+      "content_hash": "faf90b37a09fa182b80886fd03227cc3d73c35b8762d15883c1e73ba0b295689"
+    },
+    {
+      "id": "story-ask-break",
+      "kind": "social_story",
+      "title": "Asking for a short break",
+      "payload": {
+        "title": "Asking for a short break",
+        "situation": "During a group activity, Cam hears chairs moving and several people talking at once. Cam wants a moment in a quieter place.",
+        "example": "Cam shows a break card to the group leader. They agree on a nearby quiet space and a way to check in about returning. Cam can ask for more time if needed.",
+        "illustration_asset_id": null,
+        "starter_illustration": "ask-break",
+        "starter_illustration_alt": "Cam holds a break card near a group table with a quieter seat nearby.",
+        "choices": [
+          {
+            "id": "use-words",
+            "label": "“Can I take a short break?”",
+            "response": "A brief request can tell someone what would help. The group leader can show you a place to pause."
+          },
+          {
+            "id": "show-a-message",
+            "label": "Show a card or typed message.",
+            "response": "You can ask without speaking. Show the message to someone who can help you find a place to pause."
+          },
+          {
+            "id": "ask-for-company",
+            "label": "“Can someone come with me?”",
+            "response": "A familiar person can help you find the quiet space. You can decide together where to pause."
+          }
+        ]
+      },
+      "usage_basis": "original",
+      "review_status": "pending_review",
+      "illustration_sha256": "026e6641ce68eb978f76374f1c3ecb47090b00d98db2b6c3818c2617ab3f248d",
+      "content_hash": "58780af9f47023c85bff94dc24fc7d423d9cad524daf95bc76eed15f3bb4b4db"
+    },
+    {
+      "id": "story-clarify-words",
+      "kind": "social_story",
+      "title": "When a word is unclear",
+      "payload": {
+        "title": "When a word is unclear",
+        "situation": "A partner says, “Put the model by the display.” Two surfaces in the room hold models. Sam is unsure which one the partner means.",
+        "example": "Sam asks, “Which display do you mean?” The partner points to the shelf with a blue sign. Sam repeats the location to check they understood.",
+        "illustration_asset_id": null,
+        "starter_illustration": "clarify-words",
+        "starter_illustration_alt": "Sam pauses between a low display table and a shelf with a blue sign while carrying a model.",
+        "choices": [
+          {
+            "id": "ask-directly",
+            "label": "“Which display do you mean?”",
+            "response": "A short question can give the other person a chance to name the exact place."
+          },
+          {
+            "id": "offer-two",
+            "label": "“The table or the shelf?”",
+            "response": "Naming the possibilities shows what you heard and where you need more information."
+          },
+          {
+            "id": "ask-to-point",
+            "label": "“Can you point to it?”",
+            "response": "Pointing can make a location clearer. If there are still two possibilities, you can check again."
+          }
+        ]
+      },
+      "usage_basis": "original",
+      "review_status": "pending_review",
+      "illustration_sha256": "aaeedbc9b336ba48207d9d8545e53df1b113ed538d6a1a65216fb9aebb14ad59",
+      "content_hash": "530798a657d2cb73759eabb32ed77d24afdcb0cd7c3a65e5a7174d69c76380f6"
+    },
+    {
+      "id": "story-changed-plan",
+      "kind": "social_story",
+      "title": "When the plan changes",
+      "payload": {
+        "title": "When the plan changes",
+        "situation": "Alex packed a ball for a park trip. Rain starts, and the group decides to meet inside. Alex was looking forward to playing outside.",
+        "example": "Alex asks whether outdoor play might happen another day. The group leader explains the change and offers two indoor choices. Alex takes a moment before deciding.",
+        "illustration_asset_id": null,
+        "starter_illustration": "changed-plan",
+        "starter_illustration_alt": "Alex holds a ball by a rainy window while two indoor activities are set out.",
+        "choices": [
+          {
+            "id": "ask-what-changed",
+            "label": "“What part of the plan changed?”",
+            "response": "Knowing which parts changed can help you decide what to do with the parts you were ready for."
+          },
+          {
+            "id": "ask-for-time",
+            "label": "“I need a moment to think.”",
+            "response": "You can take a moment and then ask again about the choices. It is okay to be disappointed."
+          },
+          {
+            "id": "pick-a-part",
+            "label": "“Can we save the outside plan for another day?”",
+            "response": "You can ask about another chance to do what you were expecting. Put the ball away until you know the next plan."
+          }
+        ]
+      },
+      "usage_basis": "original",
+      "review_status": "pending_review",
+      "illustration_sha256": "08bc45110101f0a2f3d7f7ded7962e35d6c07ba6654f0c48bf69e80487619d63",
+      "content_hash": "24a0d58aa8911179384434ed72c2c44dccf1b877e973def294d96f175ccc2188"
+    },
+    {
+      "id": "support-join",
+      "kind": "support_card",
+      "title": "Join in",
+      "payload": {
+        "label": "Join in",
+        "icon": "hand",
+        "order": 1,
+        "contexts": [
+          "A game",
+          "A table activity",
+          "A group conversation"
+        ],
+        "child_wording": "Is there room for me to join?",
+        "adult_wording": "Could you help me find a way to join in?"
+      },
+      "usage_basis": "original",
+      "review_status": "pending_review",
+      "content_hash": "7fb0ea4bd6e65e2e46bd6f5d41b4e6b29cebf7e744219e72a704b9118e8d50db"
+    },
+    {
+      "id": "support-pause",
+      "kind": "support_card",
+      "title": "Take a break",
+      "payload": {
+        "label": "Take a break",
+        "icon": "pause",
+        "order": 2,
+        "contexts": [
+          "A busy room",
+          "A group activity",
+          "A long task"
+        ],
+        "child_wording": "I need a short break. I’ll check in again when I’m ready.",
+        "adult_wording": "I need a quieter place for a short break. Can you help me find one?"
+      },
+      "usage_basis": "original",
+      "review_status": "pending_review",
+      "content_hash": "2960cfeb66a908385cc48868d08db9b59f30a5d135f931ab8fa3880c3830dc77"
+    },
+    {
+      "id": "support-repeat",
+      "kind": "support_card",
+      "title": "Hear it again",
+      "payload": {
+        "label": "Hear it again",
+        "icon": "ear",
+        "order": 3,
+        "contexts": [
+          "Instructions",
+          "A name",
+          "A new word"
+        ],
+        "child_wording": "Could you say that part again?",
+        "adult_wording": "Could you repeat that part more slowly?"
+      },
+      "usage_basis": "original",
+      "review_status": "pending_review",
+      "content_hash": "70d19de1538b5a2e9d3b3c914691f4a48e6083b9abf2a0a289171cd2e009a0b2"
+    },
+    {
+      "id": "support-show-me",
+      "kind": "support_card",
+      "title": "Ask for an example",
+      "payload": {
+        "label": "Ask for an example",
+        "icon": "lightbulb",
+        "order": 4,
+        "contexts": [
+          "A new task",
+          "A game rule",
+          "A worksheet"
+        ],
+        "child_wording": "Can you show me one example?",
+        "adult_wording": "Could you show me how to start, then give me a turn?"
+      },
+      "usage_basis": "original",
+      "review_status": "pending_review",
+      "content_hash": "cd8da58febf4949d5fab2e3dafe8b9cd532d3c8242fd903a9f9c24500fd887d7"
+    },
+    {
+      "id": "support-changed",
+      "kind": "support_card",
+      "title": "Check a changed plan",
+      "payload": {
+        "label": "Check a changed plan",
+        "icon": "clock",
+        "order": 5,
+        "contexts": [
+          "A different place",
+          "A change in time",
+          "A canceled activity"
+        ],
+        "child_wording": "What are we doing now?",
+        "adult_wording": "Could you tell me what changed and what we can do next?"
+      },
+      "usage_basis": "original",
+      "review_status": "pending_review",
+      "content_hash": "df3778d38aca28053e264a7f719e4066c54ec217d4b81dfe119b93d4fa6c81d8"
+    },
+    {
+      "id": "support-space",
+      "kind": "support_card",
+      "title": "Ask for room",
+      "payload": {
+        "label": "Ask for room",
+        "icon": "message",
+        "order": 6,
+        "contexts": [
+          "A line",
+          "A shared table",
+          "A crowded hallway"
+        ],
+        "child_wording": "Could you give me a little more room, please?",
+        "adult_wording": "I need a little more space. Can you help me find a place to stand or sit?"
+      },
+      "usage_basis": "original",
+      "review_status": "pending_review",
+      "content_hash": "a065a8bbc51217eb75cae8573fc853a40047424df8cc1078c38df875dae955ae"
+    },
+    {
+      "id": "building-space-lander",
+      "kind": "building_project",
+      "title": "Build a tabletop moon lander",
+      "payload": {
+        "category": "space",
+        "description": "Make a model that lands upright on a flat surface, then change its feet.",
+        "materials": [
+          "Small paper cup",
+          "Cardstock",
+          "Paper tape",
+          "A few small paper balls"
+        ],
+        "steps": [
+          "Set the paper cup upright as the crew cabin.",
+          "Fold three wide cardstock strips into feet and tape them evenly around the cup.",
+          "Add one small paper ball as cargo. Lift the lander a hand’s width above the table and let it drop onto its feet.",
+          "Make the feet wider or move one. Repeat from the same height. Compare which model stays upright."
+        ],
+        "illustration": "/building/space-lander.png",
+        "illustration_alt": "A paper cup cabin rests upright on three folded cardstock feet."
+      },
+      "usage_basis": "original",
+      "review_status": "pending_review",
+      "illustration_sha256": "4afc7dcc0daa28898dc26b56eb5110e6b8ff83d7c3dadcf372e4499deac37e95",
+      "content_hash": "680ca4153d95a26a295703034b49e3055ce6fa6c70655abe457cc2dde0bddb2f"
+    },
+    {
+      "id": "building-space-dish",
+      "kind": "building_project",
+      "title": "Aim a model listening dish",
+      "payload": {
+        "category": "space",
+        "description": "Build a paper model of a dish and aim it toward three landmarks.",
+        "materials": [
+          "Paper plate",
+          "Cardboard tube",
+          "Cardstock",
+          "Paper tape",
+          "Three paper labels"
+        ],
+        "steps": [
+          "Tape the paper plate to one end of the cardboard tube.",
+          "Bend two strips of cardstock into supports and tape the other end of the tube between them so you can tilt the dish by bending the supports.",
+          "Place three paper labels on a table at different angles around the model.",
+          "Aim the face of the dish at each label. Draw a small mark on the base where the dish lines up with each target."
+        ],
+        "illustration": "/building/space-dish.png",
+        "illustration_alt": "A round dish tilts on a short support toward three marked directions."
+      },
+      "usage_basis": "original",
+      "review_status": "pending_review",
+      "illustration_sha256": "e532c4c5230bdda29e7880ffc1f74503461a1db7690ea686274d1dc2e0f848d3",
+      "content_hash": "35b0b17b70a8c8db1d6630f00ad587efbe520c3b40ac38497c3d6a9488d38986"
+    },
+    {
+      "id": "building-robot-picker",
+      "kind": "building_project",
+      "title": "Make a robot sorting arm",
+      "payload": {
+        "category": "robots",
+        "description": "Build a lever that tips paper pieces into two bins.",
+        "materials": [
+          "Cardstock",
+          "Small cardboard box",
+          "Paper tape",
+          "Two bowls",
+          "Two colors of crumpled paper"
+        ],
+        "steps": [
+          "Fold a cardstock strip into a shallow channel with low sides.",
+          "Balance the channel across an empty box. Attach it loosely with a strip of tape so either end can tilt.",
+          "Place a bowl below each end. Drop one paper piece into the middle and press an end to tip the piece into the matching bowl.",
+          "Change the channel’s angle or add a side wall if a paper piece slips off. Test a piece of each color again."
+        ],
+        "illustration": "/building/robot-picker.png",
+        "illustration_alt": "A narrow lever balances on a box between two bowls."
+      },
+      "usage_basis": "original",
+      "review_status": "pending_review",
+      "illustration_sha256": "35f3305c5d15e983bccfecedf8755c447043828c612bb6da98ed90acc19aa019",
+      "content_hash": "bfe36a8f05789b178357578482dd8841b1e130513bf4ea43429982800300a349"
+    },
+    {
+      "id": "building-robot-cart",
+      "kind": "building_project",
+      "title": "Design a model rescue cart",
+      "payload": {
+        "category": "robots",
+        "description": "Make a cart that keeps a small paper passenger on board around a bend.",
+        "materials": [
+          "Small cardboard tray",
+          "Cardstock",
+          "Paper tape",
+          "Paper ball",
+          "Two sheets of scrap paper"
+        ],
+        "steps": [
+          "Make folded sides and tape them to a cardboard tray.",
+          "Set a paper ball inside as the passenger. Fold a strip into a handle and tape it to the front of the tray.",
+          "Place the scrap paper sheets on the floor as two corners. Gently pull the cart around both at walking pace.",
+          "Change either the handle position or the height of the folded sides, then repeat the course so you can compare."
+        ],
+        "illustration": "/building/robot-cart.png",
+        "illustration_alt": "A low cardboard tray with raised sides and a handle carries a paper ball around two corner markers."
+      },
+      "usage_basis": "original",
+      "review_status": "pending_review",
+      "illustration_sha256": "4ded1944ef060d1dd917a6c6970ba884e606404f05cdab8cedb6f79c9438a9fe",
+      "content_hash": "b049bcb3226bd16884b50c5fae3db110a6634da0fea3199e94392f3d4b069b81"
+    },
+    {
+      "id": "building-landmark-arch",
+      "kind": "building_project",
+      "title": "Test a paper landmark arch",
+      "payload": {
+        "category": "landmarks",
+        "description": "Compare a curved paper span with a flat one across the same gap.",
+        "materials": [
+          "Cardstock",
+          "Two small books of equal height",
+          "Paper tape",
+          "Several identical paper balls"
+        ],
+        "steps": [
+          "Put two books on a table with a short gap between them. Rest one cardstock strip across the gap.",
+          "Set paper balls down one at a time near the middle. Stop when the strip touches the table or slips off.",
+          "Bend a second strip over the same gap into an arch, with its feet against the sides of the books. If needed, start with a narrower gap and repeat both trials.",
+          "Repeat with the same paper balls and see how the shape changes the result. Note whether the arch’s feet moved."
+        ],
+        "illustration": "/building/landmark-arch.png",
+        "illustration_alt": "A curved paper arch spans between two books and supports a small paper load."
+      },
+      "usage_basis": "original",
+      "review_status": "pending_review",
+      "illustration_sha256": "304a077cbf4b43821b72e42e394fc23cf48058ffe6e44a05cca997a1c8ad7650",
+      "content_hash": "34958b55d84a1958b10a1e0c8a288811546c64247dc1de2ebf337b95f7d21258"
+    },
+    {
+      "id": "building-sports-ramp",
+      "kind": "building_project",
+      "title": "Build a rolling-ball scoreboard",
+      "payload": {
+        "category": "sports",
+        "description": "Make a ramp and compare where a soft ball stops from two starting heights.",
+        "materials": [
+          "Cardboard sheet",
+          "Two books",
+          "Paper tape",
+          "Small soft ball",
+          "Three sheets of scrap paper"
+        ],
+        "steps": [
+          "Lean a cardboard sheet against one book. Tape it in place with an adult’s help if it slips.",
+          "Set three paper zones in a clear straight line beyond the bottom of the ramp.",
+          "Let the ball roll from a line marked on the ramp without pushing. Record the zone where it stops.",
+          "Raise the top with a second book and repeat from the same line. Leave the zones and the ball unchanged."
+        ],
+        "illustration": "/building/sports-ramp.png",
+        "illustration_alt": "A low cardboard ramp directs a soft ball toward three distance zones."
+      },
+      "usage_basis": "original",
+      "review_status": "pending_review",
+      "illustration_sha256": "3645ab5c5aa60a76260b29cdcf8e185e60053f1c58560acef3361a0773c8e740",
+      "content_hash": "b5c09d9db4e47ab5853b033a009981239ac00505b29a34136ec9049eaa8411b3"
+    },
+    {
+      "id": "building-open-ended-tower",
+      "kind": "building_project",
+      "title": "Make a tower that stays put",
+      "payload": {
+        "category": "open_build",
+        "description": "Use paper shapes to find a stable base for a light tower.",
+        "materials": [
+          "Scrap paper",
+          "Paper tape",
+          "Several small empty paper cups"
+        ],
+        "steps": [
+          "Fold sheets into short triangular tubes and tape the edges.",
+          "Arrange the tubes as a base. Set a paper cup or two on top to make a tower.",
+          "Gently fan the tower once with another sheet of paper from about a handspan away.",
+          "Try a wider base made with the same number of tubes. Fan it from the same place and compare how much it moves."
+        ],
+        "illustration": "/building/open-ended-tower.png",
+        "illustration_alt": "Paper cups sit above a base of folded triangular paper supports."
+      },
+      "usage_basis": "original",
+      "review_status": "pending_review",
+      "illustration_sha256": "919ab6b011444a4ba99ee3234b14a7a09d3260d40945ccec1b3bbc4e596fae8e",
+      "content_hash": "9a1e4683fc366a8e2c822483cd981d0eb20eb4bc4cd1358827dbb7ed5d2e5390"
+    },
+    {
+      "id": "building-open-ended-shelter",
+      "kind": "building_project",
+      "title": "Make a shade shelter for a paper animal",
+      "payload": {
+        "category": "open_build",
+        "description": "Build an adjustable roof and investigate which angle shades a model.",
+        "materials": [
+          "Cardstock",
+          "Two paper cups",
+          "Paper tape",
+          "Small paper animal",
+          "A sunny window or cool lamp"
+        ],
+        "steps": [
+          "Place one cup on each side of the paper animal. Lay a folded piece of cardstock across the cups as a roof.",
+          "Set the model where light comes from one direction. Keep paper away from warm lights.",
+          "Tilt the roof slightly and watch where its shadow falls. Slide a paper marker to the edge of the shadow.",
+          "Try a second tilt. Compare which position shades more of the paper animal without moving it."
+        ],
+        "illustration": "/building/open-ended-shelter.png",
+        "illustration_alt": "A slanted paper roof on two cups casts its shadow over a small paper animal."
+      },
+      "usage_basis": "original",
+      "review_status": "pending_review",
+      "illustration_sha256": "f49f2a869a00e31ac7c81e2d6633452559a6d9f9640c1d2cf5b65b9974e413af",
+      "content_hash": "285b424bda82b333b3daab10e858d642658ceca7545f85c9eea738d602e760dc"
+    }
+  ],
+  "routines": [],
+  "collections": [
+    {
+      "id": "social-story-starters",
+      "title": "Social stories",
+      "resource_ids": [
+        "story-join-activity",
+        "story-ask-break",
+        "story-clarify-words",
+        "story-changed-plan"
+      ]
+    },
+    {
+      "id": "support-card-starters",
+      "title": "Ways to ask for support",
+      "resource_ids": [
+        "support-join",
+        "support-pause",
+        "support-repeat",
+        "support-show-me",
+        "support-changed",
+        "support-space"
+      ]
+    },
+    {
+      "id": "building-project-starters",
+      "title": "Building projects",
+      "resource_ids": [
+        "building-space-lander",
+        "building-space-dish",
+        "building-robot-picker",
+        "building-robot-cart",
+        "building-landmark-arch",
+        "building-sports-ramp",
+        "building-open-ended-tower",
+        "building-open-ended-shelter"
+      ]
+    }
+  ]
+}

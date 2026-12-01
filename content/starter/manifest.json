@@ -1,0 +1,16 @@
+{
+  "sections": [
+    {
+      "id": "phase1",
+      "phase": 1,
+      "version": 1,
+      "path": "phase1.json"
+    },
+    {
+      "id": "phase2",
+      "phase": 2,
+      "version": 1,
+      "path": "phase2.json"
+    }
+  ]
+}
