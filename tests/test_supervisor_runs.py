@@ -71,3 +71,55 @@ def test_rollup_quota_is_shared_with_original_proposal_endpoint(studio, db, owne
         json=dict(kind="planner", goal="Routine", child_id=child, request_key="another"),
     )
     assert response.status_code == 429, response.text
+
+
+def test_parent_turn_replaces_structured_duration_and_location(studio, db, owner):
+    from test_experience_workflows import learner, routine
+    from test_supervisor_review import ROOT, edit, plan, post_decision, queued
+
+    client, headers, _ = studio
+    child = learner(client, headers)
+    routine(db, owner["household_id"], child)
+    row = plan(
+        studio, owner, queued(studio, child, minutes=30, space={"location": "outdoor", "space_m2": 25})
+    )
+    followup = client.post(
+        f"{ROOT}/{row['id']}/messages",
+        headers=headers,
+        json={
+            "text": "We have only 10 minutes now. Move practice inside.",
+            "expected_revision": 1,
+            "request_key": "turn",
+        },
+    )
+    assert followup.status_code == 202
+    revised = plan(studio, owner, followup.json())
+    from curious_relay.models.application import Item
+
+    constraints = db.get(Item, row["id"]).payload["constraints"]
+    assert constraints["minutes"] == 10
+    assert constraints["space"] == {"location": "indoor", "space_m2": 25}
+    candidate = revised["preview"]["candidates"][0]["id"]
+    allocated = edit(studio, revised, revised["preview"]["effects"], {candidate: 20})
+    assert allocated.status_code == 200
+    assert any("exceed" in issue for issue in allocated.json()["preview"]["unresolved"])
+    assert post_decision(studio, allocated.json()).status_code == 409
+
+
+def test_followup_equipment_changes_replace_the_prior_availability():
+    from curious_relay.supervisor_service import request_constraints
+
+    request = SupervisorRequest(
+        child_id="child",
+        goal="Soccer with no cones",
+        equipment=["ball", "cones", "net"],
+        local_date=date.today(),
+        request_key="key",
+    )
+    restricted = [{"text": "We only have a ball now"}]
+    effective, excluded, unresolved = request_constraints(request, restricted)
+    assert effective.equipment == ["ball"] and excluded == {"cones"} and not unresolved
+    effective, excluded, unresolved = request_constraints(
+        request, [*restricted, {"text": "Cones are available now."}]
+    )
+    assert set(effective.equipment) == {"ball", "cones"} and not excluded and not unresolved

@@ -3,6 +3,7 @@
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+import pytest
 from curious_relay.agents.supervisor_provider import RulesSupervisorProvider
 from curious_relay.agents.supervisor_worker import run_supervisor
 from curious_relay.integrations.workflows import open_postgres_checkpointer
@@ -119,3 +120,38 @@ def test_submitted_decision_closes_review_checkpoint(studio, db, owner):
     with open_postgres_checkpointer(postgres_dsn(settings), household_id=owner["household_id"]) as saver:
         graph = build_supervisor_graph(None, None, saver)
         assert not graph.get_state({"configurable": {"thread_id": row["id"]}}).next
+
+
+@pytest.mark.parametrize("action,status", [("apply", "applied"), ("reject", "rejected")])
+def test_retry_after_decision_commit_closes_saved_interrupt(studio, db, owner, monkeypatch, action, status):
+    from curious_relay import api_supervisor
+    from curious_relay.agents.supervisor import build_supervisor_graph
+    from test_experience_workflows import learner, routine
+    from test_supervisor_review import plan, post_decision, queued
+
+    client, headers, settings = studio
+    child = learner(client, headers)
+    routine(db, owner["household_id"], child)
+    row = plan(studio, owner, queued(studio, child))
+    config = {"configurable": {"thread_id": row["id"]}}
+
+    def crash(*args):
+        raise RuntimeError("Interrupted after decision commit")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(api_supervisor, "close_parent_interrupt", crash)
+        with pytest.raises(RuntimeError, match="Interrupted after decision commit"):
+            post_decision(studio, row, action)
+
+    with open_postgres_checkpointer(postgres_dsn(settings), household_id=owner["household_id"]) as saver:
+        graph = build_supervisor_graph(None, None, saver)
+        assert graph.get_state(config).interrupts
+        saved = db.get(Item, row["id"])
+        assert saved.status == status
+        result_ids = saved.payload.get("result_ids", [])
+        response = post_decision(studio, row, action)
+        assert response.status_code == 200
+        assert response.json()["result_ids"] == result_ids
+        assert not graph.get_state(config).next
+        plans = db.scalars(select(Item.id).where(Item.kind == "daily_plan")).all()
+        assert plans == result_ids

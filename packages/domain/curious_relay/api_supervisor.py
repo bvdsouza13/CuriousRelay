@@ -231,10 +231,13 @@ def edit(identifier: str, body: Edits, request: Request, db: DB, p: Editor):
 def decide(identifier: str, body: Decision, request: Request, db: DB, p: Editor):
     row = locked(db, p, request, identifier)
     data = row.payload
+    if row.status in {"applied", "rejected"} and data.get("receipt") == body.model_dump():
+        response = restricted_view(db, p, row, request.app.state.settings)
+        db.commit()
+        close_parent_interrupt(request.app.state.settings, p.household_id, identifier)
+        return response
     if body.decision == "apply":
         enabled(request)
-        if row.status == "applied" and data.get("receipt") == body.model_dump():
-            return restricted_view(db, p, row, request.app.state.settings)
         if data.get("preview") and any(
             c["domain"] not in allowed_domains(db, p, row, request.app.state.settings)
             for c in data["preview"]["candidates"]
@@ -244,8 +247,6 @@ def decide(identifier: str, body: Decision, request: Request, db: DB, p: Editor)
         db.commit()
         close_parent_interrupt(request.app.state.settings, p.household_id, row.id)
         return result
-    if row.status == "rejected" and data.get("receipt") == body.model_dump():
-        return restricted_view(db, p, row, request.app.state.settings)
     if (
         view(row)["status"] != "awaiting_review"
         or data["revision"] != body.revision

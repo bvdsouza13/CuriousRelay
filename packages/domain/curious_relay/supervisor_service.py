@@ -116,10 +116,11 @@ def request_constraints(request, turns):
     equipment = request.equipment
     excluded = set()
     unresolved = {}
-    for message in [request.goal, *(t["text"] for t in turns)]:
+    for index, message in enumerate([request.goal, *(t["text"] for t in turns)]):
+        followup = index > 0
         sentence = message.casefold()
         durations = re.findall(r"(?<![\d.])(\d+)\s*[- ]?\s*(?:min(?:ute)?s?)\b", sentence)
-        if request.minutes is None and re.search(r"\b(?:minutes?|mins?|hours?)\b", sentence):
+        if (followup or request.minutes is None) and re.search(r"\b(?:minutes?|mins?|hours?)\b", sentence):
             if (
                 len(durations) == 1
                 and 1 <= int(durations[0]) <= 180
@@ -129,22 +130,33 @@ def request_constraints(request, turns):
                 unresolved.pop("time", None)
             else:
                 unresolved["time"] = "Confirm a single total duration in minutes."
-        locations = set(re.findall(r"\b(indoor|outdoor)s?\b", sentence))
-        if locations and not (request.space and request.space.location):
+        locations = {
+            "indoor" if word in {"indoor", "indoors", "inside"} else "outdoor"
+            for word in re.findall(r"\b(?:indoors?|outdoors?|inside|outside)\b", sentence)
+        }
+        if locations and (followup or not (request.space and request.space.location)):
             if len(locations) == 1:
                 space = SpaceConstraints(location=locations.pop(), space_m2=space.space_m2 if space else None)
                 unresolved.pop("location", None)
             else:
                 unresolved["location"] = "Confirm the available practice location."
         for term in ("ball", "cones", "goal", "net", "wall", "markers"):
+            if followup and re.search(
+                rf"\b{term} (?:is|are) (?:now )?available\b|\b(?:we (?:now )?have|we can (?:now )?use) (?:a |some )?{term}\b",
+                sentence,
+            ):
+                excluded.discard(term)
+                if equipment is not None and term not in equipment:
+                    equipment = [*equipment, term]
             if re.search(r"\b(?:no|without)\s+(?:a |any )?" + term + r"\b", sentence):
                 excluded.add(term)
         if re.search(r"\b(?:no|without) equipment\b", sentence):
             equipment = []
-        if request.equipment is None and re.search(
-            r"\b(?:only (?:a |the )?ball|(?:a )?ball only)\b", sentence
+        if (followup or request.equipment is None) and re.search(
+            r"\b(?:only (?:have )?(?:a |the )?ball|(?:a )?ball only)\b", sentence
         ):
             equipment = ["ball"]
+            excluded.discard("ball")
     return (
         request.model_copy(update={"minutes": minutes, "space": space, "equipment": equipment}),
         excluded,
