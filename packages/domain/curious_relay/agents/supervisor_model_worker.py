@@ -41,13 +41,15 @@ def main():
     from llama_cpp import Llama, LlamaGrammar
 
     path = Path(sys.argv[1]).resolve(strict=True)
-    model_file = path.open("rb")
-    fcntl.flock(model_file.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-    if hashlib.file_digest(model_file, "sha256").hexdigest() != sys.argv[2]:
-        raise ValueError("Artifact digest mismatch")
-    llm = Llama(model_path=str(path), n_ctx=6144, n_gpu_layers=-1, verbose=False)
-    for line in sys.stdin:
-        respond(llm, json.loads(line), LlamaGrammar)
+    with path.open("rb") as model_file:
+        fd = model_file.fileno()
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if hashlib.file_digest(model_file, "sha256").hexdigest() != sys.argv[2]:
+            raise ValueError("Artifact digest mismatch")
+        model_file.seek(0)
+        llm = Llama(model_path=f"/dev/fd/{fd}", n_ctx=6144, n_gpu_layers=-1, verbose=False)
+        for line in sys.stdin:
+            respond(llm, json.loads(line), LlamaGrammar)
 
 
 def respond(llm, context, grammar_class):

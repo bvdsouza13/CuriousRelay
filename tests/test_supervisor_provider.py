@@ -159,3 +159,57 @@ def test_only_evaluated_digest_can_select_the_local_provider(tmp_path):
     artifact.write_bytes(b"GGUF")
     assert _configured(artifact, "0" * 64, "python").mode == "rules"
     assert _configured(artifact, next(iter(EVALUATED_DIGESTS)), "python").mode == "local_model"
+
+
+def test_verified_descriptor_survives_replacement_and_worker_stays_offline(tmp_path, monkeypatch):
+    import hashlib
+    import io
+    import socket
+    import sys
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    from curious_relay.agents import supervisor_model_worker as worker
+
+    artifact = tmp_path / "fixture.gguf"
+    artifact.write_bytes(b"evaluated bytes")
+    replacement = tmp_path / "replacement.gguf"
+    replacement.write_bytes(b"other bytes")
+
+    def stub_llama(*, model_path, **kwargs):
+        replacement.replace(artifact)
+        assert Path(model_path).read_bytes() == b"evaluated bytes"
+
+    monkeypatch.setattr(socket, "socket", lambda *a, **kw: pytest.fail("Worker attempted network access"))
+    monkeypatch.setitem(sys.modules, "llama_cpp", SimpleNamespace(Llama=stub_llama, LlamaGrammar=object))
+    monkeypatch.setattr(
+        sys, "argv", ["worker", str(artifact), hashlib.sha256(artifact.read_bytes()).hexdigest()]
+    )
+    monkeypatch.setattr(sys, "stdin", io.StringIO(""))
+    worker.main()
+
+
+def test_concurrent_cold_lookup_and_config_retirement(tmp_path, monkeypatch):
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+
+    from curious_relay.agents import supervisor_provider as providers
+
+    artifact = tmp_path / "cold.gguf"
+    artifact.touch()
+    digest = next(iter(providers.EVALUATED_DIGESTS))
+    original_init = providers.LocalSupervisorProvider.__init__
+
+    def slow_init(self, *args):
+        time.sleep(0.05)
+        original_init(self, *args)
+
+    monkeypatch.setattr(providers.LocalSupervisorProvider, "__init__", slow_init)
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        providers_found = list(
+            pool.map(lambda _: providers._configured(artifact, digest, "python"), range(6))
+        )
+    assert len({id(p) for p in providers_found}) == 1
+    providers._configured(None, None, "python")
+    with pytest.raises(SupervisorProviderError, match="retired"):
+        providers_found[0].decide(context(), timeout=1)

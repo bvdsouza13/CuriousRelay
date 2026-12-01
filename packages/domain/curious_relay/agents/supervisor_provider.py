@@ -1,7 +1,6 @@
 """Bounded local reasoning and explicitly identified guided planning."""
 
 import atexit
-import functools
 import json
 import os
 import re
@@ -146,6 +145,7 @@ class LocalSupervisorProvider:
         self.path, self.digest, self.python = str(path), digest, str(python)
         self._lock = threading.Lock()
         self._worker = None
+        self._retired = False
         self._usage = threading.local()
         atexit.register(self.close)
 
@@ -153,7 +153,17 @@ class LocalSupervisorProvider:
     def last_usage(self):
         return getattr(self._usage, "tokens", {"input_tokens": 0, "output_tokens": 0})
 
+    def retire(self):
+        with self._lock:
+            self._retired = True
+            self._stop_worker()
+            atexit.unregister(self.close)
+
     def close(self):
+        with self._lock:
+            self._stop_worker()
+
+    def _stop_worker(self):
         if self._worker is not None:
             self._worker.kill()
             self._worker.wait()
@@ -166,6 +176,8 @@ class LocalSupervisorProvider:
         if not self._lock.acquire(timeout=timeout):
             raise SupervisorProviderError("Local worker busy")
         try:
+            if self._retired:
+                raise SupervisorProviderError("Local provider retired")
             if self._worker is None:
                 self._worker = subprocess.Popen(
                     [
@@ -200,8 +212,10 @@ class LocalSupervisorProvider:
                 if response.endswith(b"\n"):
                     return json.loads(response)
             raise ValueError
+        except SupervisorProviderError:
+            raise
         except (OSError, EOFError, ValueError):
-            self.close()
+            self._stop_worker()
             raise SupervisorProviderError("Local inference unavailable or deadline exceeded") from None
         finally:
             self._lock.release()
@@ -240,11 +254,24 @@ class LocalSupervisorProvider:
             raise SupervisorProviderError("Invalid local model result") from None
 
 
-@functools.lru_cache(maxsize=1)
+_configuration_lock = threading.Lock()
+_configuration_key = None
+_configuration_provider = None
+
+
 def _configured(path, digest, python):
-    if not path or digest not in EVALUATED_DIGESTS or not Path(path).is_file():
-        return RulesSupervisorProvider()
-    return LocalSupervisorProvider(path, digest, python)
+    global _configuration_key, _configuration_provider
+    key = (path, digest, python)
+    with _configuration_lock:
+        if _configuration_key != key:
+            if isinstance(_configuration_provider, LocalSupervisorProvider):
+                _configuration_provider.retire()
+            if path and digest in EVALUATED_DIGESTS and Path(path).is_file():
+                _configuration_provider = LocalSupervisorProvider(path, digest, python)
+            else:
+                _configuration_provider = RulesSupervisorProvider()
+            _configuration_key = key
+        return _configuration_provider
 
 
 def get_supervisor_provider(settings=None):
