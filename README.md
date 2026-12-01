@@ -48,7 +48,8 @@ Python tests use isolated PostgreSQL databases, never a SQLite substitute. Brows
 
 - [Operations](docs/operations.md): setup, configuration, queues, password recovery, backup/restore, and hosting boundaries.
 - [Privacy](docs/privacy.md): caregiver visibility, external-processing limits, retention, deletion, and explicit memory.
-- [Demo](docs/demo.md): reviewable walkthrough and what the samples demonstrate.
+- [Architecture](docs/architecture.md) and [data flow](docs/data-flow.md): components, LangGraph workflows and where each kind of data may go. Rendered diagrams are in [docs/diagrams](docs/diagrams/).
+- [Demo](docs/demo.md): a recorded, narrated walkthrough (`npm run demo:record`), a live presenter mode (`npm run demo:present`) and a manual walkthrough.
 - [Family workflows](docs/family-workflows.md), [catalog and retrieval](docs/catalog-retrieval-operations.md), [erasure/export/restore](docs/lifecycle-and-restore.md).
 - [API contract](docs/api-contract.md), [original specification](docs/source-specification.md), [implementation plan](docs/superpowers/plans/2026-11-29-curious-relay.md).
 

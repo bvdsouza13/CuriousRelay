@@ -41,7 +41,9 @@
     ".next/accounts/types/**/*.ts",
     ".next/accounts/dev/types/**/*.ts",
     ".next/signup-build/types/**/*.ts",
-    ".next/signup-build/dev/types/**/*.ts"
+    ".next/signup-build/dev/types/**/*.ts",
+    ".next/demo/types/**/*.ts",
+    ".next/demo/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"
