@@ -1,0 +1,73 @@
+# ruff: noqa: F811 -- imported pytest fixtures are injected by parameter name.
+
+from datetime import date
+
+from curious_relay.agents.supervisor_schemas import SupervisorRequest
+from curious_relay.supervisor_service import build_preview
+from test_supervisor_review import studio  # noqa: F401
+
+
+def test_missing_requested_specialist_is_visible():
+    request = SupervisorRequest(
+        child_id="child",
+        goal="Read and play",
+        domains=["reading", "soccer"],
+        local_date=date.today(),
+        request_key="key",
+        minutes=20,
+    )
+    preview = build_preview(request, [], [], {}, 1, "settings", request.local_date)
+    assert any("reading" in item for item in preview["unresolved"])
+    assert any("soccer" in item for item in preview["unresolved"])
+
+
+def test_free_text_constraints_and_later_corrections():
+    from curious_relay.supervisor_service import request_constraints
+
+    request = SupervisorRequest(
+        child_id="a",
+        goal="25 minutes of reading and soccer with a ball and no cones indoors",
+        request_key="b",
+        local_date=date.today(),
+    )
+    effective, excluded, unresolved = request_constraints(request, [])
+    assert effective.minutes == 25
+    assert effective.space.location == "indoor"
+    assert "cones" in excluded
+    assert not unresolved
+    effective, _, _ = request_constraints(request, [{"text": "Make it 15 minutes outdoors"}])
+    assert effective.minutes == 15 and effective.space.location == "outdoor"
+
+
+def test_rollup_quota_is_shared_with_original_proposal_endpoint(studio, db, owner):
+    from datetime import timedelta
+
+    from curious_relay.models.agents import ProposalRecord
+    from curious_relay.models.application import now
+    from test_experience_workflows import learner
+    from test_supervisor_review import queued, start
+
+    client, headers, _ = studio
+    child = learner(client, headers)
+    for i in range(29):
+        db.add(
+            ProposalRecord(
+                household_id=owner["household_id"],
+                child_id=child,
+                kind="planner",
+                request_key=str(i),
+                request_hash="0" * 64,
+                status="pending",
+                details={},
+                expires_at=now() + timedelta(hours=24),
+            )
+        )
+    db.commit()
+    queued(studio, child)
+    assert start(studio, child, key="another").status_code == 429
+    response = client.post(
+        "/api/agents/proposals",
+        headers=headers,
+        json=dict(kind="planner", goal="Routine", child_id=child, request_key="another"),
+    )
+    assert response.status_code == 429, response.text

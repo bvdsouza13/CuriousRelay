@@ -18,6 +18,7 @@ from .api_next_activity import router as next_activity
 from .api_parent_overview import router as parent_overview
 from .api_social import router as social
 from .api_starter_packs import router as starter_packs
+from .api_supervisor import router as supervisor
 from .api_supporting import router as supporting
 from .api_video_resources import router as video_resources
 from .features import require_feature
@@ -37,6 +38,7 @@ for module_router in (
     next_activity,
     evidence,
     experience_workflows,
+    supervisor,
     supporting,
     lifecycle,
     catalog,

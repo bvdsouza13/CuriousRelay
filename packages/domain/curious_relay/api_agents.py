@@ -3,7 +3,7 @@
 from datetime import timedelta
 
 from fastapi import APIRouter, HTTPException, Request
-from sqlalchemy import func, select
+from sqlalchemy import select
 
 from .agents.provider import configured_provider
 from .agents.runner import plan
@@ -56,16 +56,9 @@ def generate(data: AgentRequest, request: Request, db: DB, p: Caregiver):
             raise HTTPException(409, "Request key already used for another proposal.")
         check_read_grants(existing, p)
         return view(existing)
-    usage = db.scalar(
-        select(func.count())
-        .select_from(ProposalRecord)
-        .where(
-            ProposalRecord.household_id == p.household_id,
-            ProposalRecord.created_at >= now() - timedelta(hours=1),
-        )
-    )
-    if usage >= 30:
-        raise HTTPException(429, "Hourly family proposal limit reached.")
+    from .supervisor_service import enforce_quota
+
+    enforce_quota(db, p.household_id)
     row = ProposalRecord(
         household_id=p.household_id,
         child_id=data.child_id,
