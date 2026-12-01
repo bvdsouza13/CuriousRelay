@@ -109,6 +109,32 @@ def revision_fields():
     )
 
 
+EQUIPMENT_TERMS = "ball|cones|goal|net|wall|markers"
+EQUIPMENT_EXCLUSION = re.compile(rf"\b(?:no|without)\s+(?:a |any )?({EQUIPMENT_TERMS}|equipment)\b")
+UNCERTAIN_CONSTRAINT = re.compile(
+    r"\?|\b(?:cannot|not|no|never|without|unavailable|impossible|maybe|perhaps|if|unless|"
+    r"might|may|possibly|could|would|unsure|false|rather than|instead of|too long|used to)\b|n['’]t\b"
+)
+DURATION_ANSWER = re.compile(
+    r"(?:please\s+)?(?:(?:make it|we (?:now |only )?have|we have time for)\s+)?"
+    r"(?:(?:only|no more than|at most|up to)\s+)?\d+\s*[- ]?\s*min(?:ute)?s?"
+    r"(?:\s+(?:indoors?|outdoors?|inside|outside|today|now|instead|please|total))*[.!]?"
+)
+BALL_ONLY = re.compile(r"\b(?:only (?:have )?(?:a |the )?ball|(?:a )?ball only)\b")
+BALL_ONLY_ANSWER = re.compile(rf"(?:we )?{BALL_ONLY.pattern}(?:\s+(?:today|now|instead))*[.!]?")
+EQUIPMENT_ANSWER = re.compile(
+    rf"(?:(?:we (?:now )?have|we can (?:now )?use) (?:a |some )?(?P<have>{EQUIPMENT_TERMS})"
+    rf"|(?P<available>{EQUIPMENT_TERMS}) (?:is|are) (?:now )?available)"
+    r"(?:\s+(?:today|now|instead))*[.!]?"
+)
+
+
+def uncertain_constraint(clause):
+    qualifiers = EQUIPMENT_EXCLUSION.sub("", clause)
+    qualifiers = re.sub(r"\bno more than(?=\s+\d)", "", qualifiers)
+    return UNCERTAIN_CONSTRAINT.search(qualifiers) is not None
+
+
 def request_constraints(request, turns):
     """Resolve plain numeric limits and common soccer restrictions in parent messages."""
     minutes = request.minutes
@@ -119,12 +145,17 @@ def request_constraints(request, turns):
     for index, message in enumerate([request.goal, *(t["text"] for t in turns)]):
         followup = index > 0
         sentence = message.casefold()
-        durations = re.findall(r"(?<![\d.])(\d+)\s*[- ]?\s*(?:min(?:ute)?s?)\b", sentence)
-        if (followup or request.minutes is None) and re.search(r"\b(?:minutes?|mins?|hours?)\b", sentence):
+        clauses = [clause.rstrip(";") for clause in re.split(r"(?<=[.!?;])\s+", sentence.strip())]
+        time_clauses = [clause for clause in clauses if re.search(r"\b(?:minutes?|mins?|hours?)\b", clause)]
+        if time_clauses and (followup or request.minutes is None):
+            durations = re.findall(r"(?<![\d.])(\d+)\s*[- ]?\s*min(?:ute)?s?\b", sentence)
             if (
-                len(durations) == 1
+                len(time_clauses) == 1
+                and len(durations) == 1
                 and 1 <= int(durations[0]) <= 180
                 and not re.search(r"\d\s*(?:-|to)\s*\d|\bhours?\b", sentence)
+                and not uncertain_constraint(time_clauses[0])
+                and (not followup or DURATION_ANSWER.fullmatch(time_clauses[0]))
             ):
                 minutes = int(durations[0])
                 unresolved.pop("time", None)
@@ -156,24 +187,30 @@ def request_constraints(request, turns):
                 unresolved.pop("location", None)
             else:
                 unresolved["location"] = "Confirm the available practice location."
-        for term in ("ball", "cones", "goal", "net", "wall", "markers"):
-            if followup and re.search(
-                rf"\b{term} (?:is|are) (?:now )?available\b|"
-                rf"\b(?:we (?:now )?have|we can (?:now )?use) (?:a |some )?{term}\b",
-                sentence,
-            ):
+        equipment_state = followup or request.equipment is None
+        for clause in clauses:
+            if not re.search(rf"\b(?:{EQUIPMENT_TERMS}|equipment)\b", clause):
+                continue
+            restrictions = EQUIPMENT_EXCLUSION.findall(clause)
+            affirmative = EQUIPMENT_ANSWER.fullmatch(clause)
+            only_ball = BALL_ONLY_ANSWER.fullmatch(clause) if followup else BALL_ONLY.search(clause)
+            if uncertain_constraint(clause) or (followup and BALL_ONLY.search(clause) and not only_ball):
+                if equipment_state or restrictions:
+                    unresolved["equipment"] = "Confirm the available practice equipment."
+                continue
+            if followup and affirmative:
+                term = affirmative["have"] or affirmative["available"]
                 excluded.discard(term)
                 if equipment is not None and term not in equipment:
                     equipment = [*equipment, term]
-            if re.search(r"\b(?:no|without)\s+(?:a |any )?" + term + r"\b", sentence):
-                excluded.add(term)
-        if re.search(r"\b(?:no|without) equipment\b", sentence):
-            equipment = []
-        if (followup or request.equipment is None) and re.search(
-            r"\b(?:only (?:have )?(?:a |the )?ball|(?:a )?ball only)\b", sentence
-        ):
-            equipment = ["ball"]
-            excluded.discard("ball")
+            if equipment_state and only_ball:
+                equipment = ["ball"]
+                excluded.discard("ball")
+            if equipment_state and "equipment" in restrictions:
+                equipment = []
+            excluded.update(term for term in restrictions if term != "equipment")
+            if restrictions or only_ball or (followup and affirmative):
+                unresolved.pop("equipment", None)
     return (
         request.model_copy(update={"minutes": minutes, "space": space, "equipment": equipment}),
         excluded,

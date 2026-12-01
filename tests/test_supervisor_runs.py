@@ -2,6 +2,7 @@
 
 from datetime import date
 
+import pytest
 from curious_relay.agents.supervisor_schemas import SupervisorRequest
 from curious_relay.supervisor_service import build_preview
 from test_supervisor_review import studio  # noqa: F401
@@ -168,3 +169,127 @@ def test_negative_or_uncertain_location_never_authorizes_outdoor_only_drill():
             constraints=constraints,
         )
         assert preview["unresolved"], statement
+
+
+@pytest.mark.parametrize(
+    "statement, field",
+    [
+        ("We don't have 60 minutes.", "time"),
+        ("If we have 60 minutes, we could practice.", "time"),
+        ("60 minutes might be possible.", "time"),
+        ("I don't think cones are available.", "equipment"),
+        ("What if cones are available?", "equipment"),
+        ("We have cones if we can borrow them.", "equipment"),
+        ("Maybe we only have a ball.", "equipment"),
+        ("It is false that we only have a ball.", "equipment"),
+    ],
+)
+def test_uncertain_correction_preserves_limits_until_confirmed(statement, field):
+    from curious_relay.supervisor_service import request_constraints
+
+    request = SupervisorRequest(
+        child_id="child",
+        goal="Soccer without cones",
+        equipment=["net"],
+        minutes=15,
+        local_date=date.today(),
+        request_key="key",
+    )
+    turns = [{"text": statement}]
+    effective, excluded, issues = request_constraints(request, turns)
+    assert effective.minutes == 15 and effective.equipment == ["net"] and excluded == {"cones"}
+    assert issues
+    answer = "No more than 30 minutes." if field == "time" else "We can now use cones."
+    effective, excluded, issues = request_constraints(request, turns + [{"text": answer}])
+    assert not issues
+    if field == "time":
+        assert effective.minutes == 30
+    else:
+        assert effective.equipment == ["net", "cones"] and not excluded
+
+
+def test_uncertain_initial_goal_needs_clarification_for_unstructured_fields():
+    from curious_relay.supervisor_service import request_constraints
+
+    request = SupervisorRequest(
+        child_id="child",
+        goal="Maybe we have 60 minutes and only a ball.",
+        local_date=date.today(),
+        request_key="key",
+    )
+    effective, excluded, issues = request_constraints(request, [])
+    assert effective.minutes is None and effective.equipment is None and not excluded
+    assert len(issues) == 2
+
+    structured = request.model_copy(update={"minutes": 15, "equipment": ["net"]})
+    effective, excluded, issues = request_constraints(structured, [])
+    assert effective.minutes == 15 and effective.equipment == ["net"] and not excluded
+    assert not issues
+
+
+@pytest.mark.parametrize("field", ["minutes", "equipment"])
+def test_uncertain_correction_cannot_apply_disallowed_drill(studio, db, owner, field):
+    from curious_relay.api_coach_profiles import preferences
+    from curious_relay.api_common import payload_hash
+    from curious_relay.models.application import ContentVersion
+    from curious_relay.models.identity import ChildProfile
+    from sqlalchemy import select
+    from test_experience_workflows import learner
+    from test_supervisor_local_model import seed_sources
+    from test_supervisor_review import ROOT, daily_plans, plan, post_decision, queued
+
+    client, headers, _ = studio
+    child = learner(client, headers)
+    seed_sources(db, owner, child)
+    profile = db.get(ChildProfile, child)
+    coaches = preferences(profile)
+    coaches["soccer"].update(minutes=30, equipment=["ball", "cones"])
+    profile.preferences = profile.preferences | {"coaches": coaches}
+    drill = db.scalar(
+        select(ContentVersion).where(ContentVersion.kind == "drill", ContentVersion.child_id == child)
+    )
+    if field == "minutes":
+        drill.payload = drill.payload | {"duration_minutes": 20}
+        statement = "We don't have 60 minutes."
+    else:
+        drill.payload = drill.payload | {"required_equipment": ["cones"], "equipment_counts": {"cones": 1}}
+        statement = "What if cones are available?"
+    drill.payload_hash = payload_hash(drill.payload)
+    db.commit()
+    row = plan(
+        studio,
+        owner,
+        queued(
+            studio,
+            child,
+            domains=["soccer"],
+            goal="Practice without cones",
+            minutes=15,
+            equipment=["ball"],
+            space={"location": "outdoor", "space_m2": 12},
+        ),
+    )
+    turn = client.post(
+        f"{ROOT}/{row['id']}/messages",
+        headers=headers,
+        json={"text": statement, "expected_revision": row["revision"], "request_key": "change"},
+    )
+    assert turn.status_code == 202, turn.text
+    revised = plan(studio, owner, turn.json())
+    assert not revised["preview"]["candidates"]
+    assert revised["preview"]["unresolved"]
+    assert post_decision(studio, revised).status_code == 409
+    assert not daily_plans(db)
+
+    answer = "No more than 30 minutes." if field == "minutes" else "We can now use cones."
+    confirmed = client.post(
+        f"{ROOT}/{row['id']}/messages",
+        headers=headers,
+        json={"text": answer, "expected_revision": revised["revision"], "request_key": "confirm"},
+    )
+    assert confirmed.status_code == 202, confirmed.text
+    corrected = plan(studio, owner, confirmed.json())
+    assert corrected["preview"]["candidates"], (corrected["trace"], corrected["preview"]["unresolved"])
+    assert not corrected["preview"]["unresolved"]
+    assert post_decision(studio, corrected).status_code == 200
+    assert daily_plans(db)
