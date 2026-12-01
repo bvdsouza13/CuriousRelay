@@ -31,6 +31,8 @@ Advanced
 
 ## Agent design framework
 
+![Curious Relay agent design framework: goal, surface, steps, tools, memory, hard limits, human review, failure handling and success measure](diagrams/agent-design-framework.png)
+
 | Field | Curious Relay |
 |---|---|
 | **Agent goal** | Turns a parent's request, such as "help with reading after school", into a reviewed plan or suggestion for one child, built only from content the parent has already approved. |
