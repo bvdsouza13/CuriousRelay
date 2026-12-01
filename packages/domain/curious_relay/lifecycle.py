@@ -71,6 +71,7 @@ TABLE_MODELS = {m.__tablename__: m for m in MODELS}
 JOURNAL_PURPOSES = {"diary", "journal_photo", "journal_attachment"}
 FINANCIAL_KINDS = {"education_plan"}
 EXPORT_ITEM_KINDS = {
+    "supervisor_workflow",
     "daily_plan",
     "story_illustration",
     "support_card",
@@ -281,9 +282,16 @@ def collect_scope(db, household_id, scope, action, *, lock=False):
             derivatives = {
                 row.canonical_id
                 for row in content_versions
-                if row.kind == "social_story"
-                and isinstance(row.payload.get("source_story_version_id"), str)
-                and row.payload["source_story_version_id"] in version_rows
+                if (
+                    row.kind == "social_story"
+                    and isinstance(row.payload.get("source_story_version_id"), str)
+                    and row.payload["source_story_version_id"] in version_rows
+                )
+                or (
+                    row.kind == "discovery"
+                    and isinstance(row.payload.get("source_version_id"), str)
+                    and row.payload["source_version_id"] in version_rows
+                )
             }
             if derivatives.issubset(canonical_ids):
                 break
@@ -321,7 +329,7 @@ def collect_scope(db, household_id, scope, action, *, lock=False):
                 if isinstance(item.payload.get(field), str)
             ):
                 related_items.add(item.id)
-            for field in {"version_ids", "content_version_ids", "evidence_ids"}:
+            for field in {"version_ids", "content_version_ids", "evidence_ids", "source_refs"}:
                 values = item.payload.get(field)
                 if isinstance(values, list) and any(
                     isinstance(value, str) and value in version_references for value in values
@@ -337,6 +345,15 @@ def collect_scope(db, household_id, scope, action, *, lock=False):
                 for card in cards
             ):
                 related_items.add(item.id)
+        # A run owns every receipt, including earlier revisions and incomplete steps.
+        supervisor_ids = {
+            r.id for r in rows["items"] if r.kind == "supervisor_workflow" and r.id in related_items
+        }
+        related_items.update(
+            r.id
+            for r in rows["items"]
+            if r.kind == "supervisor_step" and r.payload.get("run_id") in supervisor_ids
+        )
         selected_ids.update(related_items)
         # Attachments are owned by the selected practice/item, rather than by
         # the instructional version itself. Include their bytes before following
@@ -530,7 +547,8 @@ def confirm_erasure(db, principal, op, digest, confirmation):
             "ids": [
                 r.id
                 for r in rows["items"]
-                if r.kind in {"coach_workflow", "publication_workflow", "experience_workflow"}
+                if r.kind
+                in {"coach_workflow", "publication_workflow", "experience_workflow", "supervisor_workflow"}
             ],
         },
         "exports": {"status": "pending", "keys": []},
@@ -669,6 +687,15 @@ def build_export(db, settings, op, store=None):
     rows = _export_rows(db, op)
     household = db.get(Household, op.household_id) if op.scope["type"] == "household" else None
     records = _snapshot(rows, household)
+    for item in records.get("items", []):
+        if item["kind"] == "supervisor_workflow":
+            # Export the parent's visible request and result, never internal context,
+            # session identifiers, tool receipts or model diagnostics.
+            item["payload"] = {
+                key: item["payload"][key]
+                for key in ("goal", "local_date", "revision", "mode", "question", "preview", "result_ids")
+                if key in item["payload"]
+            }
     manifest = {
         "schema_version": 1,
         "household_id": op.household_id,
@@ -723,6 +750,15 @@ def verify_export_snapshot(db, op, data):
     rows = _export_rows(db, op)
     household = db.get(Household, op.household_id) if op.scope["type"] == "household" else None
     records = _snapshot(rows, household)
+    for item in records.get("items", []):
+        if item["kind"] == "supervisor_workflow":
+            # Export the parent's visible request and result, never internal context,
+            # session identifiers, tool receipts or model diagnostics.
+            item["payload"] = {
+                key: item["payload"][key]
+                for key in ("goal", "local_date", "revision", "mode", "question", "preview", "result_ids")
+                if key in item["payload"]
+            }
     for media in records.get("media", []):
         media.pop("key", None)
     with ZipFile(io.BytesIO(data)) as archive:

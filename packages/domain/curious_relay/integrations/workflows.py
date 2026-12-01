@@ -144,14 +144,21 @@ def cleanup_workflow_state(settings):
         rows = db.scalars(
             select(Item)
             .where(
-                Item.kind.in_(["coach_workflow", "publication_workflow", "experience_workflow"]),
+                Item.kind.in_(
+                    ["coach_workflow", "publication_workflow", "experience_workflow", "supervisor_workflow"]
+                ),
                 Item.status.not_in(["expired", "deleted"]),
             )
             .limit(500)
             .with_for_update(skip_locked=True)
         )
         for row in rows:
-            days = {"coach_workflow": 7, "publication_workflow": 30, "experience_workflow": 1}[row.kind]
+            days = {
+                "coach_workflow": 7,
+                "publication_workflow": 30,
+                "experience_workflow": 1,
+                "supervisor_workflow": 1,
+            }[row.kind]
             fallback = row.created_at + timedelta(days=days)
             try:
                 deadline = datetime.fromisoformat(row.payload.get("expires_at", fallback.isoformat()))
@@ -171,9 +178,22 @@ def cleanup_workflow_state(settings):
             row = db.get(Item, identifier)
             if row and row.status == "expiry_pending":
                 row.status = "expired"
-                if row.kind == "experience_workflow":
+                if row.kind in {"experience_workflow", "supervisor_workflow"}:
                     row.payload = {
                         key: row.payload[key]
                         for key in ("workflow_kind", "request_key", "request_hash", "expires_at")
+                        if key in row.payload
                     }
+                if row.kind == "supervisor_workflow":
+                    steps = db.scalars(
+                        select(Item)
+                        .where(
+                            Item.household_id == row.household_id,
+                            Item.kind == "supervisor_step",
+                            Item.payload["run_id"].as_string() == row.id,
+                        )
+                        .with_for_update()
+                    )
+                    for step in steps:
+                        step.status, step.payload = "expired", {"run_id": row.id}
     return len(deleted)

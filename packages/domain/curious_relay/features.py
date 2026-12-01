@@ -2,7 +2,7 @@
 
 from fastapi import HTTPException, Request
 
-NAMES = ("starter_setup", "video_library", "guided_journal", "social_practice")
+NAMES = ("starter_setup", "video_library", "guided_journal", "social_practice", "supervisor")
 
 
 def feature_values(settings):

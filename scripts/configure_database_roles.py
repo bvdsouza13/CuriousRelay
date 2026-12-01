@@ -72,7 +72,8 @@ def grant_service_roles(connection, runtime, identity, worker):
         # checks the authenticated household even for a guessed thread ID.
         condition = """EXISTS (SELECT FROM public.items i WHERE i.id=thread_id AND
                       i.household_id=current_setting('relay.household_id',true)
-                      AND i.kind IN ('coach_workflow','publication_workflow','experience_workflow'))"""
+                      AND i.kind IN ('coach_workflow','publication_workflow',
+                                     'experience_workflow','supervisor_workflow'))"""
         connection.exec_driver_sql(f"DROP POLICY IF EXISTS relay_workflow ON {table}")
         connection.exec_driver_sql(
             f"CREATE POLICY relay_workflow ON {table} TO {runtime}, {worker} "
