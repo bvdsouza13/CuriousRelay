@@ -188,8 +188,10 @@ def test_decisions_and_effects_accept_only_closed_shapes():
 
 def test_soccer_uses_source_duration_and_intersects_request_constraints(authenticated, db, owner):
     from curious_relay.agents.specialist_services import propose_specialist
-    from curious_relay.agents.supervisor_schemas import Delegation, SpaceConstraints
+    from curious_relay.agents.supervisor_schemas import Delegation, SaveDailyPlan, SpaceConstraints
     from curious_relay.coaches.catalog import load_demo_catalog
+    from curious_relay.next_activity import next_activities
+    from curious_relay.supervisor_actions import apply_effects
 
     client, headers = authenticated
     child_id = learner(client, headers)
@@ -231,6 +233,48 @@ def test_soccer_uses_source_duration_and_intersects_request_constraints(authenti
     for change in ({"equipment": []}, {"minutes": 5}, {"space": SpaceConstraints(location="indoor")}):
         result = propose_specialist(db, p, child_id, suitable.model_copy(update=change), at=AT)
         assert result.status == "empty"
+
+    [unplanned] = next_activities(db, p, AT)
+    assert unplanned["estimated_minutes"] == 10
+    [plan_id] = apply_effects(
+        db, p, child_id, AT.date(), [SaveDailyPlan(candidate_ids=[choice.id])], [choice], at=AT
+    )
+    db.commit()
+    [saved] = db.get(Item, plan_id).payload["items"]
+    assert saved["estimated_minutes"] == 6
+    assert saved["duration_kind"] == "source"
+    [planned] = next_activities(db, p, AT)
+    assert planned["estimated_minutes"] == 6
+    assert planned["duration_kind"] == "source"
+    assert next_activities(db, p, AT, respect_plan=False) == [unplanned]
+
+
+def test_parent_time_allocation_is_saved_and_shown_as_estimate(authenticated, db, owner):
+    from curious_relay.agents.supervisor_schemas import SaveDailyPlan
+    from curious_relay.next_activity import next_activities
+    from curious_relay.supervisor_actions import apply_effects
+
+    client, headers = authenticated
+    child_id = learner(client, headers)
+    p = parent(owner, child_id)
+    routine(db, p.household_id, child_id)
+    [choice] = read(db, p, "routines").candidates
+    assert choice.estimated_minutes is None
+    [plan_id] = apply_effects(
+        db,
+        p,
+        child_id,
+        AT.date(),
+        [SaveDailyPlan(candidate_ids=[choice.id])],
+        [choice],
+        at=AT,
+        allocations={choice.id: 7},
+    )
+    db.commit()
+    [saved] = db.get(Item, plan_id).payload["items"]
+    assert saved["estimated_minutes"] == 7 and saved["duration_kind"] == "parent_estimate"
+    [planned] = next_activities(db, p, AT)
+    assert planned["estimated_minutes"] == 7 and planned["duration_kind"] == "parent_estimate"
 
 
 def test_discovery_draft_keeps_private_exact_source_and_rejects_stale_apply(authenticated, db, owner):

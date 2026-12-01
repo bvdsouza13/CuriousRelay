@@ -184,9 +184,15 @@ def activity_cards(db, principal, at: datetime, *, respect_plan=False):
             for saved in plan.payload.get("items", []):
                 key = identity(saved)
                 if key in current and key not in seen:
-                    planned.append(
-                        current[key] | {"reason": "In your parent-reviewed plan. " + current[key]["reason"]}
-                    )
+                    card = current[key] | {
+                        "reason": "In your parent-reviewed plan. " + current[key]["reason"]
+                    }
+                    if "duration_kind" in saved:
+                        card.update(
+                            estimated_minutes=saved["estimated_minutes"],
+                            duration_kind=saved["duration_kind"],
+                        )
+                    planned.append(card)
                     seen.add(key)
             result = planned + [item for item in result if identity(item) not in seen]
     return result

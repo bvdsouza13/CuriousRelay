@@ -1,5 +1,6 @@
 """Validate reviewed source picks and flush their allowlisted effects atomically."""
 
+from collections.abc import Mapping
 from datetime import date
 from zoneinfo import ZoneInfo
 
@@ -85,15 +86,33 @@ def reviewed_sources(db, scope, effects, candidates, at):
     return eligible
 
 
-def apply_effects(db, principal, child_id, local_date, effects, candidates, *, at=None, settings_hash=None):
+def apply_effects(
+    db,
+    principal,
+    child_id,
+    local_date,
+    effects,
+    candidates,
+    *,
+    at=None,
+    settings_hash=None,
+    allocations: Mapping[str, int] | None = None,
+):
     capability(principal, "manage_settings")
     capability(principal, "approve_content")
     at = at or now()
     day = local_date if isinstance(local_date, date) else date.fromisoformat(local_date)
     if not 1 <= len(effects) <= 6:
         raise HTTPException(422, "Select one to six proposed effects.")
-    if sum(isinstance(effect, SaveDailyPlan) for effect in effects) > 1:
+    daily_plans = [effect for effect in effects if isinstance(effect, SaveDailyPlan)]
+    if len(daily_plans) > 1:
         raise HTTPException(422, "Only one daily plan can be saved per proposal.")
+    allocations = allocations or {}
+    plan_ids = set(daily_plans[0].candidate_ids) if daily_plans else set()
+    if allocations.keys() - plan_ids or any(
+        type(minutes) is not int or not 1 <= minutes <= 180 for minutes in allocations.values()
+    ):
+        raise HTTPException(422, "Allocate 1 to 180 minutes to selected daily plan activities.")
 
     acquire_household_barrier(db, principal.household_id)
     household = db.scalar(
@@ -132,7 +151,16 @@ def apply_effects(db, principal, child_id, local_date, effects, candidates, *, a
                 status="approved",
                 payload={
                     "day": day.isoformat(),
-                    "items": [card for _, card in pairs],
+                    "items": [
+                        card
+                        | {
+                            "estimated_minutes": allocations.get(candidate.id, candidate.estimated_minutes),
+                            "duration_kind": "parent_estimate"
+                            if candidate.id in allocations
+                            else candidate.duration_kind,
+                        }
+                        for candidate, card in pairs
+                    ],
                     "version_ids": [
                         candidate.source_version for candidate, _ in pairs if candidate.source_version
                     ],
